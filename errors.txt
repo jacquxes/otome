@@ -2,11 +2,9 @@
 errors listed below, and try again.
 
 
-The label merchant_4 is defined twice, at File "game/script_04_merchant.rpy", line 587:
-label merchant_4:
-and File "game/script_04_merchant.rpy", line 719:
-label merchant_4:
-
+File "game/script_03_kitchen.rpy", line 10: expected '=' not found.
+    image im.Scale("images/bg kitchen.jpg", 1920, 1080)
+            ^
 
 Ren'Py Version: Ren'Py 8.5.0.25111603
-Sat Oct 31 16:14:32 2026
+Sun Nov 22 16:18:30 2026

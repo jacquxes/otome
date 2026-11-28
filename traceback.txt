@@ -1,32 +1,23 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/screens_cafe copy 2.rpy", line 4, in execute_default
-    default served_food = 0
-Exception: store.served_food is being given a default a second time.
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
 
 -- Full Traceback ------------------------------------------------------------
 
 Traceback (most recent call last):
-  File "renpy/common/00start.rpy", line 210, in script
-    python:
-  File "renpy/ast.py", line 1187, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/python.py", line 1273, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/common/00start.rpy", line 211, in <module>
-    renpy.execute_default_statement(True)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
-  File "renpy/exports/statementexports.py", line 375, in execute_default_statement
-    i.execute_default(start)
-    ~~~~~~~~~~~~~~~~~^^^^^^^
-  File "game/screens_cafe copy 2.rpy", line 4, in execute_default
-    default served_food = 0
-Exception: store.served_food is being given a default a second time.
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+  File "renpy/ast.py", line 1703, in execute
+    next_node(renpy.game.context().lookup_return(pop=True))
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^ 
+  File "renpy/execution.py", line 799, in lookup_return
+    raise Exception("Could not find return label {!r}.".format(self.return_stack[-1]))
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
 
 macOS-15.6.1-arm64-arm-64bit arm64
 Ren'Py 8.5.0.25111603
 Naomi in Romanceland 1.0
-Sat Oct 24 16:20:13 2026
+Tue Nov 24 11:03:56 2026

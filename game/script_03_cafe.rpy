@@ -260,7 +260,7 @@ label casual_doctor:
 
 label casual_merchant:
     show cafetableright zorder 3.0
-    if encounters["merchant"] == 3:
+    if encounters["merchant"] == 2:
         call merchant_2
     else:
         show merchant frownside with dissolve:

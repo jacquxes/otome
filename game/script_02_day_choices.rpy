@@ -84,6 +84,8 @@ label next_morning:
         $ tutorial_mode = False
         menu:
             naomi thinking "What shall I do this morning?"
+            "Try new recipe" if kitchen_open():
+                call kitchen_start
             "Work at the cafe":
                 jump work_cafe
             "Go out":
@@ -189,7 +191,9 @@ label next_morning:
         pause
         return
     menu:
-        naomi sleepy "It's morning. What shall I do today?"
+        naomi sleepy "It's morning. What shall I do today?"        
+        "Try new recipe" if kitchen_open():
+            call kitchen_start
         "Work at the cafe":
             jump work_cafe
         "Go out":
@@ -212,6 +216,8 @@ label weekend_saturday:
             naomi troubled "I don't have anything appropriate to wear." 
     menu:
         naomi thinking "What should I do this morning?"
+        "Try new recipe" if kitchen_open():
+            call kitchen_start
         "Visit department store":
             stop music fadeout 3.0
             call dept_store
@@ -225,6 +231,8 @@ label weekend_saturday:
         jump musician_show
     menu:
         naomi thinking "What should I do this afternoon?"
+        "Try new recipe" if kitchen_open():
+            call kitchen_start
         "Visit department store":
             stop music fadeout 3.0
             call dept_store
@@ -278,6 +286,8 @@ label weekend_sunday:
             naomi troubled "I should wear a nicer kimono... In case it's a date."
     menu:
         naomi thinking "Where should I go this morning?"
+        "Try new recipe" if kitchen_open():
+            call kitchen_start
         "Visit department store":
             call dept_store
         "Visit Asakusa Shrine":
@@ -290,6 +300,8 @@ label weekend_sunday:
     else:
         menu:
             naomi thinking "What should I do this afternoon?"
+            "Try new recipe" if kitchen_open():
+                call kitchen_start
             "Visit department store":
                 call dept_store
             "Visit Asakusa Shrine":
@@ -335,14 +347,6 @@ label re_evening_time:
     cat "Meow."
     hide cat with moveoutbottom
     naomi relieved "Goodnight to you too."
-    # cat "You can't be here meow."
-    # naomi surprised "It spoke?"
-    # show cat neutral
-    # cat "But don't worry meow."
-    # show cat happy
-    # cat "I'll help you meow."
-    # hide cat with moveoutbottom
-    # naomi troubled "(I definitely need some sleep.)"
     call screen bedroom
 
 label evening_time:
@@ -352,77 +356,6 @@ label evening_time:
     else:    
         scene bg bedroom with dissolve
         call screen bedroom
-
-    # # Maachan prompt for cafe encounters
-    # if totaldays > 4 and len(first_encounter) > 0:
-    #     show cat neutral
-    #     cat "Meow."
-    #     naomi surprised "Oh!"
-    #     naomi relieved "It's you."
-    #     $ cat_random = renpy.random.randint(1, 3)
-    #     if cat_random == 1:
-    #         show cat huff
-    #         cat "Kirako could use your help at the cafe meow."
-    #     if cat_random == 2:
-    #         show cat eyeroll
-    #         cat "Aren't you short on cash yet?"
-    #     if cat_random == 3:
-    #         show cat huff
-    #         cat "Did you forget that you're here to find a job?"
-    #     show cat neutral
-    #     cat "Talking to customers could land you a job meow."
-    #     naomi troubled "Alright, I got it."
-    #     show cat eyeroll
-    #     $ cat_random = renpy.random.randint(1, 5)
-    #     if cat_random == 1:
-    #         cat "Sure you did."
-    #     if cat_random == 2:
-    #         cat "Uh huh."
-    #     if cat_random == 3:
-    #         cat "Good luck."
-    #     if cat_random == 4:
-    #         cat "'Kay."
-    #     if cat_random == 5:
-    #         cat "Whatever you say."
-    #     hide cat with moveoutbottom
-    #     naomi troubled "Kirako has been very kind to let me stay here."
-    #     naomi thinking "I should start working more shifts from tomorrow."
-
-    # # Maachan prompt for external encounters
-    # if totaldays > 4 and len(second_encounter) < 3:
-    #     show cat neutral
-    #     cat "Meow."
-    #     naomi surprised "Ah!"
-    #     naomi relieved "You surprised me."
-    #     show cat huff
-    #     cat "You need to visit more places meow."
-    #     if "fighter" not in second_encounter:
-    #         show cat neutral
-    #         cat "Draw your fortune at Asakusa Shrine meow."
-    #     if "merchant" not in second_encounter:
-    #         show cat eyeroll
-    #         cat "Pick up something at the department store meow."
-    #     if "soldier" not in second_encounter:
-    #         show cat huff
-    #         cat "Take a walk to Tokyo Station meow."
-    #     naomi troubled "Alright, I got it."
-    #     show cat eyeroll
-    #     $ cat_random = renpy.random.randint(1, 5)
-    #     if cat_random == 1:
-    #         cat "Sure you did."
-    #     if cat_random == 2:
-    #         cat "Uh huh."
-    #     if cat_random == 3:
-    #         cat "Good luck."
-    #     if cat_random == 4:
-    #         cat "'Kay."
-    #     if cat_random == 5:
-    #         cat "Whatever you say."
-    #     hide cat with moveoutbottom
-    #     naomi thinking "Maybe this is a sign I should take a break and relax."
-    #     naomi happy "I should go explore somewhere new tomorrow."
-
-    
 
 label end_day:
     menu:

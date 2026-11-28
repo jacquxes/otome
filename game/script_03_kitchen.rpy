@@ -1,0 +1,67 @@
+label kitchen_start:
+    scene bg kitchen with dissolve
+
+    $ dishes = ready_dishes()
+    if dishes:
+        $ dish_name = dishes[0]
+        $ intro = "kitchen_intro_" + dish_name.lower()
+
+        if not flag(intro + "_seen") and renpy.has_label(intro):
+            call expression intro
+            $ set_flag(intro + "_seen")
+        else:
+            naomi thinking "(Let's try the [dish_name!l] again.)"
+
+    jump kitchen
+
+label kitchen_intro_steak:
+    naomi thinking "I have to come up with a new menu item for the cafe."
+    naomi troubled "Something that foreign guests recognise..."
+    naomi pain "But locals feel at home with."
+    naomi troubled "..."
+    naomi thinking "Let's start with foreign guests. What do they eat?"
+    naomi thinking "...Steak."
+    naomi troubled "But locals wouldn't eat beef, would they?"
+    naomi troubled "..."
+    naomi thinking "The beef hotpot down the road has long lines every day."
+    naomi thinking "Locals do eat beef, just with Japanese condiments."
+    naomi happy "That's it!"
+    naomi happy "A steak, but with a Japanese twist."
+    naomi happy "Let's see what we have."
+    return
+
+# Add the rest when their scenes are written:
+# label kitchen_intro_katsudon:
+# label kitchen_intro_curry:
+# label kitchen_intro_omurice:
+
+label kitchen:
+    $ pot = []
+    call screen kitchen
+    if _return == "leave":
+        return
+
+    $ result = try_recipe()
+    $ pot = []
+
+    show bg kitchen:
+        xsize 1920
+        ysize 1080
+    if result == "not_yet":
+        naomi thinking "(It's good... but it's not what the café needs.)"
+    elif result == "known":
+        naomi "(We already serve this.)"
+    elif result:
+        show screen dish_reveal(result)
+        call expression "unlock_" + result.lower()
+        hide screen dish_reveal
+        return
+    else:
+        naomi troubled "(...No. That's not it.)"
+    jump kitchen
+
+label unlock_steak:
+    naomi happy "This is it."
+    naomi thinking "A steak, cooked in butter, like how foreign guests know it."
+    naomi happy "But with onions and soy sauce, like the beef hotpot that locals love."
+    return

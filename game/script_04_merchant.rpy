@@ -11,7 +11,7 @@ label office_bldg:
     if totaldays == 0:
         jump office_ending
 
-    if encounters["merchant"] == 4:
+    if encounters["merchant"] == 3:
         call merchant_3
     elif merchant_job == 2:
         call merchant_4
@@ -28,35 +28,35 @@ label office_bldg:
         merchant "I'll come back later."
         hide merchant with moveoutright
 
-    show time:
-        xalign 0.5 yalign 0.5
-        ease 1.0 rotate 45
-        ease 1.0 rotate -45
-        ease 1.0 rotate 0
-    naomi thinking "..."
-    hide time
-    hide paperstack
-    $ timeslot -= 1
-    naomi sleepy "I'm finally done."
-    if merchant_job == 3 and totaldays > 6:
-        $ enable_merchant_event_1 = True
-        jump merchant_5
-    show merchant frownside:
-        xalign 0.5 yalign 0.0
-    with moveinleft
-    merchant "Done?"
-    naomi relieved "Yes! Here you go."
-    show paperstack:
-        xpos 0.3 ypos 0.55 zpos 800
-        easein 1.0 xpos 0.4 ypos 0.6 zpos 0 zoom 0.5
-    $ salary = renpy.random.randint(20, 25)
-    $ money += salary
-    show merchant frown
-    merchant "Thanks. Here's [salary] yen for today's work."
-    naomi happy "Thanks!"
-    if merchant_job == 7 and totaldays > 2:
-        call merchant_7
-    $ merchant_job += 1
+    # show time:
+    #     xalign 0.5 yalign 0.5
+    #     ease 1.0 rotate 45
+    #     ease 1.0 rotate -45
+    #     ease 1.0 rotate 0
+    # naomi thinking "..."
+    # hide time
+    # hide paperstack
+    # $ timeslot -= 1
+    # naomi sleepy "I'm finally done."
+    # if merchant_job == 3 and totaldays > 6:
+    #     $ enable_merchant_event_1 = True
+    #     jump merchant_5
+    # show merchant frownside:
+    #     xalign 0.5 yalign 0.0
+    # with moveinleft
+    # merchant "Done?"
+    # naomi relieved "Yes! Here you go."
+    # show paperstack:
+    #     xpos 0.3 ypos 0.55 zpos 800
+    #     easein 1.0 xpos 0.4 ypos 0.6 zpos 0 zoom 0.5
+    # $ salary = renpy.random.randint(20, 25)
+    # $ money += salary
+    # show merchant frown
+    # merchant "Thanks. Here's [salary] yen for today's work."
+    # naomi happy "Thanks!"
+    # if merchant_job == 7 and totaldays > 2:
+    #     call merchant_7
+    # $ merchant_job += 1
     if timeslot == 1:
         menu:
             merchant "Do you want to work the afternoon too?"
@@ -190,7 +190,6 @@ label merchant_0:
 label merchant_1:
     show cafetableright zorder 3.0
     $ guy_display = True
-    $ encounters["merchant"] += 1
     show merchant frownside with dissolve:
         xalign 0.5
     merchant "Hm, same menu."
@@ -198,9 +197,9 @@ label merchant_1:
     show merchant scowlside
     merchant "A coffee please."
     naomi happy "One coffee. Please wait a mo-"
+    naomi angry "(It's the department store guy!)"
+    show merchant frown
     if merchant_choice == 0:
-        naomi angry "(It's the department store guy!)"
-        show merchant frown
         menu:
             merchant "...Something the matter?"
             "It's nothing":
@@ -494,11 +493,16 @@ label merchant_3:
     show merchant thinking
     merchant "One more thing."
     show merchant frown
-    merchant "The cafe needs to serve something more that no one else has."
-    naomi troubled "Something no one else has..."
+    merchant "The cafe needs to serve something different."
+    show merchant frownside
+    merchant "Something that foreign guests can recognise."
+    show merchant frown
+    merchant "But locals can still eat it and feel at home."
+    naomi troubled "Something for both foreign guests and locals..."
     show merchant happy
-    merchant "Put a new dish on the menu. Then we have a deal."
+    merchant "Put that dish on the menu. Then we have a deal."
     naomi happy "Challenge accepted."
+    $ set_flag("merchant_new_dish")
     return
 
     # show merchant thinkingside
@@ -567,123 +571,162 @@ label merchant_3:
     # hide office_table
     # show bg office:
     #     linear 2.0 xalign 0.8 yalign 0.0 zoom 1.0
+    # return
+
+label merchant_4:
+    show cafetableright zorder 3.0
+    $ guy_display = True
+    show merchant frownside with dissolve:
+        xalign 0.5
+    merchant "A coffee."
+    naomi smirk "Not today."
+    show merchant surprised
+    naomi happy "A dish for both foreign and local guests."
+    window hide
+    image steak = "images/cafe/Steak.png"
+    show steak zorder 3.0:
+        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+        easein 1.0 ypos 0.7 zpos 0
+    pause
+    show merchant thinking
+    merchant "Steak."
+    show merchant frown
+    merchant "For locals?"
+    naomi happy "Give it a try."
+    show merchant frownside
+    merchant "..."
+    naomi smirk "Well?"
+    show merchant thinkingside
+    merchant "...Soy sauce."
+    naomi relieved "Yes, like the beef hotpot down the road."
+    show merchant frownside
+    merchant "A foreign guest would recognise it."
+    show merchant frown
+    merchant "A local would feel at home."
+    naomi surprised "So.. is it good enough?"
+    show merchant happy
+    merchant "Come down to the office. We'll discuss the move."
+    hide merchant
+    hide steak
+    with dissolve
+    naomi blush "(I guess that means it passed!)"
     return
 
 #Third visit to office, courage 0-1
-label merchant_4:
-    $ encounters["merchant"] += 1
-    show merchant scowlside:
-        xalign 0.65 yalign 0.23 zoom 0.3
-    show staff happy:
-        xalign 0.75 yalign 0.28 zoom 0.3
-    image office_table = "images/merchant/office_table.png"
-    show office_table:
-        xalign 0.8 yalign 1.0 zoom 0.5
-    merchant "-by today."
-    show merchant frown:
-        xalign 0.65 yalign 0.23 zoom 0.3
-    merchant "..."
-    show merchant resigned:
-        xalign 0.65 yalign 0.23 zoom 0.3
-    merchant "That's all."
-    show staff happy:
-        xalign 0.75 yalign 0.28 zoom 0.3
-    staff "I'll work on this right away!"
-    show staff happy:
-        xzoom -1.0
-        linear 0.75 xalign 0.85
-        easeout 2.0 xpos 1.3 ypos 0.2 zoom 1.0
-    show merchant frown:
-        xalign 0.65 yalign 0.23 zoom 0.3
-    show merchant scowlfront:
-        xzoom -1.0
-    merchant "Naomi, come here for a minute."
-    show merchant frown:
-        xzoom 1.0
-    naomi troubled "Uh, okay."
-    show bg office:
-        linear 2.0 xalign 0.8 yalign 0.0 zoom 2.0
-    show office_table:
-        linear 2.0 xalign 0.8 ypos 2.1 zoom 1.1
-    show merchant scowlfront:
-        linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
-    $ guy_display = True
-    merchant "I want to discuss plans for the new department store in Asakusa."
-    merchant "Do you remember places that your parents brought you to when you were a child?"
-    show merchant frown
-    naomi surprised "Eh?"
-    naomi thinking "(How is this related to the department store?)"
-    naomi troubled "Uh... I guess so."
-    naomi thinking "When they were free they would take us to the park to play..."
-    naomi happy "Oh! And once in a while we'd get to go to the amusement park as a treat."
-    show merchant surprised
-    merchant "Amusement park."
-    show merchant thinking
-    merchant "Tell me more about this amusement park."
-    naomi surprised "(Has he not been before?)"
-    naomi thinking "(I wonder what kind of childhood he had.)"
-    menu:
-        "Probe more":
-            naomi troubled "Did your parents not bring you as a child?"
-            show merchant surprised
-            merchant "..."
-            $ merchant_courage += 1
-            naomi surprised "Sorry, I shouldn't have asked something so personal!"
-            show merchant resigned
-            merchant "No, it's fine."
-            merchant "I was the one who asked about your childhood first."
-            show merchant frown
-            merchant "Well, to answer your question."
-            show merchant frownside
-            merchant "Taking over the business was the priority for my father."
-            merchant "I rarely went out to play like other children."
-            show merchant frown
-            naomi troubled "..."
-            show merchant resigned
-            merchant "It's fine."
-            show merchant frown
-            merchant "Tell me about the amusement park."
-            naomi relieved "Sure!"
-        "Leave it":
-            naomi happy "Sure!"
-    naomi happy "You can get on a ride, and it will take you high into the sky, round and round, or back and forth."
-    naomi relieved "I rode the Ferris Wheel with my mother and she was too scared to look down from the top!"
-    show merchant happy
-    merchant "Perfect."
-    show merchant thinking
-    merchant "I shall propose to have an amusement park in the department store."
-    naomi surprised "Eh? How?"
-    show merchant thinkingside
-    merchant "We'll use the roof."
-    show merchant scowlside
-    merchant "Thanks for the idea."
-    image merchant glitched3:
-        glitch("merchant scowlside")
-        pause 0.1
-        glitch("merchant scowlside",offset=60,randomkey=None)
-        pause 0.1
-        glitch("merchant scowlside")
-        pause 0.1
-        "merchant scowlside"
-    show merchant glitched3
-    naomi troubled "You're welcome..."
-    show paperstack:
-        xpos 0.4 ypos 0.5 zpos 0 zoom 0.5
-        easein 1.0 xpos 0.4 ypos 0.55 zpos 800
-    show merchant frown
-    merchant "We have to get started on the proposal."
-    show merchant scowlside
-    merchant "Call me when you're done."
-    show merchant frown:
-        xzoom 1.0 xalign 0.5 yalign 0.0 zoom 1.0
-    hide merchant with moveoutright
-    $ guy_display = False
-    naomi troubled "(I'll just get started on this first.)"
-    hide paperstack with moveoutbottom
-    hide office_table
-    show bg office:
-        linear 2.0 xalign 0.8 yalign 0.0 zoom 1.0
-    return
+# label merchant_4:
+#     $ encounters["merchant"] += 1
+#     show merchant scowlside:
+#         xalign 0.65 yalign 0.23 zoom 0.3
+#     show staff happy:
+#         xalign 0.75 yalign 0.28 zoom 0.3
+#     image office_table = "images/merchant/office_table.png"
+#     show office_table:
+#         xalign 0.8 yalign 1.0 zoom 0.5
+#     merchant "-by today."
+#     show merchant frown:
+#         xalign 0.65 yalign 0.23 zoom 0.3
+#     merchant "..."
+#     show merchant resigned:
+#         xalign 0.65 yalign 0.23 zoom 0.3
+#     merchant "That's all."
+#     show staff happy:
+#         xalign 0.75 yalign 0.28 zoom 0.3
+#     staff "I'll work on this right away!"
+#     show staff happy:
+#         xzoom -1.0
+#         linear 0.75 xalign 0.85
+#         easeout 2.0 xpos 1.3 ypos 0.2 zoom 1.0
+#     show merchant frown:
+#         xalign 0.65 yalign 0.23 zoom 0.3
+#     show merchant scowlfront:
+#         xzoom -1.0
+#     merchant "Naomi, come here for a minute."
+#     show merchant frown:
+#         xzoom 1.0
+#     naomi troubled "Uh, okay."
+#     show bg office:
+#         linear 2.0 xalign 0.8 yalign 0.0 zoom 2.0
+#     show office_table:
+#         linear 2.0 xalign 0.8 ypos 2.1 zoom 1.1
+#     show merchant scowlfront:
+#         linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
+#     $ guy_display = True
+#     merchant "I want to discuss plans for the new department store in Asakusa."
+#     merchant "Do you remember places that your parents brought you to when you were a child?"
+#     show merchant frown
+#     naomi surprised "Eh?"
+#     naomi thinking "(How is this related to the department store?)"
+#     naomi troubled "Uh... I guess so."
+#     naomi thinking "When they were free they would take us to the park to play..."
+#     naomi happy "Oh! And once in a while we'd get to go to the amusement park as a treat."
+#     show merchant surprised
+#     merchant "Amusement park."
+#     show merchant thinking
+#     merchant "Tell me more about this amusement park."
+#     naomi surprised "(Has he not been before?)"
+#     naomi thinking "(I wonder what kind of childhood he had.)"
+#     menu:
+#         "Probe more":
+#             naomi troubled "Did your parents not bring you as a child?"
+#             show merchant surprised
+#             merchant "..."
+#             $ merchant_courage += 1
+#             naomi surprised "Sorry, I shouldn't have asked something so personal!"
+#             show merchant resigned
+#             merchant "No, it's fine."
+#             merchant "I was the one who asked about your childhood first."
+#             show merchant frown
+#             merchant "Well, to answer your question."
+#             show merchant frownside
+#             merchant "Taking over the business was the priority for my father."
+#             merchant "I rarely went out to play like other children."
+#             show merchant frown
+#             naomi troubled "..."
+#             show merchant resigned
+#             merchant "It's fine."
+#             show merchant frown
+#             merchant "Tell me about the amusement park."
+#             naomi relieved "Sure!"
+#         "Leave it":
+#             naomi happy "Sure!"
+#     naomi happy "You can get on a ride, and it will take you high into the sky, round and round, or back and forth."
+#     naomi relieved "I rode the Ferris Wheel with my mother and she was too scared to look down from the top!"
+#     show merchant happy
+#     merchant "Perfect."
+#     show merchant thinking
+#     merchant "I shall propose to have an amusement park in the department store."
+#     naomi surprised "Eh? How?"
+#     show merchant thinkingside
+#     merchant "We'll use the roof."
+#     show merchant scowlside
+#     merchant "Thanks for the idea."
+#     image merchant glitched3:
+#         glitch("merchant scowlside")
+#         pause 0.1
+#         glitch("merchant scowlside",offset=60,randomkey=None)
+#         pause 0.1
+#         glitch("merchant scowlside")
+#         pause 0.1
+#         "merchant scowlside"
+#     show merchant glitched3
+#     naomi troubled "You're welcome..."
+#     show paperstack:
+#         xpos 0.4 ypos 0.5 zpos 0 zoom 0.5
+#         easein 1.0 xpos 0.4 ypos 0.55 zpos 800
+#     show merchant frown
+#     merchant "We have to get started on the proposal."
+#     show merchant scowlside
+#     merchant "Call me when you're done."
+#     show merchant frown:
+#         xzoom 1.0 xalign 0.5 yalign 0.0 zoom 1.0
+#     hide merchant with moveoutright
+#     $ guy_display = False
+#     naomi troubled "(I'll just get started on this first.)"
+#     hide paperstack with moveoutbottom
+#     hide office_table
+#     show bg office:
+#         linear 2.0 xalign 0.8 yalign 0.0 zoom 1.0
+#     return
 
 #Fourth visit to office, courage 0-1, choice Y/N
 label merchant_5:

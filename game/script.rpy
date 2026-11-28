@@ -245,6 +245,19 @@ default all_menu = {
 }
 
 # ============================================
+# RECIPES
+# ============================================
+# dish: the ingredients it needs, and the story flag that has to be set first
+define recipes = {
+    "Steak":    {"ingredients": ["Beef", "Butter", "Soy Sauce", "Onion"], "needs": "merchant_new_dish"},
+    "Katsudon": {"ingredients": ["Pork", "Egg", "Rice", "Breadcrumbs"], "needs": "katsudon_ready"},
+    "Curry":    {"ingredients": ["Curry Powder", "Beef", "Potato", "Carrot", "Onion"], "needs": "curry_ready"},
+    "Omurice":  {"ingredients": ["Rice", "Chicken", "Onion", "Egg", "Ketchup"], "needs": "omurice_ready"},
+}
+
+default pot = []   # what Naomi has put in the pot so far
+
+# ============================================
 # CHARACTERS
 # ============================================
 default unlocked_chars = ["musician", "doctor"]
@@ -308,7 +321,8 @@ default cafe_encounter_triggers = {
         0: {"item": "Cake", "condition": None}
     },
     "merchant": {
-        1: {"item": "Coffee", "condition": None}
+        1: {"item": "Coffee", "condition": None},
+        4: {"item": "Steak", "condition": None},
     }
     # simple item-only example:
     # "doctor": {3: {"item": "Cake", "condition": None}},

@@ -1,67 +1,31 @@
-2026-10-31 07:11:41 UTC
+2026-11-24 02:46:57 UTC
 macOS-15.6.1-arm64-arm-64bit
 Ren'Py 8.5.0.25111603
 
-Early init took 27 ms
-Loading error handling took 14 ms
-Loading script took 203 ms
-Loading save slot metadata took 24 ms
+Early init took 25 ms
+Loading error handling took 18 ms
+Loading script took 449 ms
+Loading save slot metadata took 27 ms
 Loading persistent took 0 ms
-Running init code took 23 ms
-Loading analysis data took 5 ms
+Running init code took 32 ms
+Loading analysis data took 7 ms
 Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 4 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 24 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 18 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 5 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 6 ms
-Save bytecode took 15 ms
-Running _start took 0 ms
-Interface start took 238 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, Resetting cache.
-Early init took 7 ms
-Loading error handling took 14 ms
-Loading script took 205 ms
-Loading save slot metadata took 19 ms
-Loading persistent took 0 ms
-Running init code took 18 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 11 ms
 Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 20 ms
+Dump and make backups took 18 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 28 ms
+Initial gc took 20 ms
 DPI scale factor: 1.000000
-Creating interface object took 0 ms
+Creating interface object took 1 ms
 Init translation took 0 ms
 Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 5 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 6 ms
-Save bytecode took 1 ms
+Load screen analysis took 13 ms
+Analyze screens took 0 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 16 ms
 Running _start took 0 ms
-Interface start took 161 ms
+Interface start took 266 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1470, 956)
@@ -74,31 +38,31 @@ Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 25
 Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
 Maximum texture size: 4096x4096
 Resetting cache.
-Early init took 3 ms
-Loading error handling took 6 ms
-Loading script took 103 ms
-Loading save slot metadata took 20 ms
+Early init took 9 ms
+Loading error handling took 14 ms
+Loading script took 179 ms
+Loading save slot metadata took 21 ms
 Loading persistent took 0 ms
-Running init code took 17 ms
+Running init code took 19 ms
 Loading analysis data took 6 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 5 ms
+Analyze and compile ATL took 10 ms
+Reloading save slot metadata took 4 ms
 Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
+Dump and make backups took 20 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 32 ms
+Initial gc took 30 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
 Cleaning stores took 0 ms
 Load screen analysis took 0 ms
 Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 0 ms
+Save screen analysis took 9 ms
+Save pyanalysis took 7 ms
 Save bytecode took 0 ms
 Running _start took 0 ms
-Interface start took 144 ms
+Interface start took 158 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1470, 956)
@@ -111,65 +75,28 @@ Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 25
 Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
 Maximum texture size: 4096x4096
 Resetting cache.
-Early init took 3 ms
-Loading error handling took 5 ms
-Loading script took 55 ms
-Loading save slot metadata took 14 ms
+Early init took 4 ms
+Loading error handling took 13 ms
+Loading script took 87 ms
+Loading save slot metadata took 21 ms
 Loading persistent took 0 ms
-Running init code took 16 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 2 ms
-Dump and make backups took 18 ms
+Running init code took 22 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 5 ms
+Dump and make backups took 20 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 29 ms
+Initial gc took 38 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
 Cleaning stores took 0 ms
-Load screen analysis took 12 ms
+Load screen analysis took 14 ms
 Analyze screens took 1 ms
 Save screen analysis took 0 ms
 Save pyanalysis took 0 ms
 Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 139 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 3 ms
-Loading error handling took 6 ms
-Loading script took 173 ms
-Loading save slot metadata took 19 ms
-Loading persistent took 0 ms
-Running init code took 19 ms
-Loading analysis data took 6 ms
-Analyze and compile ATL took 11 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 28 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 5 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 6 ms
-Save bytecode took 1 ms
 Running _start took 0 ms
 Interface start took 164 ms
 
@@ -184,313 +111,56 @@ Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 25
 Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
 Maximum texture size: 4096x4096
 Resetting cache.
-Early init took 4 ms
+Early init took 3 ms
 Loading error handling took 6 ms
-Loading script took 147 ms
+Loading script took 171 ms
+Loading save slot metadata took 25 ms
+Loading persistent took 0 ms
+Running init code took 22 ms
+Loading analysis data took 8 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 6 ms
+Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
+Dump and make backups took 23 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 33 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 6 ms
+Save screen analysis took 9 ms
+Save pyanalysis took 0 ms
+Save bytecode took 1 ms
+Running _start took 0 ms
+Interface start took 176 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 4 ms
+Loading error handling took 5 ms
+Loading script took 59 ms
 Loading save slot metadata took 16 ms
 Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 7 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 2 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 20 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 31 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 145 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 3 ms
-Loading error handling took 5 ms
-Loading script took 142 ms
-Loading save slot metadata took 18 ms
-Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 11 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 20 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 31 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 6 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 143 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 3 ms
-Loading error handling took 6 ms
-Loading script took 167 ms
-Loading save slot metadata took 18 ms
-Loading persistent took 0 ms
 Running init code took 18 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 10 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 28 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 6 ms
-Save bytecode took 1 ms
-Running _start took 0 ms
-Interface start took 144 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 3 ms
-Loading error handling took 7 ms
-Loading script took 56 ms
-Loading save slot metadata took 15 ms
-Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 2 ms
-Dump and make backups took 18 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 31 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 12 ms
-Analyze screens took 1 ms
-Save screen analysis took 0 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 143 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 9 ms
-Loading error handling took 7 ms
-Loading script took 179 ms
-Loading save slot metadata took 20 ms
-Loading persistent took 0 ms
-Running init code took 20 ms
 Loading analysis data took 6 ms
-Analyze and compile ATL took 10 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 29 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 5 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 7 ms
-Save bytecode took 1 ms
-Running _start took 0 ms
-Interface start took 165 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 3 ms
-Loading error handling took 5 ms
-Loading script took 148 ms
-Loading save slot metadata took 19 ms
-Loading persistent took 0 ms
-Running init code took 16 ms
-Loading analysis data took 7 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 20 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 27 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 5 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 141 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 4 ms
-Loading error handling took 5 ms
-Loading script took 55 ms
-Loading save slot metadata took 15 ms
-Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 8 ms
+Analyze and compile ATL took 9 ms
 Reloading save slot metadata took 2 ms
-Dump and make backups took 18 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 32 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 12 ms
-Analyze screens took 1 ms
-Save screen analysis took 0 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 145 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 3 ms
-Loading error handling took 6 ms
-Loading script took 164 ms
-Loading save slot metadata took 19 ms
-Loading persistent took 0 ms
-Running init code took 19 ms
-Loading analysis data took 6 ms
-Analyze and compile ATL took 11 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
 Dump and make backups took 19 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
 Initial gc took 34 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 7 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 172 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 4 ms
-Loading error handling took 6 ms
-Loading script took 55 ms
-Loading save slot metadata took 15 ms
-Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 2 ms
-Dump and make backups took 18 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 32 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
@@ -501,7 +171,7 @@ Save screen analysis took 0 ms
 Save pyanalysis took 0 ms
 Save bytecode took 0 ms
 Running _start took 0 ms
-Interface start took 144 ms
+Interface start took 154 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1470, 956)
@@ -514,56 +184,68 @@ Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 25
 Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
 Maximum texture size: 4096x4096
 Resetting cache.
-Early init took 9 ms
+Early init took 13 ms
+Loading error handling took 5 ms
+Loading script took 107 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 0 ms
+Running init code took 18 ms
+Loading analysis data took 8 ms
+Analyze and compile ATL took 10 ms
+Reloading save slot metadata took 5 ms
+Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
+Dump and make backups took 21 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 44 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 7 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 8 ms
+Save bytecode took 1 ms
+Running _start took 0 ms
+Interface start took 163 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 14 ms
 Loading error handling took 7 ms
-Loading script took 159 ms
-Loading save slot metadata took 19 ms
+Loading script took 90 ms
+Loading save slot metadata took 22 ms
 Loading persistent took 0 ms
-
-The label merchant_4 is defined twice, at File "game/script_04_merchant.rpy", line 587:
-label merchant_4:
-and File "game/script_04_merchant.rpy", line 719:
-label merchant_4:
-
-DPI scale factor: 1.000000
-Interface start took 89 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 6 ms
-Loading error handling took 6 ms
-Loading script took 142 ms
-Loading save slot metadata took 14 ms
-Loading persistent took 0 ms
-Running init code took 15 ms
+Running init code took 23 ms
 Loading analysis data took 7 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 5 ms
+Analyze and compile ATL took 10 ms
+Reloading save slot metadata took 6 ms
 Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 20 ms
+Dump and make backups took 21 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 34 ms
+Initial gc took 39 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
 Cleaning stores took 0 ms
 Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 0 ms
+Analyze screens took 7 ms
+Save screen analysis took 9 ms
+Save pyanalysis took 8 ms
 Save bytecode took 0 ms
 Running _start took 0 ms
-Interface start took 149 ms
+Interface start took 169 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1470, 956)
@@ -576,53 +258,15 @@ Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 25
 Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
 Maximum texture size: 4096x4096
 Resetting cache.
-Early init took 3 ms
+Early init took 4 ms
 Loading error handling took 5 ms
-Loading script took 136 ms
-Loading save slot metadata took 18 ms
+Loading script took 57 ms
+Loading save slot metadata took 17 ms
 Loading persistent took 0 ms
-Running init code took 14 ms
+Running init code took 18 ms
 Loading analysis data took 6 ms
-Analyze and compile ATL took 8 ms
+Analyze and compile ATL took 9 ms
 Reloading save slot metadata took 2 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 30 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 172 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 3 ms
-Loading error handling took 5 ms
-Loading script took 137 ms
-Loading save slot metadata took 15 ms
-Loading persistent took 0 ms
-Running init code took 15 ms
-Loading analysis data took 7 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
 Dump and make backups took 20 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
@@ -631,8 +275,45 @@ DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
 Cleaning stores took 0 ms
+Load screen analysis took 13 ms
+Analyze screens took 1 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 154 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 13 ms
+Loading error handling took 6 ms
+Loading script took 121 ms
+Loading save slot metadata took 26 ms
+Loading persistent took 0 ms
+Running init code took 19 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 5 ms
+Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
+Dump and make backups took 20 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 39 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
 Load screen analysis took 0 ms
-Analyze screens took 6 ms
+Analyze screens took 7 ms
 Save screen analysis took 9 ms
 Save pyanalysis took 0 ms
 Save bytecode took 0 ms
@@ -650,177 +331,31 @@ Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 25
 Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
 Maximum texture size: 4096x4096
 Resetting cache.
-Early init took 9 ms
-Loading error handling took 6 ms
-Loading script took 180 ms
-Loading save slot metadata took 20 ms
-Loading persistent took 0 ms
-Running init code took 21 ms
-Loading analysis data took 6 ms
-Analyze and compile ATL took 11 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 20 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 41 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 9 ms
-Save pyanalysis took 8 ms
-Save bytecode took 1 ms
-Running _start took 0 ms
-Interface start took 198 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
 Early init took 3 ms
-Loading error handling took 6 ms
-Loading script took 178 ms
-Loading save slot metadata took 19 ms
-Loading persistent took 0 ms
-Running init code took 20 ms
-Loading analysis data took 6 ms
-Analyze and compile ATL took 11 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 20 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 42 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 9 ms
-Save pyanalysis took 7 ms
-Save bytecode took 1 ms
-Running _start took 0 ms
-Interface start took 194 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 12 ms
-Loading error handling took 7 ms
-Loading script took 80 ms
-Loading save slot metadata took 19 ms
-Loading persistent took 0 ms
-Running init code took 19 ms
-Loading analysis data took 6 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 5 ms
-Dump and make backups took 18 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 33 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 12 ms
-Analyze screens took 1 ms
-Save screen analysis took 0 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 153 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 7 ms
-Loading error handling took 7 ms
-Loading script took 175 ms
-Loading save slot metadata took 19 ms
-Loading persistent took 0 ms
-Running init code took 19 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 11 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 35 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 6 ms
-Save bytecode took 1 ms
-Running _start took 0 ms
-Interface start took 178 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 4 ms
-Loading error handling took 6 ms
-Loading script took 67 ms
-Loading save slot metadata took 15 ms
+Loading error handling took 4 ms
+Loading script took 95 ms
+Loading save slot metadata took 18 ms
 Loading persistent took 0 ms
 Running init code took 17 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 8 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 9 ms
 Reloading save slot metadata took 2 ms
-Dump and make backups took 18 ms
+Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
+Dump and make backups took 20 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 38 ms
+Initial gc took 44 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
 Cleaning stores took 0 ms
-Load screen analysis took 12 ms
-Analyze screens took 1 ms
-Save screen analysis took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 6 ms
+Save screen analysis took 10 ms
 Save pyanalysis took 0 ms
 Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 157 ms
+Running _start took 1 ms
+Interface start took 164 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1470, 956)
@@ -834,55 +369,18 @@ Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
 Maximum texture size: 4096x4096
 Resetting cache.
 Early init took 3 ms
-Loading error handling took 5 ms
-Loading script took 142 ms
-Loading save slot metadata took 15 ms
-Loading persistent took 0 ms
-Running init code took 15 ms
-Loading analysis data took 7 ms
-Analyze and compile ATL took 10 ms
-Reloading save slot metadata took 2 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 41 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 9 ms
-Save pyanalysis took 7 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 183 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 4 ms
 Loading error handling took 5 ms
 Loading script took 56 ms
-Loading save slot metadata took 15 ms
+Loading save slot metadata took 16 ms
 Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 8 ms
+Running init code took 18 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 9 ms
 Reloading save slot metadata took 2 ms
-Dump and make backups took 18 ms
+Dump and make backups took 19 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 38 ms
+Initial gc took 36 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
@@ -893,7 +391,7 @@ Save screen analysis took 0 ms
 Save pyanalysis took 0 ms
 Save bytecode took 0 ms
 Running _start took 0 ms
-Interface start took 155 ms
+Interface start took 167 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1470, 956)
@@ -905,165 +403,47 @@ Version: '2.1 Metal - 89.4'
 Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
 Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
 Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 8 ms
-Loading error handling took 7 ms
-Loading script took 157 ms
-Loading save slot metadata took 18 ms
-Loading persistent took 0 ms
-Running init code took 16 ms
-Loading analysis data took 7 ms
-Analyze and compile ATL took 9 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 35 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 0 ms
-Save bytecode took 1 ms
-Running _start took 0 ms
-Interface start took 183 ms
 
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 9 ms
-Loading error handling took 7 ms
-Loading script took 176 ms
-Loading save slot metadata took 19 ms
-Loading persistent took 0 ms
-Running init code took 20 ms
-Loading analysis data took 6 ms
-Analyze and compile ATL took 10 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 38 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 7 ms
-Save bytecode took 1 ms
-Running _start took 0 ms
-Interface start took 184 ms
+Full traceback:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+  File "renpy/ast.py", line 1703, in execute
+    next_node(renpy.game.context().lookup_return(pop=True))
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^ 
+  File "renpy/execution.py", line 799, in lookup_return
+    raise Exception("Could not find return label {!r}.".format(self.return_stack[-1]))
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
 
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 3 ms
-Loading error handling took 5 ms
-Loading script took 56 ms
-Loading save slot metadata took 15 ms
-Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 2 ms
-Dump and make backups took 18 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 38 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 12 ms
-Analyze screens took 1 ms
-Save screen analysis took 0 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 155 ms
+While running game code:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
 
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
+Full traceback:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+  File "renpy/ast.py", line 1703, in execute
+    next_node(renpy.game.context().lookup_return(pop=True))
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^ 
+  File "renpy/execution.py", line 799, in lookup_return
+    raise Exception("Could not find return label {!r}.".format(self.return_stack[-1]))
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+
+While running game code:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
 Resetting cache.
 Early init took 3 ms
 Loading error handling took 7 ms
-Loading script took 163 ms
-Loading save slot metadata took 19 ms
+Loading script took 81 ms
+Loading save slot metadata took 23 ms
 Loading persistent took 0 ms
-Running init code took 19 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 9 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 35 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 187 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 8 ms
-Loading error handling took 5 ms
-Loading script took 136 ms
-Loading save slot metadata took 15 ms
-Loading persistent took 0 ms
-Running init code took 15 ms
+Running init code took 23 ms
 Loading analysis data took 7 ms
 Analyze and compile ATL took 9 ms
-Reloading save slot metadata took 3 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 22 ms
+Reloading save slot metadata took 5 ms
+Dump and make backups took 20 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
 Initial gc took 39 ms
@@ -1071,160 +451,13 @@ DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
 Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 9 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 199 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 9 ms
-Loading error handling took 7 ms
-Loading script took 172 ms
-Loading save slot metadata took 19 ms
-Loading persistent took 0 ms
-Running init code took 21 ms
-Loading analysis data took 6 ms
-Analyze and compile ATL took 10 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 41 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 7 ms
-Save bytecode took 1 ms
-Running _start took 0 ms
-Interface start took 190 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 4 ms
-Loading error handling took 5 ms
-Loading script took 56 ms
-Loading save slot metadata took 16 ms
-Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 6 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 2 ms
-Dump and make backups took 18 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 42 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 12 ms
+Load screen analysis took 14 ms
 Analyze screens took 1 ms
 Save screen analysis took 0 ms
 Save pyanalysis took 0 ms
 Save bytecode took 0 ms
 Running _start took 0 ms
-Interface start took 161 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 8 ms
-Loading error handling took 7 ms
-Loading script took 177 ms
-Loading save slot metadata took 19 ms
-Loading persistent took 0 ms
-Running init code took 19 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 10 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 19 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 41 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 6 ms
-Save screen analysis took 8 ms
-Save pyanalysis took 7 ms
-Save bytecode took 1 ms
-Running _start took 0 ms
-Interface start took 193 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1470, 956)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Apple'
-Renderer: 'Apple M3'
-Version: '2.1 Metal - 89.4'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 3 ms
-Loading error handling took 7 ms
-Loading script took 164 ms
-Loading save slot metadata took 20 ms
-Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 9 ms
-Analyze and compile ATL took 9 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
-Dump and make backups took 22 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 51 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 3 ms
-Analyze screens took 7 ms
-Save screen analysis took 9 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 0 ms
-Interface start took 209 ms
+Interface start took 167 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1470, 956)
@@ -1242,19 +475,253 @@ Loading error handling took 5 ms
 Loading script took 57 ms
 Loading save slot metadata took 16 ms
 Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 8 ms
+Running init code took 18 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 9 ms
 Reloading save slot metadata took 2 ms
 Dump and make backups took 19 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 46 ms
+Initial gc took 36 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 14 ms
+Analyze screens took 1 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 165 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+  File "renpy/ast.py", line 1703, in execute
+    next_node(renpy.game.context().lookup_return(pop=True))
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^ 
+  File "renpy/execution.py", line 799, in lookup_return
+    raise Exception("Could not find return label {!r}.".format(self.return_stack[-1]))
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+
+While running game code:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+
+Full traceback:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+  File "renpy/ast.py", line 1703, in execute
+    next_node(renpy.game.context().lookup_return(pop=True))
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^ 
+  File "renpy/execution.py", line 799, in lookup_return
+    raise Exception("Could not find return label {!r}.".format(self.return_stack[-1]))
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+
+While running game code:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+Resetting cache.
+Early init took 4 ms
+Loading error handling took 5 ms
+Loading script took 58 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 0 ms
+Running init code took 18 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 6 ms
+Dump and make backups took 19 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 40 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 14 ms
+Analyze screens took 1 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 161 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+  File "renpy/ast.py", line 1703, in execute
+    next_node(renpy.game.context().lookup_return(pop=True))
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^ 
+  File "renpy/execution.py", line 799, in lookup_return
+    raise Exception("Could not find return label {!r}.".format(self.return_stack[-1]))
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+
+While running game code:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+Resetting cache.
+Early init took 4 ms
+Loading error handling took 5 ms
+Loading script took 58 ms
+Loading save slot metadata took 16 ms
+Loading persistent took 0 ms
+Running init code took 18 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 2 ms
+Dump and make backups took 19 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 37 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 14 ms
+Analyze screens took 1 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 163 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+  File "renpy/ast.py", line 1703, in execute
+    next_node(renpy.game.context().lookup_return(pop=True))
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^ 
+  File "renpy/execution.py", line 799, in lookup_return
+    raise Exception("Could not find return label {!r}.".format(self.return_stack[-1]))
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+
+While running game code:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+Resetting cache.
+Early init took 4 ms
+Loading error handling took 5 ms
+Loading script took 58 ms
+Loading save slot metadata took 16 ms
+Loading persistent took 0 ms
+Running init code took 18 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 2 ms
+Dump and make backups took 19 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 37 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
 Cleaning stores took 0 ms
 Load screen analysis took 13 ms
+Analyze screens took 1 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 163 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+  File "renpy/ast.py", line 1703, in execute
+    next_node(renpy.game.context().lookup_return(pop=True))
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^ 
+  File "renpy/execution.py", line 799, in lookup_return
+    raise Exception("Could not find return label {!r}.".format(self.return_stack[-1]))
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+
+While running game code:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+
+Full traceback:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+  File "renpy/ast.py", line 1703, in execute
+    next_node(renpy.game.context().lookup_return(pop=True))
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^ 
+  File "renpy/execution.py", line 799, in lookup_return
+    raise Exception("Could not find return label {!r}.".format(self.return_stack[-1]))
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+
+While running game code:
+  File "game/script_03_kitchen.rpy", line 58, in script
+    return
+Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+Resetting cache.
+Early init took 4 ms
+Loading error handling took 7 ms
+Loading script took 87 ms
+Loading save slot metadata took 20 ms
+Loading persistent took 0 ms
+Running init code took 21 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 5 ms
+Dump and make backups took 19 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 36 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 14 ms
 Analyze screens took 1 ms
 Save screen analysis took 0 ms
 Save pyanalysis took 0 ms
@@ -1273,20 +740,20 @@ Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 25
 Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
 Maximum texture size: 4096x4096
 Resetting cache.
-Early init took 14 ms
+Early init took 8 ms
 Loading error handling took 7 ms
-Loading script took 186 ms
+Loading script took 171 ms
 Loading save slot metadata took 22 ms
 Loading persistent took 0 ms
-Running init code took 20 ms
+Running init code took 21 ms
 Loading analysis data took 6 ms
-Analyze and compile ATL took 11 ms
+Analyze and compile ATL took 10 ms
 Reloading save slot metadata took 5 ms
 Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
 Dump and make backups took 20 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 45 ms
+Initial gc took 43 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
@@ -1294,10 +761,10 @@ Cleaning stores took 0 ms
 Load screen analysis took 0 ms
 Analyze screens took 6 ms
 Save screen analysis took 9 ms
-Save pyanalysis took 8 ms
+Save pyanalysis took 7 ms
 Save bytecode took 1 ms
 Running _start took 0 ms
-Interface start took 198 ms
+Interface start took 163 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1470, 956)
@@ -1310,30 +777,67 @@ Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 25
 Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
 Maximum texture size: 4096x4096
 Resetting cache.
-Early init took 3 ms
+Early init took 14 ms
+Loading error handling took 8 ms
+Loading script took 181 ms
+Loading save slot metadata took 22 ms
+Loading persistent took 0 ms
+Running init code took 22 ms
+Loading analysis data took 5 ms
+Analyze and compile ATL took 12 ms
+Reloading save slot metadata took 6 ms
+Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
+Dump and make backups took 21 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 33 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 6 ms
+Save screen analysis took 9 ms
+Save pyanalysis took 7 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 178 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 4 ms
 Loading error handling took 5 ms
-Loading script took 57 ms
+Loading script took 59 ms
 Loading save slot metadata took 16 ms
 Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 6 ms
+Running init code took 18 ms
+Loading analysis data took 7 ms
 Analyze and compile ATL took 9 ms
 Reloading save slot metadata took 2 ms
 Dump and make backups took 19 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 45 ms
+Initial gc took 39 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
 Cleaning stores took 0 ms
-Load screen analysis took 13 ms
+Load screen analysis took 15 ms
 Analyze screens took 1 ms
 Save screen analysis took 0 ms
 Save pyanalysis took 0 ms
 Save bytecode took 0 ms
 Running _start took 0 ms
-Interface start took 167 ms
+Interface start took 163 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1470, 956)
@@ -1348,18 +852,18 @@ Maximum texture size: 4096x4096
 Resetting cache.
 Early init took 3 ms
 Loading error handling took 6 ms
-Loading script took 169 ms
-Loading save slot metadata took 19 ms
+Loading script took 170 ms
+Loading save slot metadata took 22 ms
 Loading persistent took 0 ms
-Running init code took 19 ms
-Loading analysis data took 6 ms
+Running init code took 21 ms
+Loading analysis data took 7 ms
 Analyze and compile ATL took 10 ms
 Reloading save slot metadata took 5 ms
 Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
 Dump and make backups took 19 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 45 ms
+Initial gc took 33 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
@@ -1368,9 +872,82 @@ Load screen analysis took 0 ms
 Analyze screens took 6 ms
 Save screen analysis took 9 ms
 Save pyanalysis took 7 ms
+Save bytecode took 1 ms
+Running _start took 0 ms
+Interface start took 180 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 4 ms
+Loading error handling took 5 ms
+Loading script took 61 ms
+Loading save slot metadata took 16 ms
+Loading persistent took 0 ms
+Running init code took 19 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 2 ms
+Dump and make backups took 19 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 41 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 16 ms
+Analyze screens took 1 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
 Save bytecode took 0 ms
 Running _start took 0 ms
-Interface start took 202 ms
+Interface start took 171 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 4 ms
+Loading error handling took 7 ms
+Loading script took 176 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 0 ms
+Running init code took 19 ms
+Loading analysis data took 9 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 5 ms
+Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
+Dump and make backups took 22 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 40 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 6 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 179 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1470, 956)
@@ -1385,22 +962,22 @@ Maximum texture size: 4096x4096
 Resetting cache.
 Early init took 3 ms
 Loading error handling took 5 ms
-Loading script took 55 ms
-Loading save slot metadata took 15 ms
+Loading script took 59 ms
+Loading save slot metadata took 16 ms
 Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 8 ms
-Reloading save slot metadata took 2 ms
-Dump and make backups took 18 ms
+Running init code took 19 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 3 ms
+Dump and make backups took 20 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 46 ms
+Initial gc took 41 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
 Cleaning stores took 0 ms
-Load screen analysis took 12 ms
+Load screen analysis took 16 ms
 Analyze screens took 1 ms
 Save screen analysis took 0 ms
 Save pyanalysis took 0 ms
@@ -1418,6 +995,272 @@ Version: '2.1 Metal - 89.4'
 Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
 Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
 Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 4 ms
+Loading error handling took 6 ms
+Loading script took 183 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 0 ms
+Running init code took 24 ms
+Loading analysis data took 5 ms
+Analyze and compile ATL took 13 ms
+Reloading save slot metadata took 5 ms
+Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
+Dump and make backups took 21 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 37 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 6 ms
+Save screen analysis took 9 ms
+Save pyanalysis took 7 ms
+Save bytecode took 1 ms
+Running _start took 0 ms
+Interface start took 176 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 4 ms
+Loading error handling took 5 ms
+Loading script took 60 ms
+Loading save slot metadata took 16 ms
+Loading persistent took 0 ms
+Running init code took 18 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 2 ms
+Dump and make backups took 19 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 41 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 15 ms
+Analyze screens took 1 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 173 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3 ms
+Loading error handling took 5 ms
+Loading script took 145 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 0 ms
+Running init code took 18 ms
+Loading analysis data took 8 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 5 ms
+Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
+Dump and make backups took 23 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 46 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 7 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 182 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(697, 392)
+Maximum texture size: 4096x4096
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resize event: <Event(65533-VIDEORESIZE h=392, size=(697, 392), w=697)>
+Resetting cache.
+Early init took 9 ms
+Loading error handling took 8 ms
+Loading script took 84 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 0 ms
+Running init code took 20 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 5 ms
+Dump and make backups took 20 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 38 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 13 ms
+Analyze screens took 1 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 166 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 4 ms
+Loading error handling took 6 ms
+Loading script took 154 ms
+Loading save slot metadata took 19 ms
+Loading persistent took 0 ms
+Running init code took 19 ms
+Loading analysis data took 5 ms
+Analyze and compile ATL took 11 ms
+Reloading save slot metadata took 5 ms
+Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
+Dump and make backups took 20 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 43 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 6 ms
+Save screen analysis took 9 ms
+Save pyanalysis took 7 ms
+Save bytecode took 1 ms
+Running _start took 0 ms
+Interface start took 172 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3 ms
+Loading error handling took 6 ms
+Loading script took 56 ms
+Loading save slot metadata took 15 ms
+Loading persistent took 0 ms
+Running init code took 18 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 9 ms
+Reloading save slot metadata took 2 ms
+Dump and make backups took 19 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 44 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 15 ms
+Analyze screens took 1 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 177 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 4 ms
+Loading error handling took 7 ms
+Loading script took 180 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 0 ms
+Running init code took 20 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 11 ms
+Reloading save slot metadata took 5 ms
+Backing up script files to '/Users/jacquelyntan/Library/RenPy/backups/Rekioto':
+Dump and make backups took 20 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 35 ms
+DPI scale factor: 1.000000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 6 ms
+Save screen analysis took 9 ms
+Save pyanalysis took 7 ms
+Save bytecode took 1 ms
+Running _start took 0 ms
+Interface start took 174 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1470, 956)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'Apple'
+Renderer: 'Apple M3'
+Version: '2.1 Metal - 89.4'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1470, 'current_h': 956, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(697, 392)
+Maximum texture size: 4096x4096
+Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(1394, 784)
+Maximum texture size: 4096x4096
+Resize event: <Event(65533-VIDEORESIZE h=392, size=(697, 392), w=697)>
 Screen sizes: virtual=(1920, 1080) physical=(697, 392) drawable=(697, 392)
 Maximum texture size: 4096x4096
 Resize event: <Event(65533-VIDEORESIZE h=392, mod=0, size=(697, 392), w=697)>
