@@ -10,7 +10,7 @@ label kitchen_start:
             call expression intro
             $ set_flag(intro + "_seen")
         else:
-            naomi thinking "(Let's try the [dish_name!l] again.)"
+            naomi thinking "Let's try the [dish_name!l] again."
 
     jump kitchen
 
@@ -39,7 +39,7 @@ label kitchen:
     $ pot = []
     call screen kitchen
     if _return == "leave":
-        return
+        jump after_kitchen
 
     $ result = try_recipe()
     $ pot = []
@@ -48,20 +48,41 @@ label kitchen:
         xsize 1920
         ysize 1080
     if result == "not_yet":
-        naomi thinking "(It's good... but it's not what the café needs.)"
+        naomi thinking "It's good... but it's not what the café needs."
     elif result == "known":
-        naomi "(We already serve this.)"
+        naomi "We already serve this."
     elif result:
         show screen dish_reveal(result)
         call expression "unlock_" + result.lower()
         hide screen dish_reveal
         return
     else:
-        naomi troubled "(...No. That's not it.)"
+        naomi troubled "...No. That's not it."
     jump kitchen
 
 label unlock_steak:
     naomi happy "This is it."
     naomi thinking "A steak, cooked in butter, like how foreign guests know it."
     naomi happy "But with onions and soy sauce, like the beef hotpot that locals love."
-    return
+    jump after_kitchen
+
+label after_kitchen:
+    # Deduct timeslot and check if morning or afternoon
+    $ timeslot -= 1
+    if dayofweeknumber > 5:
+        return
+    else:
+        if timeslot == 1:
+            scene bg cafeleft with dissolve
+            menu:
+                naomi thinking "What should I do this afternoon?"
+                "Try new recipe" if kitchen_open():
+                    jump kitchen_start
+                "Work in cafe":
+                    jump work_cafe
+                "Go out":
+                    jump asakusa_small
+        if timeslot < 1:
+            naomi happy "Alright, I think that's enough for today."
+            hide screen kitchen
+            jump evening_time

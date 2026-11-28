@@ -193,7 +193,7 @@ label next_morning:
     menu:
         naomi sleepy "It's morning. What shall I do today?"        
         "Try new recipe" if kitchen_open():
-            call kitchen_start
+            jump kitchen_start
         "Work at the cafe":
             jump work_cafe
         "Go out":
