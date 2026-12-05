@@ -236,8 +236,9 @@ default cafe_menu = []  # today's selected specials (max 3)
 
 default all_menu = {
     "Pudding": True,
-    "Coffee": True,
     "Cake": True,
+    "Coffee": True,
+    "Tea": True,
     "Katsudon": False,
     "Omurice": False,
     "Curry": False,
@@ -268,8 +269,9 @@ default item_to_character = {
     "Steak": "merchant",
     "Katsudon": "fighter",
     "Omurice": "soldier",
-    "Coffee": ["musician", "doctor", "merchant", "fighter", "soldier"],
-    "Curry": ["soldier", "merchant", "fighter"],
+    "Coffee": ["merchant", "soldier","fighter"],
+    "Tea": ["musician", "doctor","fighter"],
+    "Curry": ["soldier", "fighter"],
 }
 
 # Story/key-scene progression counters

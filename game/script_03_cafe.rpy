@@ -4,7 +4,22 @@ label cafe_game:
     call screen cafe_game
     return
     
+# Entering the cafe from the map: offer the kitchen if it's open.
 label work_cafe:
+    scene bg cafeleft
+    play music "<from 1 to 79.5>spring.mp3" loop if_changed
+    if kitchen_open():
+        menu:
+            naomi thinking "What should I do at the cafe?"
+            "Try new recipe":
+                jump kitchen_start
+            "Work a shift":
+                pass
+    # falls through to work_cafe_shift
+
+# Start a shift directly. Use this from menus that already offer
+# "Try new recipe", so the player isn't asked twice.
+label work_cafe_shift:
     scene bg cafeleft
     play music "<from 1 to 79.5>spring.mp3" loop if_changed
     naomi happy "I'll work a shift at the cafe!"
@@ -157,27 +172,28 @@ label after_work_cafe:
     $ money += shift_tips
     kirako "Here you go, [shift_tips] yen in tips today."
 
-    # Deduct timeslot and check if morning or afternoon
-    $ timeslot -= 1
-    if dayofweeknumber > 5:
-        return
-    else:
-        if timeslot == 1:
-            naomi happy "Thank you!"
-            hide kirako with moveoutleft
-            scene bg cafeleft with pushright
-            menu:
-                naomi thinking "What should I do this afternoon?"
-                "Work in cafe":
-                    jump work_cafe
-                "Go out":
-                    stop music fadeout 3
-                    jump asakusa_small
-        if timeslot < 1:
-            kirako "Have a good rest, dear."
-            naomi happy "You too, good night!"
+    call end_activity("cafe_afternoon", "cafe_evening")
+
+# Shared end-of-shift scenes (also used by musician encounters at the cafe)
+label cafe_afternoon:
+    naomi happy "Thank you!"
+    hide kirako with moveoutleft
+    scene bg cafeleft with pushright
+    menu:
+        naomi thinking "What should I do this afternoon?"
+        "Try new recipe" if kitchen_open():
+            jump kitchen_start
+        "Work a shift":
+            jump work_cafe_shift
+        "Go out":
             stop music fadeout 3
-            jump evening_time
+            jump asakusa_small
+
+label cafe_evening:
+    kirako "Have a good rest, dear."
+    naomi happy "You too, good night!"
+    stop music fadeout 3
+    jump evening_time
 
 
 # ============================================

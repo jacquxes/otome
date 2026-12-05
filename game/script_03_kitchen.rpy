@@ -52,37 +52,49 @@ label kitchen:
     elif result == "known":
         naomi "We already serve this."
     elif result:
+        call expression "cooking_" + result.lower()
         show screen dish_reveal(result)
         call expression "unlock_" + result.lower()
         hide screen dish_reveal
-        return
+        jump after_kitchen
     else:
         naomi troubled "...No. That's not it."
     jump kitchen
+
+label cooking_steak:
+    naomi thinking "Butter first..."
+    naomi thinking "Then the soy sauce."
+    naomi sleepy "(This smell...)"
+    show text "{color=#ffffff}'Thanks for staying back with me.'{/color}":
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    hide text with dissolve
+    naomi troubled "(Someone said that to me...)"
+    naomi troubled "(Who...?)"
+    naomi surprised "Ah, the steak!"
+    return
 
 label unlock_steak:
     naomi happy "This is it."
     naomi thinking "A steak, cooked in butter, like how foreign guests know it."
     naomi happy "But with onions and soy sauce, like the beef hotpot that locals love."
-    jump after_kitchen
+    return
 
 label after_kitchen:
-    # Deduct timeslot and check if morning or afternoon
-    $ timeslot -= 1
-    if dayofweeknumber > 5:
-        return
-    else:
-        if timeslot == 1:
-            scene bg cafeleft with dissolve
-            menu:
-                naomi thinking "What should I do this afternoon?"
-                "Try new recipe" if kitchen_open():
-                    jump kitchen_start
-                "Work in cafe":
-                    jump work_cafe
-                "Go out":
-                    jump asakusa_small
-        if timeslot < 1:
-            naomi happy "Alright, I think that's enough for today."
-            hide screen kitchen
-            jump evening_time
+    call end_activity("kitchen_afternoon", "kitchen_evening")
+
+label kitchen_afternoon:
+    scene bg cafeleft with dissolve
+    menu:
+        naomi thinking "What should I do this afternoon?"
+        "Try new recipe" if kitchen_open():
+            jump kitchen_start
+        "Work a shift":
+            jump work_cafe_shift
+        "Go out":
+            jump asakusa_small
+
+label kitchen_evening:
+    naomi happy "Alright, I think that's enough for today."
+    jump evening_time

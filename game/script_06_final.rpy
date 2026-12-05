@@ -47,7 +47,7 @@ label merchant_final_irl:
         xalign 0.5 yalign 1.0 #full close
     show black2:
         xalign 0.5 yalign 0.0 #full close
-    hide window
+    window hide
     with Pixellate(2.0,5)
     show text "{color=#ffffff}Cedarwood...{/color}":
         xalign 0.5 yalign 0.8
@@ -310,7 +310,7 @@ label doctor_final_irl:
         xalign 0.5 yalign 1.0 #full close
     show black2:
         xalign 0.5 yalign 0.0 #full close
-    hide window
+    window hide
     with Pixellate(2.0,5)
     show text "{color=#ffffff}'Open your eyes, Naomi.'{/color}":
         xalign 0.5 yalign 0.8
@@ -578,7 +578,7 @@ label musician_final_irl:
         xalign 0.5 yalign 1.0 #full close
     show black2:
         xalign 0.5 yalign 0.0 #full close
-    hide window
+    window hide
     with Pixellate(2.0,5)
     show text "{color=#ffffff}'Naomi.'{/color}":
         xalign 0.5 yalign 0.8

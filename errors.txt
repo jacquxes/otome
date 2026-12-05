@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script_03_kitchen.rpy", line 10: expected '=' not found.
-    image im.Scale("images/bg kitchen.jpg", 1920, 1080)
-            ^
+File "game/script_03_kitchen.rpy", line 67: expected 'label_name' not found.
+    jump return
+        ^
 
 Ren'Py Version: Ren'Py 8.5.0.25111603
-Sun Nov 22 16:18:30 2026
+Sat Nov 28 16:19:53 2026

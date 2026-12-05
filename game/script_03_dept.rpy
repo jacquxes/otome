@@ -20,14 +20,7 @@ label dept_exit:
             hide screen clothes_counter
             hide screen cosmetics_counter
             hide screen dept_store
-            $ timeslot -= 1
-            if dayofweeknumber > 5:
-                return
-            else:
-                if timeslot == 1:
-                    jump ginza_small
-                if timeslot < 1:
-                    jump evening_time
+            call end_activity("ginza_small")
         "Stay":
             hide screen stationery_counter
             hide screen accessories_counter

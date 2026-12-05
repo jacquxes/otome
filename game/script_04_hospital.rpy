@@ -436,7 +436,7 @@ label doctor_5:
             scene clinic with Fade(0.2,0.5,2.0)
             pause
             naomi sleepy "(So warm...)"
-            hide window
+            window hide
             pause
             show clinic
             show doctor concerned:

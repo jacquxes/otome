@@ -1,23 +1,33 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/script_03_kitchen.rpy", line 58, in script
-    return
-Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+  File "game/script_02_day_choices.rpy", line 369, in script
+    jump expression evening
+  File "game/script_02_day_choices.rpy", line 369, in <module>
+    jump expression evening
+                    ^^^^^^^
+NameError: name 'evening' is not defined
 
 -- Full Traceback ------------------------------------------------------------
 
 Traceback (most recent call last):
-  File "game/script_03_kitchen.rpy", line 58, in script
-    return
-  File "renpy/ast.py", line 1703, in execute
-    next_node(renpy.game.context().lookup_return(pop=True))
-              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^ 
-  File "renpy/execution.py", line 799, in lookup_return
-    raise Exception("Could not find return label {!r}.".format(self.return_stack[-1]))
-Exception: Could not find return label ('game/script_02_day_choices.rpy', 1307763615, 2).
+  File "game/script_02_day_choices.rpy", line 369, in script
+    jump expression evening
+  File "renpy/ast.py", line 1923, in execute
+    target = renpy.python.py_eval(target)
+             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "renpy/python.py", line 1305, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1298, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/script_02_day_choices.rpy", line 369, in <module>
+    jump expression evening
+                    ^^^^^^^
+NameError: name 'evening' is not defined
 
 macOS-15.6.1-arm64-arm-64bit arm64
 Ren'Py 8.5.0.25111603
 Naomi in Romanceland 1.0
-Tue Nov 24 11:03:56 2026
+Sat Nov 28 16:41:27 2026

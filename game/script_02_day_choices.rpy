@@ -85,9 +85,9 @@ label next_morning:
         menu:
             naomi thinking "What shall I do this morning?"
             "Try new recipe" if kitchen_open():
-                call kitchen_start
-            "Work at the cafe":
-                jump work_cafe
+                jump kitchen_start
+            "Work a shift":
+                jump work_cafe_shift
             "Go out":
                 stop music fadeout 3
                 jump asakusa_small
@@ -194,8 +194,8 @@ label next_morning:
         naomi sleepy "It's morning. What shall I do today?"        
         "Try new recipe" if kitchen_open():
             jump kitchen_start
-        "Work at the cafe":
-            jump work_cafe
+        "Work a shift":
+            jump work_cafe_shift
         "Go out":
             stop music fadeout 3
             jump asakusa_small
@@ -224,8 +224,8 @@ label weekend_saturday:
         "Visit Asakusa Shrine":
             stop music fadeout 3.0
             call shrine
-        "Work at the cafe":
-            call work_cafe
+        "Work a shift":
+            call work_cafe_shift
     scene bg cafeleft with fade
     if musician_show_today():
         jump musician_show
@@ -239,8 +239,8 @@ label weekend_saturday:
         "Visit Asakusa Shrine":
             stop music fadeout 3.0
             call shrine
-        "Work at the cafe":
-            call work_cafe
+        "Work a shift":
+            call work_cafe_shift
     if merchant_event == True:
         jump merchant_dance
     else:
@@ -292,8 +292,8 @@ label weekend_sunday:
             call dept_store
         "Visit Asakusa Shrine":
             call shrine
-        "Work at the cafe":
-            call work_cafe
+        "Work a shift":
+            call work_cafe_shift
     scene bg cafeleft with fade
     if doctor_event == True:
         jump doctor_movie
@@ -306,8 +306,8 @@ label weekend_sunday:
                 call dept_store
             "Visit Asakusa Shrine":
                 call shrine
-            "Work at the cafe":
-                call work_cafe
+            "Work a shift":
+                call work_cafe_shift
     scene bg cafeleft with fade
     if musician_event == 3:
         jump musician_tower
@@ -348,6 +348,30 @@ label re_evening_time:
     hide cat with moveoutbottom
     naomi relieved "Goodnight to you too."
     call screen bedroom
+
+## Ends a half-day activity and moves on to the next part of the day.
+##
+##   call end_activity()                    -> afternoon: Asakusa map
+##   call end_activity("ginza_small")       -> afternoon: Ginza map
+##   call end_activity("kitchen_afternoon", "kitchen_evening")
+##                                          -> custom afternoon/evening scenes
+##
+## On weekends it returns to the weekend menu that called the activity.
+## Always use `call` (not `jump`) so the arguments are passed; the label
+## discards its own return address so the call stack doesn't grow.
+##
+## Note: pop_call() also discards the label's parameters, so the jump
+## target is copied into activity_next before popping.
+default activity_next = None
+
+label end_activity(afternoon="asakusa_small", evening="evening_time"):
+    $ timeslot -= 1
+    if dayofweeknumber > 5:
+        $ renpy.pop_call()
+        return
+    $ activity_next = afternoon if timeslot >= 1 else evening
+    $ renpy.pop_call()
+    jump expression activity_next
 
 label evening_time:
 
@@ -477,7 +501,6 @@ label movie_theatre:
 label dojo:
     
     scene bg dojo
-    $ timeslot -= 1
     $ strength += 1
     if strength >= 3:
         "I encounter a monster"
@@ -485,18 +508,10 @@ label dojo:
         "I became stronger"
     elif strength >= 1:
         "I died"
-    if timeslot == 1:
-        jump asakusa_small
-    if timeslot < 1:
-        jump evening_time
+    call end_activity()
 
 label tokyo_station:
 
     scene bg station
     pause
-    # Deduct timeslot and check if morning or afternoon
-    $ timeslot -= 1
-    if timeslot == 1:
-        jump ginza_small
-    if timeslot < 1:
-        jump evening_time
+    call end_activity("ginza_small")

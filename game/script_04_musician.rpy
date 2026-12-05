@@ -330,25 +330,14 @@ label musician_3:
             $ money += tips
             show kirako happy
             kirako "Here you go, [tips] yen in tips today."
-            
+
+            # Not returning to imperial_theatre, so drop its return address
+            $ renpy.pop_call()
             # Deduct timeslot and check if morning or afternoon
             $ timeslot -= 1
-            if timeslot == 1:
-                naomi happy "Thank you!"
-                hide kirako with dissolve
-                scene bg cafeleft with pushright
-                menu:
-                    naomi thinking "What should I do this afternoon?"
-                    "Work in cafe":
-                        jump work_cafe
-                    "Go out":
-                        stop music fadeout 3
-                        jump asakusa_small
-            if timeslot < 1:
-                kirako "Have a good rest, dear."
-                naomi happy "You too, good night!"
-                stop music fadeout 3
-                jump evening_time
+            if timeslot >= 1:
+                jump cafe_afternoon
+            jump cafe_evening
         "Listen to music":    
             hide fans_less with dissolve
             naomi sleepy "(I'll just listen for a while.)"
@@ -744,14 +733,14 @@ label musician_show:
     naomi thinking "(I hear his resolve, his passion.)"
     if flag("pre_musician_event_1"):
         show musician_cutscene_12
-        hide window
+        window hide
         pause
         naomi blush "(Is he looking at me?)"
         show musician_cutscene_12 as cutscene_copy at atl_dizzy
         naomi pain "(Ah!)"
         hide musician_cutscene_12
         naomi blush "(Was it just my imagination?)"
-        hide window
+        window hide
     else:
         hide black1
         hide black2
@@ -997,7 +986,7 @@ label musician_9a:
     musician "Let's go."
     hide bg imperial theatre
     hide musician
-    hide window
+    window hide
     show bg imperial theatre
     show musician happy:
         xalign 0.5
@@ -1089,25 +1078,13 @@ label musician_9a:
     kirako "Here you go, [tips] yen in tips today."
     $ story_flags["musician_8_day"] = totaldays
     
+    # Not returning to imperial_theatre, so drop its return address
+    $ renpy.pop_call()
     # Deduct timeslot and check if morning or afternoon
     $ timeslot -= 1
-    if timeslot == 1:
-        naomi happy "Thank you!"
-        hide kirako with dissolve
-        scene bg cafeleft with pushright
-        menu:
-            naomi thinking "What should I do this afternoon?"
-            "Work in cafe":
-                jump work_cafe
-            "Go out":
-                stop music fadeout 3
-                jump asakusa_small
-    if timeslot < 1:
-        kirako "Have a good rest, dear."
-        naomi happy "You too, good night!"
-        stop music fadeout 3
-        jump evening_time
-    return
+    if timeslot >= 1:
+        jump cafe_afternoon
+    jump cafe_evening
 
 label musician_9b:
     ticketer "Your cellist friend is back rehearsing with the orchestra."
@@ -1215,7 +1192,7 @@ label musician_tower:
     hide musician
     hide cafetableright
     hide bg caferight
-    hide window
+    window hide
     show bg ryounkaku:
         matrixcolor SaturationMatrix(1.2)
     show musician shy2:
@@ -1224,7 +1201,7 @@ label musician_tower:
     pause
     naomi surprised "This view, it's amazing."
     naomi relieved "From here, it feels like the city stretches out endlessly."
-    hide window
+    window hide
     pause
     musician "I feel free up here."
     show musician happy:
@@ -1237,7 +1214,7 @@ label musician_tower:
         if get_stage("musician") >= 2:
             show musician shy
             musician "..."
-            hide window
+            window hide
             pause
             naomi troubled "Hideo...?"
             musician "I'm... thinking."
@@ -1269,7 +1246,7 @@ label musician_tower:
         musician "Here, try it."
         naomi surprised "Me? But I can't... I don't even know how to..."
         musician "Like this."
-        hide window
+        window hide
         # Cutscene
         show musician_cutscene_2 with Fade(2.0,0.5,0.5)
         pause
@@ -1433,7 +1410,7 @@ label musician_ending_irl:
         xalign 0.5 yalign 1.0 #full close
     show black2:
         xalign 0.5 yalign 0.0 #full close
-    hide window
+    window hide
     with Pixellate(2.0,5)
     show text "{color=#ffffff}'Naomi.'{/color}":
         xalign 0.5 yalign 0.8

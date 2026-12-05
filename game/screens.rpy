@@ -238,22 +238,25 @@ style choice_button_text is default:
 ## This screen is shown at the end of the day.
 
 screen dev_overlay():
-    frame:
-        xalign 1.0 yalign 0.0
-        xpadding 20
-        ypadding 20
-        vbox:
-            spacing 6
-            text "total days: [totaldays] days left"
-            text "merchant pts: [relationship_points['merchant']]"
-            text "merchant stage: [get_stage('merchant')]"
-            text "café visits: [total_visits['merchant']]"
-            text "visited today: [visited_today['merchant']]"
-            text "encounters: [encounters['merchant']]"
-            text "office visits: [location_visits['office']]"
+    if dev_overlay == True:
+        frame:
+            xalign 1.0 yalign 0.0
+            xpadding 20
+            ypadding 20
+            vbox:
+                spacing 6
+                text "total days: [totaldays] days left"
+                text "merchant pts: [relationship_points['merchant']]"
+                text "merchant stage: [get_stage('merchant')]"
+                text "café visits: [total_visits['merchant']]"
+                text "visited today: [visited_today['merchant']]"
+                text "encounters: [encounters['merchant']]"
+                text "office visits: [location_visits['office']]"
 
 init python:
     config.overlay_screens.append("dev_overlay")
+
+default dev_overlay = False
 
 ## Bedroom screen ###############################################################
 ## This screen is shown at the end of the day.

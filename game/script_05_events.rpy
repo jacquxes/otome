@@ -167,7 +167,7 @@ label merchant_dance:
             pause 3.0
             xzoom -1.0
         naomi blush "(He's so close!)"
-        hide window
+        window hide
         hide merchant
         show merchant_cutscene_2:
             zoom 1.1 xalign 0.0 yalign 0.8
@@ -412,7 +412,7 @@ label doctor_movie:
         $ doctor_event = False
         $ doctor_ending = True
     else:
-        hide window
+        window hide
         show bg movie with Fade(2.0,0.5,2.0)
         show doctor concerned
         doctor "Are you alright?"

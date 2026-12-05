@@ -220,7 +220,7 @@ label merchant_1:
                 naomi thinking "Still, did you really need to make her cry?"
                 show merchant surprised
                 merchant "..."
-                $ add_point("merchant")
+                $ relationship_points["musician"] += 1
                 show merchant thinkingside
                 merchant "I could have handled it better."
                 show merchant thinking
@@ -255,6 +255,7 @@ label merchant_1:
         merchant "I had apologised to her for my conduct."
         show merchant scowlside
         merchant "Consider your meddling appreciated."
+        $ relationship_points["musician"] += 1
         show merchant frownside
         naomi thinking "(...is that his way of saying thanks?)"
         show merchant frown
@@ -361,6 +362,9 @@ label merchant_2:
     merchant "Come by my office and we'll discuss it."
     hide merchant with dissolve
     naomi troubled "..."
+    naomi thinking "Fujiya Apparel. The office is in Ginza."
+    naomi troubled "I wonder what he wants to discuss."
+    naomi thinking "I guess I can drop by when I'm in the area."
     show kirako pout
     kirako "Did I hear someone say proposal?"
     naomi blush "Not that kind of proposal!"
@@ -455,7 +459,7 @@ label merchant_3:
     merchant "Hm."
     merchant "So here's my proposal."
     show merchant frown
-    merchant "I want the Cafe Diamond in the store."
+    merchant "We move the Cafe Diamond into the store."
     naomi surprised "Cafe Diamond? In a department store?"
     show merchant scowlside
     merchant "In exchange, I want you to give me information about the neighbourhood."
@@ -606,6 +610,7 @@ label merchant_4:
     naomi surprised "So.. is it good enough?"
     show merchant happy
     merchant "Come down to the office. We'll discuss the move."
+    $ relationship_points["musician"] += 1
     hide merchant
     hide steak
     with dissolve
@@ -880,7 +885,7 @@ label merchant_5:
             pause
             merchant "You'll catch a cold."
             naomi sleepy "(This scent... Cedarwood...)"
-            hide window
+            window hide
             pause
             $ totaldays -= 1
             $ dayofweeknumber += 1

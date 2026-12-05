@@ -222,14 +222,7 @@ label shrine:
         linear 3.0 xalign 0.5 yalign 0.6 zoom 0.5
     menu:
         "Leave":
-            $ timeslot -= 1
-            if dayofweeknumber > 5:
-                return
-            else:
-                if timeslot == 1:
-                    jump asakusa_small
-                if timeslot < 1:
-                    jump evening_time
+            call end_activity()
         "Stay":
             jump shrine
 
