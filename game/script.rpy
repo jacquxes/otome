@@ -245,6 +245,10 @@ default all_menu = {
     "Steak": False,
 }
 
+default visit_reason = {}   # char -> menu item that brought them today
+
+
+
 # ============================================
 # RECIPES
 # ============================================
@@ -483,6 +487,58 @@ init python:
         elif "on_blocked" in entry:
             entry["on_blocked"]()
         return None
+
+# ============================================
+# MERCHANT FLAGS
+# ============================================
+
+default merchant_task_bag = []
+
+
+
+# Condition functions for merchant encounters
+init python:
+
+    def next_merchant_task():
+        if not merchant_task_bag:
+            merchant_task_bag.extend(merchant_office_tasks)
+            renpy.random.shuffle(merchant_task_bag)
+        return merchant_task_bag.pop()
+    
+    def merchant_6_condition():
+        # Overnight scene needs a weekday next morning
+        return dayofweeknumber < 5 and totaldays > 1
+
+    def merchant_7_condition():
+        # The meeting was the day after merchant_6
+        if flag("merchant_stayed_late"):
+            return True
+        return story_flags.get("merchant_6_day", -9999) - totaldays >= 1
+
+    merchant_encounter_table = {
+        3: {"label": "merchant_3"},
+        5: {"label": "merchant_5"},
+        6: {"condition": merchant_7_condition, "label": "merchant_6"},
+        7: {"condition": merchant_7_condition, "label": "merchant_7"},
+    }
+
+    def get_merchant_action():
+        entry = merchant_encounter_table.get(encounters["merchant"])
+        if not entry:
+            return None
+        condition = entry.get("condition")
+        if condition is None or condition():
+            return entry["label"]
+        return None
+    
+    merchant_office_tasks = [
+        "office_task_floor",
+        "office_task_tableware",
+        "office_task_prices",
+        "office_task_hours",
+        "office_task_roof",
+    ]
+
 
 # ============================================
 # ITEMS

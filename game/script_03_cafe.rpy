@@ -38,6 +38,7 @@ label check_cafe_visits:
         already_picked = set()
         fixed_chars_today = []
         forced_char = None
+        visit_reason = {}
 
         # Check for forced encounter triggers first
         for char, triggers in cafe_encounter_triggers.items():
@@ -49,7 +50,9 @@ label check_cafe_visits:
                 cond_match = trigger["condition"]() if trigger["condition"] else True
                 if item_match and cond_match:
                     forced_char = char
+                    visit_reason[char] = trigger["item"]
                     break
+
 
         if forced_char:
             already_picked.add(forced_char)
@@ -64,6 +67,7 @@ label check_cafe_visits:
                 continue
             if mapping in unlocked_chars and not visited_today[mapping] and mapping not in already_picked:
                 eligible.append(mapping)
+                visit_reason[mapping] = item
                 already_picked.add(mapping)
                 fixed_chars_today.append(mapping)
 
@@ -84,6 +88,7 @@ label check_cafe_visits:
                     candidates_sorted = sorted(candidates, key=lambda c: encounters[c], reverse=True)
                 chosen = candidates_sorted[0]
                 eligible.append(chosen)
+                visit_reason[chosen] = item
                 already_picked.add(chosen)
 
         # Slot selection
@@ -278,13 +283,23 @@ label casual_merchant:
     show cafetableright zorder 3.0
     if encounters["merchant"] == 2:
         call merchant_2
+    elif encounters["merchant"] == 4:
+        call merchant_cafe_waiting
+    elif 5 <= encounters["merchant"] <= 7:
+        call merchant_cafe_busy
     else:
+        $ order = visit_reason.get("merchant", "Coffee")
         show merchant frownside with dissolve:
             xalign 0.5
-        merchant "A coffee."
+        if order == "Steak":
+            merchant "The steak."
+        elif order == "Curry":
+            merchant "Curry rice."
+        else:
+            merchant "A coffee."
         naomi happy "Coming right up."
         window hide
-        show coffee zorder 3.0:
+        show expression ("images/cafe/" + order + ".png") as order_dish zorder 3.0:
             xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
             easein 1.0 ypos 0.7 zpos 0
         pause
@@ -307,9 +322,9 @@ label casual_merchant:
             merchant "Something like that."
             naomi blush "..."
             show merchant frownside
-            hide merchant with moveoutleft
+            hide merchant with dissolve
+        hide order_dish with dissolve
     return
-
 
 # label musician_1:
 #     show cafetableright zorder 3.0

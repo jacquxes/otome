@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script_03_kitchen.rpy", line 67: expected 'label_name' not found.
-    jump return
-        ^
+File "game/script_04_merchant.rpy", line 1408: Line is indented, but the preceding say statement statement does not expect a block. Please check this line's indentation. You may have forgotten a colon (:).
+    show merchant smile
+    ^
 
 Ren'Py Version: Ren'Py 8.5.0.25111603
-Sat Nov 28 16:19:53 2026
+Sun Dec 20 16:47:41 2026
