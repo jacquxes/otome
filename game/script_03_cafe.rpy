@@ -63,7 +63,7 @@ label check_cafe_visits:
             mapping = item_to_character.get(item)
             if mapping is None or isinstance(mapping, list):
                 continue
-            if mapping == "musician" and musician_casual_paused():
+            if casual_paused(mapping):
                 continue
             if mapping in unlocked_chars and not visited_today[mapping] and mapping not in already_picked:
                 eligible.append(mapping)
@@ -79,7 +79,7 @@ label check_cafe_visits:
             candidates = [
                 c for c in mapping
                 if c in unlocked_chars and not visited_today[c] and c not in already_picked
-                and not (c == "musician" and musician_casual_paused())
+                and not casual_paused(c)
             ]
             if candidates:
                 if renpy.random.random() < CATCHUP_CHANCE:
@@ -167,8 +167,14 @@ label after_work_cafe:
     image order2 = "images/cafe/[cafe_menu[2]].png"
     show order2:
         xalign 0.8 yalign 0.55 xzoom 0.1 yzoom 0.1
+
+    if flag("merchant_new_dish") and not flag("kirako_move_seen"):
+        call kirako_move_talk
         
     call check_cafe_visits
+
+    if flag("merchant_setback_seen") and not flag("merchant_tally_seen") and "Steak" in cafe_menu:
+        call merchant_cafe_tally
 
     show cafetableright zorder 3.0
     show kirako happy with dissolve
@@ -326,103 +332,54 @@ label casual_merchant:
         hide order_dish with dissolve
     return
 
-# label musician_1:
-#     show cafetableright zorder 3.0
-#     show musician shy with moveinleft:
-#         xalign 0.5
-#     $ musician_name = "???"
-#     musician "..."
-#     naomi surprised "(He's carrying a shamisen?)"
-#     naomi troubled "(He looks unfriendly...)"
-#     naomi troubled "What would you like to have?"
-#     show musician shy2
-#     musician "...Pudding, please."
-#     naomi relieved "One Pudding à la Mode. Please wait a moment."
-#     window hide
-#     show musician shy
-#     image pudding = "images/cafe/Pudding.png"
-#     show pudding zorder 3.0:
-#         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
-#         easein 1.0 ypos 0.7 zpos 0
-#         linear 0.1 xzoom 1.0 yzoom 0.9 ypos 0.7
-#         linear 0.1 xzoom 1.0 yzoom 1.0 ypos 0.7
-#     pause
-#     hide pudding
-#     image pudding_no = "images/cafe/pudding_no.png"
-#     image pudding_cherry = "images/cafe/pudding_cherry.png"
-#     show pudding_no zorder 3.0:
-#         xalign 0.5 ypos 0.7 zoom 0.5
-#     show pudding_cherry zorder 4.0:
-#         xalign 0.46 ypos 0.75 zoom 0.5
-#         easeout_circ 0.8 align (0.4, 0.85) knot (0.41, 0.83) zpos 150 zoom 0.6
-#         ease 0.6 align (0.35, 0.85) knot (0.37, 0.82)
-#     show musician shy2
-#     pause
-#     naomi surprised "..."
-#     musician "..."
-#     naomi blush "I'm so sorry!"
-#     show musician happy
-#     musician "...It's alright."
-#     naomi troubled "But..."
-#     show musician happy
-#     musician "It's alright, everyone makes mistakes starting out."
-#     image musician glitched:
-#         glitch("musician happy")
-#         pause 0.1
-#         glitch("musician happy",offset=60,randomkey=None)
-#         pause 0.1
-#         glitch("musician happy")
-#         pause 0.1
-#         "musician happy"
-#     show musician glitched
-#     naomi relieved "(He's nicer than I thought.)"
-#     show musician thinking
-#     musician "You're new here, right?"
-#     naomi blush "Uh, yes..."
-#     naomi surprised "How did you know?"
-#     show musician shy
-#     musician "...I come here often."
-#     naomi blush "(Of course he does! Why did I even ask him?)"
-#     show musician shy2
-#     musician "...deo"
-#     naomi thinking "Mm?"
-#     show musician shy
-#     musician "...Hideo."
-#     naomi thinking "Hideo?"
-#     naomi surprised "Ah!"
-#     naomi relieved "I'm Naomi."
-#     naomi happy "It's nice to meet you."
-#     $ musician_name = "Hideo"
-#     show musician thinking
-#     musician "You..."
-#     show musician shy
-#     musician "You have a lovely name."
-#     naomi blush "Thank you..."
-#     naomi troubled "Umm.. If it's not too much trouble to ask..."
-#     show musician shy
-#     naomi troubled "I actually came to the city to look for a job."
-#     naomi relieved "If you know somewhere that is hiring, please let me know!"
-#     show musician shy2
-#     musician "Hmm..."
-#     show musician thinking
-#     musician "The Imperial Theatre might need ticketing staff."
-#     musician "Perhaps I could introduce you to the theatre manager."
-#     naomi surprised "Really? That would be helpful!"
-#     show musician shy
-#     musician "I'm there on weekdays."
-#     show musician shy2
-#     musician "You can come by anytime."
-#     naomi happy "Thank you Hideo, I'll meet you there!"
-#     show musician happy
-#     musician "See you."
-#     $ unlock_imp_th = True
-#     $ encounters["musician"] += 1
-#     hide musician
-#     hide pudding
-#     with moveoutleft
-#     return
 
+# ============================================
+# KIRAKO SCENES
+# ============================================
 
+# Naomi tells Kirako about the move (after merchant_3)
+label kirako_move_talk:
+    show cafetableright zorder 3.0
+    show kirako happy with dissolve
+    kirako "Thank you for your-"
+    naomi thinking "(I should tell her about the move.)"
+    show kirako pout
+    kirako "What's the matter, my dear?"
+    naomi troubled "Kirako... You said customers have been scarce lately."
+    show kirako angry
+    kirako "Yes, well. It's been affecting everyone on this street, frankly."
+    naomi thinking "What if I told you, there might be a way to change that?"
+    show kirako pout
+    kirako "..."
+    naomi thinking "There's someone who's been coming in for coffee."
+    naomi thinking "He's a director in Fujiya."
+    show kirako happy
+    kirako "Fujiya? The big department store in Ginza?"
+    naomi happy "They're opening a new store here in Asakusa."
+    naomi happy "And he wants Cafe Diamond inside it."
+    show kirako pout
+    kirako "Inside a department store? My café?"
+    naomi thinking "We would have business from people visiting the department store."
+    naomi happy "And our regulars will still be able to come visit."
+    show kirako pout
+    kirako "..."
+    naomi troubled "But nothing's decided yet, we just started talking about it."
+    naomi troubled "I wanted to talk to you about it first before-"
+    show kirako happy
+    kirako "I think it's worth a try!"
+    naomi surprised "You don't mind?"
+    show kirako wink
+    kirako "On one condition."
+    show kirako pout
+    kirako "It stays Cafe Diamond. Not 'Fujiya Café' or some such."
+    naomi happy "I'll make sure of it."
+    show kirako wink
+    kirako "A whole café, just for you. How romantic."
+    naomi blush "It's business!"
+    show kirako happy
+    kirako "Sure, dear."
+    $ set_flag("kirako_move_seen")
+    return
 
 label doctor_0:
     show cafetableright zorder 3.0

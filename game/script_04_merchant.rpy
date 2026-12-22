@@ -30,6 +30,8 @@ label office_bldg:
 label merchant_office_default:
     if encounters["merchant"] == 4:
         call merchant_office_waiting
+    if encounters["merchant"] == 9:
+        call merchant_office_unavailable
         return
 
     $ guy_display = True
@@ -212,80 +214,37 @@ label office_task_roof:
     merchant "The second one, then."
     return
 
-    # scene bg office:
-    #     xalign 0.8 yalign 0.0
-    
-    # if merchant_ending == True:
-    #     if merchant_courage > 2:
-    #         jump merchant_final_irl
-    #     else:
-    #         jump merchant_final_not
-    # if totaldays == 0:
-    #     jump office_ending
+# Office visit between merchant_8 and merchant_9
+label merchant_office_unavailable:
+    show staff happy:
+        xalign 0.6 zoom 1.5 yalign 0.1
+    if not flag("merchant_unavailable_seen"):
+        $ set_flag("merchant_unavailable_seen")
+        staff "Oh, miss. Good morning."
+        staff "I'm afraid the director isn't seeing anyone today."
+        naomi troubled "Is he alright?"
+        staff "He's been working on the cost reports day and night."
+        if merchant_setback == "stepped_in":
+            staff "Thank you for speaking up for me the other day."
+            staff "But please don't be too hard on him. He's under a lot of pressure."
+            naomi troubled "(I only made things worse...)"
+        else:
+            staff "He apologised to me, the day after."
+            naomi surprised "He apologised?"
+            staff "He's been different, since you started coming here."
+            naomi relieved "(Yujiro...)"
+    else:
+        staff "I'm sorry, miss. The director still isn't available to meet."
+        naomi troubled "I see..."
 
-    # if encounters["merchant"] == 3:
-    #     call merchant_3
-    # elif encounters["merchant"] == 4:
-    #     call merchant_office_waiting
-    # elif encounters["merchant"] == 5:
-    #     call merchant_5
-    # elif merchant_job == 4 and enable_merchant_event_1 == True:
-    #     call merchant_6
-    # else:
-    #     show merchant scowlfront:
-    #         xalign 0.5 yalign 0.0
-    #     merchant "Here, work on this."
-    #     show paperstack:
-    #         xpos 0.4 ypos 0.5 zpos 0 zoom 0.5
-    #         easein 1.0 xpos 0.4 ypos 0.55 zpos 800
-    #     show merchant frownside
-    #     merchant "I'll come back later."
-    #     hide merchant with moveoutright
-
-    # show time:
-    #     xalign 0.5 yalign 0.5
-    #     ease 1.0 rotate 45
-    #     ease 1.0 rotate -45
-    #     ease 1.0 rotate 0
-    # naomi thinking "..."
-    # hide time
-    # hide paperstack
-    # $ timeslot -= 1
-    # naomi sleepy "I'm finally done."
-    # if merchant_job == 3 and totaldays > 6:
-    #     $ enable_merchant_event_1 = True
-    #     jump merchant_5
-    # show merchant frownside:
-    #     xalign 0.5 yalign 0.0
-    # with moveinleft
-    # merchant "Done?"
-    # naomi relieved "Yes! Here you go."
-    # show paperstack:
-    #     xpos 0.3 ypos 0.55 zpos 800
-    #     easein 1.0 xpos 0.4 ypos 0.6 zpos 0 zoom 0.5
-    # $ salary = renpy.random.randint(20, 25)
-    # $ money += salary
-    # show merchant frown
-    # merchant "Thanks. Here's [salary] yen for today's work."
-    # naomi happy "Thanks!"
-    # if merchant_job == 7 and totaldays > 2:
-    #     call merchant_7
-    # $ merchant_job += 1
-    # $ timeslot -= 1
-    # if timeslot == 1:
-    #     naomi thinking "Where should I go next?"
-    #     jump ginza_small
-    #     # menu:
-    #     #     "Stay for the afternoon":
-    #     #         naomi happy "Sure, I'll stay for the afternoon."
-    #     #         jump office_bldg
-    #     #     "Go out":
-    #     #         naomi relieved "No, I'll head off now."
-    #     #         merchant "Bye."
-    #     #         jump ginza_small
-    # if timeslot < 1:
-    #     naomi relieved "I'll head home now."
-    #     jump evening_time
+    if not flag("merchant_tally_seen"):
+        naomi thinking "(Cost reports... If I could show him the café is worth keeping...)"
+        naomi thinking "(I should count how many people come in for the steak.)"
+    else:
+        naomi thinking "(I'll have to wait for him to come by the café.)"
+        naomi thinking "(If the steak's on the menu, he might.)"
+    hide staff with dissolve
+    return
 
 label merchant_0:
     $ encounters["merchant"] += 1
@@ -1557,7 +1516,28 @@ label merchant_8:
     with fade
     naomi troubled "(Leave it to him...)"
     naomi angry "(No. The café is my business too.)"
+    naomi thinking "(The steak... I need to show how many people come for it.)"
     $ set_flag("merchant_setback_seen")
+    return
+
+# Café beat after merchant_8: Naomi gathers proof
+label merchant_cafe_tally:
+    naomi thinking "(Another steak... that's twelve today.)"
+    naomi thinking "(If I can show the president how many people come for it...)"
+    customer "I came back for the steak again."
+    customer "Me too. I brought my whole office this time."
+    naomi happy "(Thirteen. Fourteen...)"
+
+    customer "By the way, did you hear? Endo is back in Tokyo."
+    customer "Endo? The man who builds the fairground machines?"
+    customer "His wooden horses move all by themselves. Light as anything, too."
+    naomi surprised "(Rides... light enough for a roof?)"
+    customer "I always spot him at the Imperial Hotel's Saturday dance when he's in town."
+    naomi thinking "(The roof that can't hold the rides...)"
+    naomi angry "(If anyone could build rides for that roof, it's him.)"
+
+    $ set_flag("merchant_tally_seen")
+    $ story_flags["merchant_tally_day"] = totaldays
     return
 
 # label merchant_8:

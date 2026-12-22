@@ -329,10 +329,12 @@ default cafe_encounter_triggers = {
     "merchant": {
         1: {"item": "Coffee", "condition": None},
         4: {"item": "Steak", "condition": None},
+        9: {"item": "Steak", "condition": merchant_9_condition},
     }
     # simple item-only example:
     # "doctor": {3: {"item": "Cake", "condition": None}},
 }
+
 
 # Tuning
 define CATCHUP_CHANCE = 0.25
@@ -493,8 +495,7 @@ init python:
 # ============================================
 
 default merchant_task_bag = []
-
-
+default merchant_setback = None
 
 # Condition functions for merchant encounters
 init python:
@@ -515,10 +516,20 @@ init python:
             return True
         return story_flags.get("merchant_6_day", -9999) - totaldays >= 1
 
+    def merchant_casual_paused():
+        # After the setback, until he comes back in merchant_9
+        return encounters["merchant"] == 9
+
+    def merchant_9_condition():
+        # After the tally, on a later day
+        if not flag("merchant_tally_seen"):
+            return False
+        return story_flags.get("merchant_tally_day", -9999) - totaldays >= 1
+
     merchant_encounter_table = {
         3: {"label": "merchant_3"},
         5: {"label": "merchant_5"},
-        6: {"condition": merchant_7_condition, "label": "merchant_6"},
+        6: {"condition": merchant_6_condition, "label": "merchant_6"},
         7: {"condition": merchant_7_condition, "label": "merchant_7"},
         8: {"label": "merchant_8"}
     }
@@ -540,6 +551,18 @@ init python:
         "office_task_roof",
     ]
 
+# ============================================
+# CAFE PAUSE
+# ============================================
+
+init python:
+
+    def casual_paused(char):
+        if char == "musician":
+            return musician_casual_paused()
+        if char == "merchant":
+            return merchant_casual_paused()
+        return False
 
 # ============================================
 # ITEMS
