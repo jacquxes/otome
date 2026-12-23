@@ -168,17 +168,24 @@ label after_work_cafe:
     show order2:
         xalign 0.8 yalign 0.55 xzoom 0.1 yzoom 0.1
 
-    if flag("merchant_new_dish") and not flag("kirako_move_seen"):
-        call kirako_move_talk
-        
+    # Kirako's talk about the move closes this shift, so keep Yujiro
+    # away today; merchant_4 then plays on a later shift.
+    $ kirako_talk_due = flag("merchant_new_dish") and not flag("kirako_move_seen")
+    if kirako_talk_due:
+        $ visited_today["merchant"] = True
+
     call check_cafe_visits
 
     if flag("merchant_setback_seen") and not flag("merchant_tally_seen") and "Steak" in cafe_menu:
         call merchant_cafe_tally
 
-    show cafetableright zorder 3.0
-    show kirako happy with dissolve
-    kirako "Thank you for your help Naomi!"
+    if kirako_talk_due:
+        # Opens with Kirako's interrupted "Thank you for your-"
+        call kirako_move_talk
+    else:
+        show cafetableright zorder 3.0
+        show kirako happy with dissolve
+        kirako "Thank you for your help Naomi!"
     # $ tips = renpy.random.randint(10, 15)
     $ money += shift_tips
     kirako "Here you go, [shift_tips] yen in tips today."

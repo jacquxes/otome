@@ -224,6 +224,7 @@ define config.tag_transform["nurse"] = Transform(zoom=0.6)
 define ticketer = Character("Ticket Staff", color="#000000")
 define customer = Character("Customer", color="#000000")
 define fan = Character("Fan", color='#000000')
+define father = Character("President", color="#000000")
 
 define stranger = Character("Stranger",image="stranger")
 define config.tag_transform["stranger"] = Transform(zoom=0.5)
@@ -330,6 +331,7 @@ default cafe_encounter_triggers = {
         1: {"item": "Coffee", "condition": None},
         4: {"item": "Steak", "condition": None},
         9: {"item": "Steak", "condition": merchant_9_condition},
+        10: {"item": "Steak", "condition": merchant_10_condition},
     }
     # simple item-only example:
     # "doctor": {3: {"item": "Cake", "condition": None}},
@@ -517,14 +519,18 @@ init python:
         return story_flags.get("merchant_6_day", -9999) - totaldays >= 1
 
     def merchant_casual_paused():
-        # After the setback, until he comes back in merchant_9
-        return encounters["merchant"] == 9
+        # From the setback until the president's visit in merchant_10
+        return encounters["merchant"] in (9, 10)
 
     def merchant_9_condition():
         # After the tally, on a later day
         if not flag("merchant_tally_seen"):
             return False
         return story_flags.get("merchant_tally_day", -9999) - totaldays >= 1
+
+    def merchant_10_condition():
+        # The president visits on a later day than merchant_9
+        return story_flags.get("merchant_9_day", -9999) - totaldays >= 1
 
     merchant_encounter_table = {
         3: {"label": "merchant_3"},
