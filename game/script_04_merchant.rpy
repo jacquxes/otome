@@ -4,7 +4,7 @@ label office_bldg:
         xalign 0.8 yalign 0.0
 
     if merchant_ending == True:
-        if get_stage("merchant") >= 5:
+        if relationship_points["merchant"] >= 4:
             jump merchant_final_irl
         else:
             jump merchant_final_not
@@ -30,8 +30,12 @@ label office_bldg:
 label merchant_office_default:
     if encounters["merchant"] == 4:
         call merchant_office_waiting
+        return
     if encounters["merchant"] == 9:
         call merchant_office_unavailable
+        return
+    if encounters["merchant"] == 10:
+        call merchant_office_before_visit
         return
 
     $ guy_display = True
@@ -244,6 +248,18 @@ label merchant_office_unavailable:
         naomi thinking "(I'll have to wait for him to come by the café.)"
         naomi thinking "(If the steak's on the menu, he might.)"
     hide staff with dissolve
+    return
+
+# Office visit between merchant_9 and merchant_10
+label merchant_office_before_visit:
+    show merchant frown with dissolve:
+        xalign 0.5 yalign 0.0
+    merchant "The old man agreed to come."
+    naomi surprised "Really?"
+    show merchant frownside
+    merchant "Keep the steak on the menu."
+    naomi happy "I'll be ready."
+    hide merchant with dissolve
     return
 
 label merchant_0:
@@ -1798,6 +1814,85 @@ label merchant_10:
     window hide
     hide merchant with dissolve
     naomi relieved "(The café is staying.)"
+    return
+
+# Office: Endo and the dance invite
+label merchant_11:
+    $ encounters["merchant"] += 1
+    show merchant thinking:
+        xalign 0.65 yalign 0.23 zoom 0.3
+    show office_table:
+        xalign 0.8 yalign 1.0 zoom 0.5
+    with dissolve
+    naomi happy "Good morning!"
+    show merchant happy:
+        xalign 0.65 yalign 0.23 zoom 0.3
+    merchant "You came."
+    show bg office:
+        linear 2.0 xalign 0.8 yalign 0.0 zoom 2.0
+    show office_table:
+        linear 2.0 xalign 0.8 ypos 2.1 zoom 1.1
+    show merchant frown:
+        linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
+    $ guy_display = True
+    merchant "The café is settled. The roof isn't."
+    show merchant frownside
+    merchant "What did you want to tell me about?"
+    naomi surprised "You remembered?"
+    show merchant frown
+    merchant "I said one thing at a time."
+    merchant "This is the next thing."
+
+    # Endo
+    naomi thinking "There's a man called Endo. He builds fairground machines."
+    naomi happy "They say his wooden horses are light as anything."
+    show merchant surprised
+    merchant "Endo..."
+    show merchant resigned
+    merchant "I've written to him three times. He never replies."
+    naomi smirk "He goes to the Saturday dance at the Imperial Hotel."
+    show merchant surprised
+    merchant "How do you know that?"
+    naomi happy "I listen to my customers."
+    show merchant happy
+    merchant "...I should visit your café more often."
+
+    # The invite
+    show merchant thinkingside
+    merchant "Saturday."
+    show merchant frown
+    merchant "Are you free this Saturday?"
+    naomi surprised "Me?"
+    show merchant frownside
+    merchant "It's the rule of the dance hall. You have to bring a partner."
+    naomi thinking "(Is there really a rule like that?)"
+    show merchant thinkingside
+    merchant "..."
+    naomi blush "(He won't look at me.)"
+    naomi relieved "Alright. I'll go with you."
+    $ merchant_event = True
+    show merchant happy
+    merchant "Good."
+    show merchant frownside
+    merchant "I'll pick you up at the café."
+    merchant "Wear something you can dance in."
+    naomi surprised "Dance? I thought we were going to see Endo."
+    show merchant surprised
+    merchant "..."
+    show merchant frownside
+    merchant "We are."
+    $ guy_display = False
+    window hide
+    hide merchant
+    hide office_table
+    show bg office:
+        xalign 0.8 yalign 0.0 zoom 1.0
+    with fade
+    naomi blush "(It's just work. It's just work.)"
+    if "dress_flapper" in wardrobe_dress:
+        naomi happy "(I have just the dress for it.)"
+    else:
+        naomi troubled "(I should look for a dress at the department store.)"
     return
 
 # label merchant_8:

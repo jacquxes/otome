@@ -130,51 +130,15 @@ label next_morning:
             naomi thinking "We need to get ready for Hideo's performance tonight."
             naomi happy "It'll be a full house, I'm sure."
             jump musician_12
+        if merchant_ending == True:
+            naomi thinking "(Yujiro will be at the office.)"
+            jump office_bldg
         show kirako pout with moveinright        
         show table_left:
             xalign 1.0 yalign 1.0 zoom 0.5
         kirako "Oh Naomi, how time flies!" 
         kirako "I can't believe it's been a month already."
         naomi relieved "It feels like yesterday that I arrived."
-        # kirako "Have you found a place to take you in?"
-        # menu:
-        #     naomi happy "Yes, I'll work at..."
-        #     "The Imperial Theatre" if musician_job >=7:
-        #         naomi happy "The Imperial Theatre."
-        #         show kirako happy
-        #         kirako "A lovely place."
-        #         show kirako wink
-        #         kirako "I'll find you when I need to get my hands on those sold-out shows!"
-        #         naomi happy "Most certainly!"
-        #         naomi happy "Thank you letting me stay here. I will head over now."
-        #         show kirako pout
-        #         kirako "Goodbye dear!"
-        #         jump imperial_theatre
-        #     "The hospital" if doctor_job >=7:
-        #         naomi happy "The hospital."
-        #         show kirako happy
-        #         kirako "A place for healing."
-        #         show kirako wink
-        #         kirako "I'll know who to look for when I'm sick."
-        #         naomi happy "Most certainly!"
-        #         naomi happy "Thank you letting me stay here. I will head over now."
-        #         show kirako pout
-        #         kirako "Goodbye dear!"
-        #         jump hospital
-        #     "The office" if merchant_job >=7:
-        #         naomi happy "The office."
-        #         show kirako happy
-        #         kirako "A good choice."
-        #         show kirako wink
-        #         kirako "I heard they pay well!"
-        #         naomi blush "It's alright I guess."
-        #         naomi happy "Thank you letting me stay here. I will head over now."
-        #         show kirako pout
-        #         kirako "Goodbye dear!"
-        #         jump office_bldg
-        # naomi troubled "No..."
-        # kirako "Oh dear. Will you be heading back home then?"
-        # naomi happy "Yes, I'll come by again when I can."
         show kirako happy
         kirako "You're always welcome here, remember that."
         naomi happy "Thank you, I'll be back!"
@@ -385,7 +349,7 @@ label end_day:
     menu:
         "End the day":
             naomi sleepy "It's been a long day. I'll head to bed now."
-            if merchant_dream == True and merchant_courage > 2:
+            if merchant_dream == True and get_stage("merchant") >= 2:
                 $ day_display = False
                 define fadehold = Fade (1.0,1.0,2.0)
                 image black1 = "black_1.png"

@@ -179,7 +179,7 @@ label merchant_dance:
         merchant "Is this... okay?"
         naomi blush "...Yes."
         merchant "Good."
-        if merchant_courage > 2:
+        if get_stage("merchant") >= 2:
             merchant "From now on, stay by my side."
             hide merchant_cutscene_2
             $ persistent.merchant_cutscene_2_unlocked = True

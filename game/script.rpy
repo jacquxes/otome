@@ -537,7 +537,8 @@ init python:
         5: {"label": "merchant_5"},
         6: {"condition": merchant_6_condition, "label": "merchant_6"},
         7: {"condition": merchant_7_condition, "label": "merchant_7"},
-        8: {"label": "merchant_8"}
+        8: {"label": "merchant_8"},
+        11: {"label": "merchant_11"},
     }
 
     def get_merchant_action():
