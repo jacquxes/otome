@@ -4,10 +4,7 @@ label office_bldg:
         xalign 0.8 yalign 0.0
 
     if merchant_ending == True:
-        if relationship_points["merchant"] >= 4:
-            jump merchant_final_irl
-        else:
-            jump merchant_final_not
+        jump merchant_12
     if totaldays == 0:
         jump office_ending
 
@@ -553,6 +550,7 @@ label merchant_2:
         pause 0.1
         "merchant frownside"
     show merchant glitched0
+    pause 0.5
     merchant "Come by my office and we'll discuss it."
     hide merchant with dissolve
     naomi troubled "..."
@@ -1983,48 +1981,6 @@ label merchant_dance:
     show merchant frownside_suit:
         xzoom -1.0 zoom 1.0
 
-    # show bg caferight
-    # show cafetableright zorder 3.0
-    # show merchant frownside_suit:
-    #     xalign 0.5
-    # with pushleft
-    # $ merchant_name = "Yujiro"
-    # if naomi_dress == "dress_flapper":
-    #     show merchant frownside_suit
-    #     naomi surprised "(He's in a suit!)"
-    #     naomi blush "(He looks... Different.)"
-    #     naomi troubled "Did you wait long?"
-    #     show merchant surprised_suit
-    #     merchant "..."
-    #     show merchant smile_suit
-    #     merchant "You look beautiful."
-    #     naomi blush "..."
-    #     naomi relieved "Thank you."
-    #     naomi blush "You look very dashing too."
-    #     show merchant surprised_suit
-    #     merchant "..."
-    #     show merchant happy_suit
-    #     merchant "Thanks."
-    #     merchant "Shall we go?"
-    #     naomi happy "Yes."
-    #     show merchant frownside_suit:
-    #         xzoom -1.0 zoom 1.0
-    # else:
-    #     show merchant frownside_suit
-    #     naomi troubled "Did you wait long?"
-    #     show merchant frown
-    #     merchant "No, I just..."
-    #     show merchant surprised_suit
-    #     merchant "..."
-    #     naomi troubled "Is something wrong?"
-    #     show merchant resigned_suit
-    #     merchant "Nothing."
-    #     show merchant frown_suit
-    #     merchant "Shall we go?"
-    #     naomi happy "Yes."
-    #     show merchant frown_suit:
-    #         xzoom -1.0 zoom 1.0
-
     # At dance hall
     hide merchant
     hide cafetableright
@@ -2235,6 +2191,7 @@ label merchant_dance:
             stop music fadeout 3
             hide merchant
             $ merchant_dream = True
+            $ set_flag("merchant_will_ask")
         else:
             hide merchant_cutscene_2
             $ persistent.merchant_cutscene_2_unlocked = True
@@ -2338,7 +2295,6 @@ label merchant_dance:
         hide cat with moveoutbottom
         naomi pain "(As if I'd be able to sleep!)"
         naomi blush "(My heart is still racing...)"
-        $ merchant_ending = True
     else:
         cat "Meow."
         naomi troubled "We did what we had to. It was only work."
@@ -2347,44 +2303,378 @@ label merchant_dance:
         naomi pain "I know. I should have worn something else."
         hide cat with moveoutbottom
         naomi thinking "(Would it have been different?)"
-    # if naomi_dress == "dress_flapper":
-    #     if merchant_courage > 2:
-    #         cat "Back so early?"
-    #         naomi troubled "I had a dizzy spell."
-    #         show cat eyeroll
-    #         cat "Huh, again."
-    #         show cat happy
-    #         cat "Sweet dreams."
-    #     else:
-    #         cat "Looks like someone had a good time."
-    #         naomi blush "..."
-    #         cat "Good night."
-    #     hide cat with moveoutbottom
-    #     naomi pain "(As if I'd be able to sleep!)"
-    #     naomi blush "(My heart is still racing...)"
-    #     $ merchant_ending = True
-    # else:
-    #     cat "Back so early?"
-    #     naomi troubled "We did what we had to."
-    #     cat "Huh."
-    #     show cat huff
-    #     cat "Wear something appropriate next time."
-    #     hide cat with moveoutbottom
-    #     naomi thinking "(Would it have been different?)"
+    $ merchant_ending = True
     $ merchant_event = False
     call screen bedroom
 
+# Office, after the dance: the model wheel, then the ending
+label merchant_12:
+    show merchant thinking:
+        xalign 0.65 yalign 0.23 zoom 0.3
+    show office_table:
+        xalign 0.8 yalign 1.0 zoom 0.5
+    image model_wheel = "images/merchant/ferris_wheel.png"
+    show model_wheel zorder 3.0 with dissolve:
+        xanchor 0.5 yanchor 0.5 xpos 0.25 ypos 0.65
+    naomi happy "Good morning!"
+    show merchant surprised:
+        xalign 0.65 yalign 0.23 zoom 0.3
+    merchant "Naomi. Come here. Quickly."
+    naomi surprised "(Is he... excited?)"
+    show bg office:
+        linear 2.0 xalign 0.8 yalign 0.0 zoom 2.0
+    show office_table:
+        linear 2.0 xalign 0.8 ypos 2.1 zoom 1.1
+    show merchant happy:
+        linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
+    $ guy_display = True
+    window hide
+    pause
+    naomi surprised "Is that...?"
+    merchant "Endo sent it this morning."
+    merchant "It's built to scale. The roof can hold it."
+    naomi happy "You did it!"
+    show merchant frownside
+    merchant "We did."
+    naomi blush "..."
 
-label office_ending:
-    naomi happy "I guess this is where I'll be working from now on."
-    naomi thinking "I achieved my goal of finding a job within these two weeks."
-    naomi troubled "Why does it feel like I'm missing something important?"
+    # The first ride
+    naomi thinking "Does it turn?"
+    show merchant thinkingside
+    merchant "I haven't tried it."
+    naomi surprised "Why not?"
+    show merchant frown
+    merchant "You said I should be the first to ride it."
+    show merchant resigned
+    merchant "I didn't want to be the first alone."
+    naomi blush "..."
+    show merchant frownside
+    merchant "Here. The handle."
+    naomi relieved "Together?"
+    show merchant smile
+    merchant "Together."
+    window hide
+    show model_wheel:
+        rotate 0
+        linear 8.0 rotate 360
+        repeat
+    pause 2.0
+    naomi happy "It's moving!"
+    merchant "..."
+    naomi relieved "(I've never seen him smile like that.)"
+
+    # His father and the café
+    show merchant happy
+    merchant "I'll tell the old man it's running."
+    naomi smirk "He'll want a turn."
+    show merchant resigned
+    merchant "He'll say he's inspecting it."
+    show merchant frown
+    merchant "The café is in the plans, too. Fourth floor."
+    merchant "Under its own name. Your owner was very clear."
+    naomi happy "(We did it. Cafe Diamond is saved.)"
+
+    # Something doesn't fit
+    naomi relieved "I can still see my mother, too scared to look down."
+    naomi thinking "(We were so high up. Higher than any building here...)"
+    naomi troubled "(...Where was that?)"
+    show merchant surprised
+    merchant "Naomi?"
+    naomi troubled "It's nothing."
+    hide model_wheel with dissolve
+    $ guy_display = False
+    $ set_flag("merchant_will_ask")
+
+    if flag("merchant_will_ask"):
+        show merchant frownside
+        merchant "..."
+        show merchant frown
+        merchant "I said I'd ask again."
+        naomi blush "..."
+        jump merchant_final_irl
+    else:
+        show merchant frown
+        merchant "There's one more thing."
+        jump merchant_final_not
+
+label merchant_final_irl:
+    show merchant resigned
+    merchant "Do you remember the first time I came to your café?"
+    naomi smirk "You said our coffee tasted the same as everyone else's."
+    show merchant frownside
+    merchant "You said there was nothing to stay for in my store."
+    naomi troubled "I meant the store."
+    show merchant resigned
+    merchant "It was true of me, too."
+    naomi surprised "..."
+    show merchant frown
+    merchant "I told everyone to leave it to me."
+    merchant "It was easier than letting them see me fail."
+    naomi relieved "You told me that, too."
+    show merchant happy
+    merchant "You stayed anyway."
+    naomi blush "..."
+    show merchant frownside
+    merchant "I'm still harsh. I still work too much."
+    show merchant smile
+    merchant "But I don't want to do it alone anymore."
+    naomi happy "And you don't have to."
+
+    # Naomi's turn
+    show merchant frown
+    merchant "What about you?"
+    naomi surprised "Me?"
+    merchant "The café. Your customers. Me. You look after everyone."
+    merchant "What do you want, Naomi?"
+    naomi surprised "(What do I want...?)"
+    naomi troubled "(No one's ever asked me that.)"
+    show merchant smile
+    merchant "Will you stay by my side?"
+    naomi blush "I..."
+    image merchant glitched4:
+        glitch("merchant smile")
+        pause 0.1
+        glitch("merchant smile",offset=60,randomkey=None)
+        pause 0.1
+        glitch("merchant smile")
+        pause 0.1
+        "merchant smile"
+    show merchant glitched4
+    naomi sleepy "(This scent...)"
+
+    # Waking sequence
     $ day_display = False
     show black1:
         xalign 0.5 yalign 1.0 #full close
     show black2:
         xalign 0.5 yalign 0.0 #full close
-    show text "{color=#ffffff}Game over.{/color}":
+    window hide
+    with Pixellate(2.0,5)
+    show text "{color=#ffffff}Cedarwood...{/color}":
+        xalign 0.5 yalign 0.8
+    pause
+    hide merchant
+    hide bg
+    show text "{color=#ffffff}A wheel, turning high above the city.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}My mother's hand in mine. Too scared to look down.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}That was home.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}A glowing screen. Rows and rows of numbers.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}'...Good work.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    show text "{color=#ffffff}My senior. He never said more than he had to.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}'Go home. I'll finish the rest.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    show text "{color=#ffffff}No. I want to stay.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}'Thanks for staying back with me.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    show text "{color=#ffffff}'From now on, stay by my side.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    show text "{color=#ffffff}I never got to answer.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}What was his name?{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}'Just Yujiro will do.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    hide text with dissolve
+
+    # Hospital scene
+    show bg irl
+    show black1 zorder 2:
+        xalign 0.5 yalign 1.0 #full close
+        easein 3.5 yalign 1.3 #part open
+        pause 0.5
+        easeout 2.5 yalign 3.5 #full open
+    show black2 zorder 2:
+        xalign 0.5 yalign 0.0 #full close
+        easein 3.5 yalign -0.3 #part open
+        pause 0.5
+        easeout 2.5 yalign -2.5 #full open
+    show merchant frownside zorder 1:
+        zoom 2.5 yalign 0.0 xalign 0.1
+    show text "{color=#ffffff}Yujiro...{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    pause
+    hide black1
+    hide black2
+    hide text
+    show merchant surprised:
+        zoom 2.5 yalign 0.0 xalign 0.1
+        easein 0.5 zoom 3.0 yalign 0.05 xpos -0.15
+    show text "{color=#ffffff}'Naomi!'{/color}" zorder 3:
+        xalign 0.6 yalign 0.8 alpha 1.0
+    pause
+    show merchant surprised:
+        zoom 3.0 yalign 0.05 xpos -0.15
+    show text "{color=#ffffff}'You're awake.'{/color}" zorder 3:
+        xalign 0.6 yalign 0.8
+    pause
+    show text "{color=#ffffff}Where...am I?{/color}" zorder 3:
+        xalign 0.8 yalign 0.8
+    pause
+    show merchant resigned:
+        zoom 3.0 yalign 0.05 xpos -0.15
+    show text "{color=#ffffff}'The hospital.'{/color}" zorder 3:
+        xalign 0.6 yalign 0.8
+    pause
+    show merchant frown:
+        zoom 3.0 yalign 0.05 xpos -0.15
+    show text "{color=#ffffff}'You've been out for two days.'{/color}" zorder 3:
+        xalign 0.75 yalign 0.8
+    pause
+    show text "{color=#ffffff}Two days...?{/color}" zorder 3:
+        xalign 0.8 yalign 0.8
+    pause
+    show text "{color=#ffffff}What about...work?{/color}" zorder 3:
+        xalign 0.8 yalign 0.8
+    pause
+    show merchant scowlfront:
+        zoom 3.0 yalign 0.05 xpos -0.15
+    show text "{color=#ffffff}'Work? With you here?'{/color}" zorder 3:
+        xalign 0.7 yalign 0.8
+    pause
+    show text "{color=#ffffff}Sorry...I left you alone.{/color}" zorder 3:
+        xalign 0.8 yalign 0.8
+    pause
+    show merchant resigned:
+        zoom 3.0 yalign 0.05 xpos -0.15
+    show text "{color=#ffffff}'Always worrying about others.'{/color}" zorder 3:
+        xalign 0.8 yalign 0.8
+    pause
+    show text "{color=#ffffff}Then...this one's for me.{/color}" zorder 3:
+        xalign 0.8 yalign 0.8
+    pause
+    show text "{color=#ffffff}Yes.{/color}" zorder 3:
+        xalign 0.8 yalign 0.8
+    pause
+    show merchant frown:
+        zoom 3.0 yalign 0.05 xpos -0.15
+    show text "{color=#ffffff}'...Yes?'{/color}" zorder 3:
+        xalign 0.6 yalign 0.8
+    pause
+    show text "{color=#ffffff}I'll stay by your side.{/color}" zorder 3:
+        xalign 0.8 yalign 0.8
+    pause
+    hide text
+    show merchant surprised:
+        zoom 3.0 yalign 0.05 xpos -0.15
+    pause
+    show merchant smile:
+        zoom 3.0 yalign 0.05 xpos -0.15
+    show text "{color=#ffffff}'Rest. I'll call for the doctor.'{/color}" zorder 3:
+        xalign 0.75 yalign 0.8
+    pause
+    show black1 zorder 2:
+        xalign 0.5 yalign 3.5 #full open
+        easein 3.5 yalign 1.3 #part open
+        pause 0.5
+        easeout 2.5 yalign 1.0 #full close
+    show black2 zorder 2:
+        xalign 0.5 yalign -2.5 #full open
+        easein 3.5 yalign -0.3 #part open
+        pause 0.5
+        easeout 2.5 yalign 0.0 #full close
+    pause
+    show text "{color=#ffffff}A few months later, when I had recovered enough...{/color}":
+        xalign 0.5 yalign 0.5
+    pause
+    hide black1
+    hide black2
+    hide merchant
+    hide text
+    show merchant_cutscene_3
+    with Fade(2.0,0.5,0.5)
+    pause
+    show black1:
+        xalign 0.5 yalign 1.0 #full close
+    show black2:
+        xalign 0.5 yalign 0.0 #full close
+    show text "{color=#ffffff}Thank you for playing!{/color}":
+        xalign 0.5 yalign 0.5
+    with Fade(2.0,0.5,0.5)
+    pause
+    $ renpy.full_restart()
+
+label merchant_final_not:
+    show merchant frownside
+    merchant "The contract. For the café."
+    window hide
+    show paperstack zorder 4.0:
+        xpos 0.4 ypos 0.5 zpos 0 zoom 0.5
+        easein 1.0 xpos 0.4 ypos 0.55 zpos 800
+    pause
+    naomi happy "I'll take it to Kirako!"
+    show merchant frown
+    merchant "Read it first."
+    naomi thinking "Fourth floor. Name, Cafe Diamond..."
+    naomi thinking "Term..."
+    naomi surprised "'For as long as Naomi stays'?"
+    show merchant frownside
+    merchant "..."
+    naomi smirk "Is that a normal term?"
+    show merchant thinkingside
+    merchant "No."
+    naomi blush "..."
+    show merchant resigned
+    merchant "I didn't know how to put it in words."
+    naomi relieved "So you put it in a contract."
+    show merchant frown
+    merchant "Will you?"
+    naomi blush "Will I what?"
+    show merchant frownside
+    merchant "Stay."
+    naomi blush "..."
+    naomi happy "Where do I sign?"
+    show merchant smile
+    merchant "..."
+    hide paperstack with dissolve
+    show merchant happy
+    merchant "I'll get the seal."
+    hide merchant with moveoutright
+
+    naomi blush "(A contract. That's so like him.)"
+    naomi happy "(Cafe Diamond is saved. And I have Yujiro.)"
+    naomi happy "I'm so happy, I feel like I'm dreaming!"
+    naomi thinking "..."
+    naomi thinking "(That wheel... Where have I seen one before?)"
+    naomi troubled "What if it's all just a dream?"
+    $ day_display = False
+    show black1:
+        xalign 0.5 yalign 1.0 #full close
+    show black2:
+        xalign 0.5 yalign 0.0 #full close
+    show text "{color=#ffffff}Sweet dreams.{/color}":
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
     pause
