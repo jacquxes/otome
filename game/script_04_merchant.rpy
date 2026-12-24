@@ -1575,29 +1575,47 @@ label merchant_9:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
     pause
+    show merchant frownside
+    merchant "..."
+
+    # Callback to merchant_8
+    if merchant_setback == "stepped_in":
+        show merchant frown
+        merchant "You were right to stop me that day."
+        naomi troubled "I shouldn't have said it in front of her."
+        show merchant frownside
+        merchant "...Perhaps. But you weren't wrong."
+    else:
+        show merchant frown
+        merchant "That day, you waited until she'd left to tell me off."
+        show merchant resigned
+        merchant "Thank you."
+        show merchant frownside
+        merchant "Just so you know, I apologised after."
+    naomi relieved "..."
+
     show merchant resigned
     merchant "..."
     naomi troubled "(He's not eating.)"
-    naomi thinking "Did something happen with the president?"
+    naomi thinking "How did it go with the president?"
     show merchant frown
     merchant "He wants another Ginza."
-    merchant "Same floors. Same goods. It's cheaper, and it works."
     show merchant frownside
-    merchant "Ginza has no café."
-    naomi pain "..."
+    merchant "Ginza has no cafe."
+    naomi troubled "..."
 
     # The tally
     naomi thinking "Wait here."
     window hide
-    show paperstack zorder 4.0 with dissolve:
-        xalign 0.5 yalign 0.8 zoom 0.5
+    show paperstack zorder 4.0 with moveinbottom:
+        xalign 0.8 yalign 1.0 zoom 0.5
     pause
     show merchant surprised
     merchant "What's this?"
-    naomi happy "Every steak we've sold. And everyone who came back for another."
+    naomi happy "Every steak we've sold."
     show merchant thinking
     merchant "You counted them?"
-    naomi smirk "You stood at your entrance for an afternoon."
+    naomi smirk "Like how you stood at your entrance for an afternoon."
     show merchant thinkingside
     merchant "..."
     show merchant frown
@@ -1609,27 +1627,13 @@ label merchant_9:
             naomi troubled "I just wanted to help."
             show merchant resigned
             merchant "...I know."
-        "It's my café too":
+        "It's my cafe too":
             $ add_point("merchant")
-            naomi angry "It's my café too."
-            naomi angry "You don't get to worry about it by yourself."
+            naomi angry "It's my cafe too."
             show merchant surprised
             merchant "..."
             show merchant resigned
-            merchant "...No. I don't."
-
-    # Callback to merchant_8
-    if merchant_setback == "stepped_in":
-        show merchant frownside
-        merchant "That day. I said you'd said enough."
-        show merchant resigned
-        merchant "You hadn't."
-    else:
-        show merchant frownside
-        merchant "That day. You said it was too much."
-        show merchant resigned
-        merchant "You could have said worse."
-    naomi relieved "..."
+            merchant "...It is."
 
     # Why numbers aren't enough
     naomi happy "So show him the numbers!"
@@ -1673,7 +1677,6 @@ label merchant_9:
         merchant "..."
         merchant "...I'll ask him."
         naomi happy "I'll save him a seat."
-        naomi relieved "(That wasn't a no.)"
 
     # Sets up Endo for merchant_11
     naomi thinking "Oh, and about the roof. I heard-"
@@ -1687,19 +1690,15 @@ label merchant_9:
     show merchant happy
     merchant "It's good."
     naomi surprised "Eh?"
-    show merchant frownside
-    if flag("merchant_asked_steak"):
-        merchant "You asked me once."
-    else:
-        merchant "The steak. I never said."
-    naomi blush "..."
+    merchant "The steak."
     merchant "Keep it on the menu."
     $ guy_display = False
     window hide
     hide merchant
     hide steak
     with dissolve
-    naomi relieved "(The president, here...)"
+    naomi relieved "(Good, he finished his steak.)"
+    naomi thinking "(The president...)"
     naomi angry "(I'd better be ready.)"
     return
 
@@ -1707,8 +1706,10 @@ label merchant_9:
 label merchant_10:
     show cafetableright zorder 3.0
     $ guy_display = True
+    show stranger with dissolve:
+        xalign 0.2 ypos 0.05 zoom 0.85
     show merchant frownside with dissolve:
-        xalign 0.7
+        xalign 0.9
     naomi surprised "(They're here!)"
     merchant "Naomi. This is the president."
     naomi happy "Welcome to Cafe Diamond, sir."
@@ -1720,8 +1721,7 @@ label merchant_10:
     show merchant frown
     merchant "This isn't Ginza."
     father "So you keep telling me."
-    naomi thinking "In Ginza, people come to look."
-    naomi happy "Here, they come to stay."
+    naomi happy "In Asakusa, people come to stay."
     father "Is that so."
 
     menu:
@@ -1758,7 +1758,7 @@ label merchant_10:
     father "Hm."
     show merchant resigned
     merchant "...Hm."
-    naomi thinking "(They're exactly the same.)"
+    naomi relieved "(I can see the similarity.)"
 
     # His answer
     father "This wheel on your roof."
@@ -1774,11 +1774,14 @@ label merchant_10:
     father "People don't climb four floors on an empty stomach."
     naomi happy "(That's a yes!)"
     father "The steak. Keep it on the menu."
-    hide steak with dissolve
+    hide steak
+    hide stranger
+    with dissolve
 
     # Yujiro stays behind
     show merchant resigned:
-        xalign 0.5
+        zoom 1.0
+        linear 0.5 xalign 0.5
     merchant "He finished it."
     naomi smirk "So he did."
     show merchant frownside
