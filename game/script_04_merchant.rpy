@@ -116,7 +116,7 @@ label merchant_task_end:
 
 label office_task_floor:
     if flag("office_task_floor_seen"):
-        merchant "The window seats are being fitted."
+        merchant "The window seats are in the plans."
         naomi happy "Already?"
         show merchant frownside
         merchant "I don't like waiting."
@@ -178,7 +178,7 @@ label office_task_prices:
 
 label office_task_hours:
     if flag("office_task_hours_seen"):
-        merchant "The evening staff have been hired."
+        merchant "I've added evening staff to the plans."
         naomi happy "For the theatre crowd?"
         show merchant thinking
         merchant "For the theatre crowd."
@@ -200,10 +200,15 @@ label office_task_roof:
         show merchant resigned
         merchant "...Don't ask."
         return
-    if flag("office_task_roof_seen"):
-        merchant "The carousel arrives next month."
-        naomi happy "The happy-looking one?"
+    if flag("merchant_setback_seen") and flag("merchant_endo_met"):
+        merchant "The roof can wait until Saturday."
         show merchant resigned
+        merchant "...So can I."
+        return
+    if flag("office_task_roof_seen"):
+        merchant "The carousel is in the plans."
+        naomi happy "The happy-looking one?"
+        show merchant frownside
         merchant "...The happy-looking one."
         return
     $ set_flag("office_task_roof_seen")
@@ -1417,9 +1422,8 @@ label merchant_7:
         naomi troubled "But there's still work to do after the meeting."
         show merchant frown
         merchant "It can wait."
-        show merchant thinkingside
-        merchant "I'll need you rested for what comes next."
-        naomi surprised "(He'll need me...)"
+        merchant "Your rest comes first."
+        naomi surprised "(Rest before work? Him?)"
         naomi happy "Alright. I'll see you soon."
         show merchant frownside
         merchant "Hm."
@@ -1992,8 +1996,10 @@ label merchant_dance:
     naomi relieved "This place is so grand..."
     show merchant happy_suit
     merchant "Do you like it?"
-    merchant "There are other places like this, I'll bring you next time."
-    naomi blush "(Next time?!)"
+    naomi happy "It's beautiful."
+    show merchant frownside_suit
+    merchant "...Good. I wasn't sure you would."
+    naomi blush "(He was worried about that?)"
     naomi thinking "(Focus. We're here for work.)"
     naomi thinking "Which one is Mr Endo?"
     show merchant frownside_suit
@@ -2375,7 +2381,7 @@ label merchant_12:
     naomi happy "(We did it. Cafe Diamond is saved.)"
 
     # Something doesn't fit
-    naomi relieved "I can still see my mother, too scared to look down."
+    naomi relieved "(Watching it turn, I can still see my mother. Too scared to look down.)"
     naomi thinking "(We were so high up. Higher than any building here...)"
     naomi troubled "(...Where was that?)"
     show merchant surprised
@@ -2564,8 +2570,11 @@ label merchant_final_irl:
     show text "{color=#ffffff}'Work? With you here?'{/color}" zorder 3:
         xalign 0.7 yalign 0.8
     pause
-    show text "{color=#ffffff}Sorry...I left you alone.{/color}" zorder 3:
+    show text "{color=#ffffff}The cat...?{/color}" zorder 3:
         xalign 0.8 yalign 0.8
+    pause
+    show text "{color=#ffffff}'Safe. The vet brought you in.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.8
     pause
     show merchant resigned:
         zoom 3.0 yalign 0.05 xpos -0.15
@@ -2595,32 +2604,56 @@ label merchant_final_irl:
     show text "{color=#ffffff}'Rest. I'll call for the doctor.'{/color}" zorder 3:
         xalign 0.75 yalign 0.8
     pause
-    show black1 zorder 2:
-        xalign 0.5 yalign 3.5 #full open
-        easein 3.5 yalign 1.3 #part open
-        pause 0.5
-        easeout 2.5 yalign 1.0 #full close
-    show black2 zorder 2:
-        xalign 0.5 yalign -2.5 #full open
-        easein 3.5 yalign -0.3 #part open
-        pause 0.5
-        easeout 2.5 yalign 0.0 #full close
+    scene black with Dissolve(2.0)
+
+    # Final cutscene
+    stop music fadeout 3
+    show text "{color=#ffffff}A glowing screen. Rows and rows of numbers.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
     pause
-    show text "{color=#ffffff}A few months later, when I had recovered enough...{/color}":
+    show text "{color=#ffffff}Go home, Yujiro. I'll finish the rest.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}'No.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    show text "{color=#ffffff}'I want to stay.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+
+    # The wheel
+    show text "{color=#ffffff}That Sunday, I took him on his first Ferris wheel.{/color}" zorder 3:
         xalign 0.5 yalign 0.5
+    with dissolve
     pause
+    show text "{color=#ffffff}He didn't look down once.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    play music "<from 7>dance.mp3" fadein 3
     hide black1
     hide black2
     hide merchant
     hide text
-    show merchant_cutscene_3
+    show merchant_cutscene_3:
+        xalign 0.0 yalign 0.4 zoom 1.5
+        pause 3.0
+        ease 6.0 zoom 1.0
     with Fade(2.0,0.5,0.5)
+    pause
+    show expression Text("He was looking at me.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.5 yalign 0.93
+    with dissolve
     pause
     show black1:
         xalign 0.5 yalign 1.0 #full close
     show black2:
         xalign 0.5 yalign 0.0 #full close
-    show text "{color=#ffffff}Thank you for playing!{/color}":
+    show text "{color=#ffffff}Thank you for playing!{/color}" zorder 3:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
     pause

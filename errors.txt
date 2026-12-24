@@ -2,11 +2,9 @@
 errors listed below, and try again.
 
 
-The label merchant_final_irl is defined twice, at File "game/script_04_merchant.rpy", line 2400:
-label merchant_final_irl:
-and File "game/script_04_merchant.rpy", line 2401:
-label merchant_final_irl:
-
+File "game/script.rpy", line 649: unmatched ')'
+    image merchant_cutscene_3 = "images/merchant/merchant_cutscene_3.png",3840,2160)
+                                                                                   ^
 
 Ren'Py Version: Ren'Py 8.5.0.25111603
-Thu Dec 24 17:43:32 2026
+Thu Dec 24 18:08:37 2026
