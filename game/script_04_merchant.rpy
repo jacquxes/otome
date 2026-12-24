@@ -198,6 +198,11 @@ label office_task_hours:
     return
 
 label office_task_roof:
+    if flag("merchant_setback_seen") and not flag("merchant_endo_met"):
+        merchant "The roof is on hold."
+        show merchant resigned
+        merchant "...Don't ask."
+        return
     if flag("office_task_roof_seen"):
         merchant "The carousel arrives next month."
         naomi happy "The happy-looking one?"
@@ -1895,31 +1900,480 @@ label merchant_11:
         naomi troubled "(I should look for a dress at the department store.)"
     return
 
-# label merchant_8:
-#     show merchant thinking
-#     merchant "By the way."
-#     naomi surprised "Yes?"
-#     show merchant thinkingside
-#     merchant "Are you free this Saturday evening?"
-#     naomi troubled "Yes...?"
-#     naomi troubled "(What is this about?)"
-#     merchant "Will you come with me to the dance hall?"
-#     naomi blush "Dance hall?"
-#     naomi blush "(It sounds like he's asking me out!)"
-#     show merchant scowlside
-#     merchant "There's an architect I need to talk to, but he's only in town for the dance this weekend."
-#     naomi troubled "(I see, it's just work.)"
-#     show merchant frown
-#     merchant "..."
-#     show merchant frownside
-#     merchant "It's the rule of the dance hall to bring a partner..."
-#     naomi relieved "Alright, I'll go with you."
-#     $ merchant_event = True
-#     show merchant happy
-#     merchant "I'll pick you up at the cafe."
-#     merchant "Make sure to wear something appropriate."
-#     naomi troubled "Got it."
-#     return
+label merchant_dance:
+
+    # Pickup at cafe
+    scene bg cafeleft with dissolve
+    show kirako happy with moveinright
+    kirako "Yujiro's here for your date."
+    naomi blush "It's not a date!"
+    naomi troubled "It's for work."
+    show kirako wink
+    kirako "Sure, dear."
+    if naomi_dress == "dress_flapper":
+        show kirako happy
+        kirako "I see you're ready to dance all night."
+    else:
+        show kirako happy
+        kirako "Go change into your dancing clothes."
+    show kirako wink
+    kirako "Have fun!"
+    show kirako happy
+    hide kirako with moveoutleft
+    menu:
+        "Change clothes":
+            naomi thinking "I'll change clothes quickly."
+            window hide
+            show screen wardrobe
+            naomi happy "I'm ready."
+        "Meet Yujiro":
+            naomi happy "I'm ready."
+
+    show bg caferight
+    show cafetableright zorder 3.0
+    show merchant frownside_suit:
+        xalign 0.5 xzoom -1.0
+    with pushleft
+    $ merchant_name = "Yujiro"
+    naomi surprised "(Is that... Yujiro?)"
+    naomi blush "(I've only ever seen him in a kimono.)"
+    naomi troubled "Did you wait long?"
+    show merchant frown_suit:
+        xzoom 1.0
+    merchant "No, I just-"
+    show merchant surprised_suit
+    merchant "..."
+
+    if naomi_dress == "dress_flapper":
+        naomi blush "..."
+        merchant "..."
+        naomi troubled "Say something!"
+        show merchant frownside_suit
+        merchant "You're... not in your apron."
+        naomi pain "(That's what he noticed?!)"
+        if flag("merchant_asked_steak"):
+            naomi smirk "But do you like it?"
+            show merchant frown_suit
+            merchant "..."
+            show merchant resigned_suit
+            merchant "...Yes."
+            naomi blush "(He answered this time!)"
+        else:
+            naomi smirk "So? Is it good enough?"
+            show merchant resigned_suit
+            merchant "...It's more than what I asked for."
+            naomi blush "..."
+        naomi blush "You look different too."
+        show merchant surprised_suit
+        merchant "Different."
+        naomi relieved "Good different."
+        show merchant happy_suit
+        merchant "..."
+        merchant "Shall we go?"
+        naomi happy "Yes."
+    else:
+        naomi troubled "Is something wrong?"
+        show merchant resigned_suit
+        merchant "Nothing."
+        naomi troubled "(He's so dressed up...)"
+        naomi pain "(I'm not dressed for this at all.)"
+        show merchant frown_suit
+        merchant "Shall we go?"
+        naomi relieved "Yes."
+    show merchant frownside_suit:
+        xzoom -1.0 zoom 1.0
+
+    # show bg caferight
+    # show cafetableright zorder 3.0
+    # show merchant frownside_suit:
+    #     xalign 0.5
+    # with pushleft
+    # $ merchant_name = "Yujiro"
+    # if naomi_dress == "dress_flapper":
+    #     show merchant frownside_suit
+    #     naomi surprised "(He's in a suit!)"
+    #     naomi blush "(He looks... Different.)"
+    #     naomi troubled "Did you wait long?"
+    #     show merchant surprised_suit
+    #     merchant "..."
+    #     show merchant smile_suit
+    #     merchant "You look beautiful."
+    #     naomi blush "..."
+    #     naomi relieved "Thank you."
+    #     naomi blush "You look very dashing too."
+    #     show merchant surprised_suit
+    #     merchant "..."
+    #     show merchant happy_suit
+    #     merchant "Thanks."
+    #     merchant "Shall we go?"
+    #     naomi happy "Yes."
+    #     show merchant frownside_suit:
+    #         xzoom -1.0 zoom 1.0
+    # else:
+    #     show merchant frownside_suit
+    #     naomi troubled "Did you wait long?"
+    #     show merchant frown
+    #     merchant "No, I just..."
+    #     show merchant surprised_suit
+    #     merchant "..."
+    #     naomi troubled "Is something wrong?"
+    #     show merchant resigned_suit
+    #     merchant "Nothing."
+    #     show merchant frown_suit
+    #     merchant "Shall we go?"
+    #     naomi happy "Yes."
+    #     show merchant frown_suit:
+    #         xzoom -1.0 zoom 1.0
+
+    # At dance hall
+    hide merchant
+    hide cafetableright
+    hide bg caferight
+    show bg dancehall 1
+    show merchant frownside_suit:
+        xalign 0.5
+    with fade
+    naomi relieved "This place is so grand..."
+    show merchant happy_suit
+    merchant "Do you like it?"
+    merchant "There are other places like this, I'll bring you next time."
+    naomi blush "(Next time?!)"
+    naomi thinking "(Focus. We're here for work.)"
+    naomi thinking "Which one is Mr Endo?"
+    show merchant frownside_suit
+    merchant "..."
+    merchant "I don't know."
+    naomi surprised "You don't know what he looks like?"
+    show merchant resigned_suit
+    merchant "He never replied to my letters."
+    show merchant frown_suit
+    merchant "I'll ask around. Wait here for me."
+    hide merchant with MoveTransition(1.0,leave=offscreenright)
+    naomi pain "Phew."
+    naomi blush "(Why is my heart beating so quickly?)"
+
+    # Endo finds her first
+    show stranger with moveinleft:
+        linear 1.0 xalign 0.5
+    stranger "Are you alone, miss?"
+    naomi surprised "Uh, me?"
+    stranger "Would you like to dance?"
+    naomi troubled "I'm here with someone."
+    stranger "A pity. It's a fine floor. It's on springs, you know."
+    naomi surprised "Springs?"
+    stranger "It gives under your feet. Strong, but light as anything."
+    naomi thinking "(Light as anything...)"
+    naomi surprised "You wouldn't be Mr Endo?"
+    endo "If I am?"
+    naomi happy "Then I need your help. There's a roof in Asakusa."
+    naomi troubled "It can't hold a Ferris wheel."
+    endo "A department store? Some fellow keeps writing to me about that."
+    endo "Very stiff letters."
+    naomi smirk "That sounds like him."
+    endo "Why does he want a wheel so badly?"
+    naomi thinking "..."
+    naomi relieved "He's never been on one."
+    naomi happy "But he wants everyone else to."
+    endo "..."
+
+    # Yujiro storms in
+    show stranger:
+        linear 0.5 xpos 0.7 ypos 0.05 zoom 0.95
+    show merchant scowlfront_suit with moveinleft:
+        xalign 0.2 zoom 1.1
+    merchant "Oi. Leave her alone."
+    naomi smirk "Yujiro. This is Mr Endo."
+    show merchant surprised_suit:
+        zoom 1.1
+    merchant "..."
+    endo "So you're the one with the letters."
+    show merchant resigned_suit:
+        zoom 1.1
+    merchant "...My apologies."
+    endo "Send me the plans for the roof. No more letters."
+    endo "She explains it better than you do."
+    hide stranger with moveoutright
+    $ set_flag("merchant_endo_met")
+    show merchant resigned_suit:
+        linear 1.0 xalign 0.5
+    merchant "...She does."
+    naomi blush "..."
+
+    # The rule
+    naomi thinking "He came on his own, though."
+    show merchant frown_suit:
+        zoom 1.1
+    merchant "Hm?"
+    naomi thinking "You told me it's the rule of the dance hall, to come with a partner."
+    show merchant surprised_suit:
+        zoom 1.1
+    merchant "..."
+    show merchant scowlside_suit:
+        zoom 1.1
+    merchant "I just wanted to bring you with me."
+    menu:
+        naomi blush "(He wanted to...)"
+        "Could have said so":
+            naomi relieved "You could have just said so."
+            show merchant surprised_suit:
+                zoom 1.1
+            merchant "..."
+            show merchant smile_suit:
+                zoom 1.1
+            merchant "I'll do that next time."
+            naomi blush "(Next time?)"
+        "I wanted to come too":
+            $ add_point("merchant")
+            naomi blush "I wanted to come too."
+            show merchant surprised_suit:
+                zoom 1.1
+            merchant "For Endo?"
+            naomi blush "No. Not for Endo."
+            merchant "..."
+            show merchant smile_suit:
+                zoom 1.1
+            merchant "...Good."
+
+    if naomi_dress == "dress_flapper":
+        play music "<from 7>dance.mp3" fadein 3
+        show merchant frownside_suit:
+            zoom 1.1
+        merchant "Music's starting."        
+        show bg dancehall 2:
+            matrixcolor BrightnessMatrix(0)
+            linear 2.0 zoom 1.2 yalign 0.8 blur 5.0 matrixcolor BrightnessMatrix(-0.1)
+        show merchant happy_suit:
+            zoom 1.1 yanchor 0.0
+            linear 2.0 zoom 2.5 yanchor 0.0 ypos -0.5 matrixcolor BrightnessMatrix(-0.05)
+        merchant "Here."
+        show bg dancehall 2:
+            linear 2.0 zoom 1.3 yalign 0.0 blur 10.0
+        show merchant happy_suit:
+            linear 2.0 zoom 3.5 yalign 0.15
+        naomi blush "...But I don't know how to dance."
+        merchant "It's fine. Just follow my lead."
+        show bg dancehall 2:
+            ease 3.0 xalign 1.0 yalign 0.0
+            ease 3.0 xalign 0.5 yalign 0.0
+        show merchant happy_suit:
+            pause 3.0
+            xzoom -1.0
+        naomi blush "(He's so close!)"
+        window hide
+        hide merchant
+        show merchant_cutscene_2:
+            zoom 1.1 xalign 0.0 yalign 0.8
+        with Fade(2.0,0.5,2.0)
+        show merchant_cutscene_2:
+            ease 4.0 xalign 1.0
+        pause
+        naomi blush "(He smells like cedarwood...)"
+        merchant "I should have said it earlier."
+        naomi blush "Said what?"
+        merchant "You look beautiful."
+        naomi blush "..."
+        merchant "Is this... okay?"
+        naomi blush "...Yes."
+        merchant "Good."
+        if get_stage("merchant") >= 2:
+            merchant "From now on, stay by my side."
+            hide merchant_cutscene_2
+            $ persistent.merchant_cutscene_2_unlocked = True
+            # show bg dancehall 2:
+            #     zoom 1.3 xalign 0.5 yalign 0.0 blur 10.0 matrixcolor BrightnessMatrix(-0.1)
+            #     ease 3.0 xalign 0.0
+            # show merchant happy_suit:
+            #     zoom 3.5 yalign 0.15 xalign 0.5 xzoom -1.0 matrixcolor BrightnessMatrix(-0.05)
+            # with Fade(2.0,0.5,2.0)
+            # merchant "Is this... okay?"
+            # naomi blush "...Yes."
+            # show bg dancehall 2:
+            #     ease 3.0 xalign 0.5 yalign 0.0 blur 10.0
+            # show merchant smile_suit:
+            #     zoom 3.5 yalign 0.15 xzoom 1.0
+            # merchant "Good."
+            # show merchant happy_suit:
+            #     zoom 3.5 yalign 0.15 xzoom 1.0
+            # merchant "From now on, stay by my side."
+            image merchant glitched2:
+                zoom 3.5 yalign 0.15 xalign 0.5
+                glitch("merchant happy_suit")
+                pause 0.1
+                glitch("merchant happy_suit",offset=60,randomkey=None)
+                pause 0.1
+                glitch("merchant happy_suit")
+                pause 0.1
+                "merchant happy_suit"
+            stop music
+            play sound "<from 4 to 7>ringing.mp3" fadeout 2
+            show merchant glitched2
+            show bg dancehall 2 as bg_copy at atl_dizzy
+            show merchant glitched2
+            if persistent.haptics_enabled:
+                $ renpy.vibrate(0.5)
+            naomi pain "Ngh!" with vpunch
+            show bg dancehall 2:
+                easeout 0.5 zoom 1.4 xalign 0.5 yalign 0.1 blur 10.0
+            show merchant surprised_suit:
+                zoom 3.5 yalign 0.15
+                easeout 0.5 zoom 4.0 yalign 0.25
+            merchant "Naomi!"
+            #play music "<from 32>dance.mp3" fadein 1
+            merchant "Are you alright?"
+            naomi pain "I was dizzy for a moment..."
+            show bg dancehall 2:
+                easeout 1.0 zoom 1.4 xalign 0.5 yalign 0.0 blur 10.0
+            show merchant scowlfront_suit:
+                ease 1.0 yalign 0.15
+            merchant "I'll take you home."
+            naomi troubled "I'm alright-"
+            show bg dancehall 2:
+                ease 2.0 xalign 0.0 yalign 0.0 blur 10.0
+            show merchant scowlside_suit:
+                zoom 4.0 yalign 0.15 xzoom -1.0
+            merchant "We're leaving now."
+            stop music fadeout 3
+            hide merchant
+            $ merchant_dream = True
+        else:
+            hide merchant_cutscene_2
+            $ persistent.merchant_cutscene_2_unlocked = True
+            show bg dancehall 2:
+                ease 3.0 xalign 1.0 yalign 0.0
+                ease 3.0 xalign 0.5 yalign 0.0
+            show merchant happy_suit:
+                pause 3.0
+                xzoom -1.0
+            naomi blush "(If only this moment could last forever!)"
+            merchant "You're getting the hang of it."
+            naomi blush "..."
+            stop music fadeout 3
+            merchant "Come on, I'll take you home."
+
+    else:
+        show merchant scowlside_suit
+        merchant "Anyway. We got what we came for."
+        show merchant frown_suit:
+            zoom 1.0 xzoom -1.0
+        naomi thinking "(The music's starting.)"
+        merchant "..."
+        naomi troubled "(He's looking at the dance floor.)"
+        merchant "...Let's go."
+        hide merchant
+    
+    # Outside the café
+    if naomi_dress == "dress_flapper":
+        hide merchant
+        hide bg_copy
+        hide bg dancehall
+        show bg cafeleft:
+            matrixcolor BrightnessMatrix(-0.2)
+        show merchant frownside_suit:
+            xalign 0.5        
+        show table_left:
+            xalign 1.0 yalign 1.0 zoom 0.5
+        with fade
+        if get_stage("merchant") >= 2:
+            naomi troubled "(He hasn't said a word since we left.)"
+            naomi blush "(He hasn't let go of my hand, either.)"
+            naomi relieved "I'm alright now. Really."
+            show merchant frown_suit
+            merchant "You went pale."
+            show merchant resigned_suit
+            merchant "For a moment, you didn't answer me."
+            naomi surprised "..."
+            merchant "Don't do that again."
+            naomi smirk "Is that an order, Director?"
+            show merchant frownside_suit
+            merchant "...A request."
+            naomi blush "..."
+            show merchant frown_suit
+            merchant "What I said in there."
+            naomi blush "(Stay by my side...)"
+            show merchant resigned_suit
+            merchant "You don't have to answer tonight."
+            show merchant smile_suit
+            merchant "I'll ask again."
+            hide merchant with dissolve
+            naomi blush "(My hand feels cold now.)"
+        else:
+            naomi pain "I'm sorry I stepped on your foot."
+            show merchant frown_suit
+            merchant "Twice."
+            naomi surprised "You counted?!"
+            show merchant happy_suit
+            merchant "You're not the only one who keeps a tally."
+            naomi blush "..."
+            show merchant surprised_suit
+            merchant "Naomi, I..."
+            naomi surprised "Yes?"
+            merchant "..."
+            show merchant resigned_suit
+            merchant "...Good night."
+            hide merchant with dissolve
+            naomi troubled "(What was he going to say?)"
+        hide bg caferight
+
+    # Back home
+    hide bg dancehall
+    show bg bedroom
+    with fade
+    show cat neutral with moveinbottom
+    if naomi_dress == "dress_flapper":
+        if get_stage("merchant") >= 2:
+            cat "Meow."
+            naomi troubled "I know, I'm back early. I had a dizzy spell."
+            show cat eyeroll
+            cat "Meow."
+            naomi relieved "I'm fine! He just worries too much."
+            show cat happy
+            cat "Meow."
+            naomi blush "...I didn't say I minded."
+        else:
+            cat "Meow."
+            naomi happy "What? I'm not smiling."
+            show cat eyeroll
+            cat "Meow."
+            naomi blush "...Maybe a little."
+        hide cat with moveoutbottom
+        naomi pain "(As if I'd be able to sleep!)"
+        naomi blush "(My heart is still racing...)"
+        $ merchant_ending = True
+    else:
+        cat "Meow."
+        naomi troubled "We did what we had to. It was only work."
+        show cat huff
+        cat "Meow."
+        naomi pain "I know. I should have worn something else."
+        hide cat with moveoutbottom
+        naomi thinking "(Would it have been different?)"
+    # if naomi_dress == "dress_flapper":
+    #     if merchant_courage > 2:
+    #         cat "Back so early?"
+    #         naomi troubled "I had a dizzy spell."
+    #         show cat eyeroll
+    #         cat "Huh, again."
+    #         show cat happy
+    #         cat "Sweet dreams."
+    #     else:
+    #         cat "Looks like someone had a good time."
+    #         naomi blush "..."
+    #         cat "Good night."
+    #     hide cat with moveoutbottom
+    #     naomi pain "(As if I'd be able to sleep!)"
+    #     naomi blush "(My heart is still racing...)"
+    #     $ merchant_ending = True
+    # else:
+    #     cat "Back so early?"
+    #     naomi troubled "We did what we had to."
+    #     cat "Huh."
+    #     show cat huff
+    #     cat "Wear something appropriate next time."
+    #     hide cat with moveoutbottom
+    #     naomi thinking "(Would it have been different?)"
+    $ merchant_event = False
+    call screen bedroom
+
 
 label office_ending:
     naomi happy "I guess this is where I'll be working from now on."

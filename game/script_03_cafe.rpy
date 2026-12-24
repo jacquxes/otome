@@ -173,6 +173,7 @@ label after_work_cafe:
     $ kirako_talk_due = flag("merchant_new_dish") and not flag("kirako_move_seen")
     if kirako_talk_due:
         $ visited_today["merchant"] = True
+    $ kirako_theatre_due = encounters["musician"] >= 4 and not flag("kirako_theatre_seen")
 
     call check_cafe_visits
 
@@ -182,6 +183,8 @@ label after_work_cafe:
     if kirako_talk_due:
         # Opens with Kirako's interrupted "Thank you for your-"
         call kirako_move_talk
+    elif kirako_theatre_due:
+        call kirako_theatre_talk
     else:
         show cafetableright zorder 3.0
         show kirako happy with dissolve
@@ -343,6 +346,35 @@ label casual_merchant:
 # ============================================
 # KIRAKO SCENES
 # ============================================
+
+# Kirako sees the café full of theatre fans (after musician_3)
+label kirako_theatre_talk:
+    show cafetableright zorder 3.0
+    show kirako happy with dissolve
+    kirako "Every table, Naomi!"
+    show kirako pout
+    kirako "I'd forgotten what that looks like."
+    naomi happy "They're from the Imperial Theatre."
+    naomi thinking "The cellist there comes here for pudding. Hideo."
+    show kirako happy
+    kirako "That shy boy? All this fuss is for him?"
+    naomi smirk "He's famous, you know."
+    show kirako pout
+    kirako "He never said."
+    naomi thinking "..."
+    naomi troubled "If they keep coming, would it be enough?"
+    kirako "..."
+    show kirako happy
+    kirako "If it's like this every night? We might just make it."
+    naomi happy "Then I'll keep going back to the theatre."
+    show kirako wink
+    kirako "For the customers?"
+    naomi blush "For the customers!"
+    show kirako happy
+    kirako "Of course, dear."
+    naomi relieved "(It's working.)"
+    $ set_flag("kirako_theatre_seen")
+    return
 
 # Naomi tells Kirako about the move (after merchant_3)
 label kirako_move_talk:

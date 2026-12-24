@@ -225,6 +225,7 @@ define ticketer = Character("Ticket Staff", color="#000000")
 define customer = Character("Customer", color="#000000")
 define fan = Character("Fan", color='#000000')
 define father = Character("President", color="#000000")
+define endo = Character("Mr Endo", color="#000000")
 
 define stranger = Character("Stranger",image="stranger")
 define config.tag_transform["stranger"] = Transform(zoom=0.5)

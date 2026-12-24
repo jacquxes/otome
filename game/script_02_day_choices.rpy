@@ -219,21 +219,41 @@ label weekend_sunday:
         show cat eyeroll
         naomi sleepy "I had a strange dream."
         show cat neutral
-        cat "What dream?"
-        naomi troubled "I felt like I was waking from a long dream."
+        cat "Meow."
+        naomi troubled "It felt like I was waking up from a long sleep."
         naomi thinking "Someone was calling my name..."
-        cat "Who?"
-        naomi thinking "(...Cedarwood scent.)"
+        cat "Meow."
+        naomi thinking "I don't know who. But there was this scent. Cedarwood..."
         naomi blush "Yujiro."
         show cat happy
-        cat "Ask him about it."
-        naomi surprised "And let him know I was dreaming about him?"
-        naomi blush "That's too embarassing!"
+        cat "Meow."
+        naomi surprised "Ask him? And let him know I was dreaming about him?!"
+        naomi blush "That's too embarrassing!"
         show cat neutral
-        cat "You might discover something important."
+        cat "..."
+        naomi troubled "...You think it means something."
         hide cat with moveoutright
-        naomi troubled "Important?"
-        naomi pain "Anyway..."
+        naomi pain "(No. I think it means something.)"
+    # if merchant_dream == True:
+    #     $ merchant_dream = False
+    #     show cat eyeroll
+    #     naomi sleepy "I had a strange dream."
+    #     show cat neutral
+    #     cat "What dream?"
+    #     naomi troubled "I felt like I was waking from a long dream."
+    #     naomi thinking "Someone was calling my name..."
+    #     cat "Who?"
+    #     naomi thinking "(...Cedarwood scent.)"
+    #     naomi blush "Yujiro."
+    #     show cat happy
+    #     cat "Ask him about it."
+    #     naomi surprised "And let him know I was dreaming about him?"
+    #     naomi blush "That's too embarassing!"
+    #     show cat neutral
+    #     cat "You might discover something important."
+    #     hide cat with moveoutright
+    #     naomi troubled "Important?"
+    #     naomi pain "Anyway..."
     naomi sleepy "It's Sunday."
     if doctor_event == True:
         naomi thinking "I have to meet Shiro for the movie later."

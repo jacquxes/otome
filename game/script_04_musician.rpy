@@ -173,7 +173,8 @@ label musician_0:
     show musician thinking
     musician "...I perform at the Imperial Theatre. In Ginza."
     naomi thinking "(Ginza is a little far. But if he came here just for pudding...)"
-    naomi angry "(It's worth looking into.)"
+    naomi thinking "(If the theatre crowd came too...)"
+    naomi angry "(It could save the cafe.)"
     naomi happy "Thank you for the suggestion, I'll talk to the owner."
     naomi thinking "(I should get his name at least.)"
     naomi happy "By the way, I'm Naomi. You are...?"
@@ -266,6 +267,10 @@ label musician_2:
     show musician thinking
     musician "You're distracted."
     naomi blush "...I was just thinking about how to bring the theatre crowd to the cafe."
+    naomi troubled "We might have to close at the end of the month."
+    show musician surprised
+    musician "...Close?"
+    show musician thinking
     musician "Hm."
     musician "How about if you brought the cafe to the theatre?"
     naomi surprised "Cafe to the theatre?"
@@ -420,24 +425,119 @@ label musician_5:
     fan "The pudding! I want one."
     naomi happy "Here you go! Come visit our cafe in Asakusa!"
     fan "I visited, but Hideo wasn't there."
-    fan "Is this really Hideo's favorite pudding?"
-    naomi troubled "(People are doubting.)"
-    naomi thinking "(I need to create an opportunity for them to see Hideo at the cafe...)"
+    naomi troubled "(They only come if they think he'll be there.)"
     play music "<from 135 to 155>cello.mp3"
     fan "Hush! Hideo is playing."
-    naomi thinking "..."
-    naomi surprised "(This music!)"
-    show bg imperial theatre as theatre_copy at atl_dizzy
+    naomi surprised "(Everyone stopped to listen.)"
+    naomi happy "(If he played at the cafe like this...)"
+    stop music fadeout 3.0
+    hide fans_less with dissolve
+    naomi thinking "(He should be on his break now.)"
+
+    # Up the stairs, away from the crowd
+    show bg imperial theatre:
+        linear 2.0 xalign 0.0 yalign 0.0 zoom 2.0
+    pause 2.0
+    # play music "shamisen.mp3" fadein 1.0
+    naomi surprised "(That's not the cello.)"
+    naomi thinking "(Such a lonesome tune...)"
+    naomi troubled "(It keeps stopping at the same part.)"
+    window hide
+    pause
+    naomi sleepy "Hm, hm-hm..."
     if persistent.haptics_enabled:
         $ renpy.vibrate(0.5)
-    naomi pain "(It makes me feel...)" with vpunch
-    naomi troubled "(What was that?)"
-    naomi troubled "..."
-    naomi surprised "(Around me, people are stopping to listen.)"
-    naomi happy "That's it!"
-    naomi happy "If I can get Hideo to play at the cafe, people will come."
-    naomi thinking "Now I need to convince Hideo to help."
+    naomi pain "(Ah!)" with vpunch
+    stop music fadeout 1.0
+    show musician surprised with dissolve:
+        xalign 0.5
+    musician "...Naomi?"
+    naomi surprised "Sorry! I didn't mean to listen in."
+    musician "What you hummed."
+    show musician thinking
+    musician "That's the part I can't finish."
+    naomi surprised "It is?"
+    musician "How did you know it?"
+    naomi troubled "I don't know. It was just... there."
+    show musician shy
+    musician "..."
+    menu:
+        naomi thinking "(What should I say?)"
+        "Your fans would love this":
+            $ set_flag("musician_visits_more")
+            naomi happy "Your fans would love this!"
+            show musician surprised
+            musician "...This?"
+            show musician shy
+            musician "They come for the cello."
+            naomi troubled "(He's putting it away...)"
+            naomi thinking "One of them went to the cafe looking for you."
+            show musician shy2
+            musician "...I could come by more often. If it helps."
+            naomi happy "It would!"
+            naomi relieved "(That should fill the tables.)"
+        "Could you play it again?":
+            $ add_point("musician")
+            naomi relieved "Could you play it again?"
+            show musician surprised
+            musician "...Now?"
+            naomi happy "Before I forget how it goes."
+            # play music "shamisen.mp3"
+            window hide
+            pause
+            naomi sleepy "Hm, hm-hm..."
+            show musician thinking
+            musician "..."
+            show musician happy
+            musician "It fits."
+            naomi relieved "(I've never seen him smile like that.)"
+            stop music fadeout 1.0
+    naomi happy "Oh! I hid a pudding for you."
+    show musician happy
+    musician "...You hid one?"
+    naomi smirk "From your fans."
+    show musician shy
+    musician "I should head back."
+    show musician shy2
+    musician "That part you hummed."
+    naomi thinking "Yes?"
+    musician "...Don't forget it."
+    hide musician with dissolve
+    show bg imperial theatre:
+        linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
+    pause 2.0
+    play music "<from 246>cello.mp3"
+    naomi troubled "(How did I know that song?)"
+    naomi thinking "..."
+    naomi angry "(And how do I get him to play at the cafe?)"
     return
+
+# label musician_5:
+#     stop music fadeout 3.0
+#     show fans_less
+#     $ encounters["musician"] += 1
+#     naomi happy "Pudding from the Cafe Diamond! It's Hideo's favorite pudding."
+#     fan "The pudding! I want one."
+#     naomi happy "Here you go! Come visit our cafe in Asakusa!"
+#     fan "I visited, but Hideo wasn't there."
+#     fan "Is this really Hideo's favorite pudding?"
+#     naomi troubled "(People are doubting.)"
+#     naomi thinking "(I need to create an opportunity for them to see Hideo at the cafe...)"
+#     play music "<from 135 to 155>cello.mp3"
+#     fan "Hush! Hideo is playing."
+#     naomi thinking "..."
+#     naomi surprised "(This music!)"
+#     show bg imperial theatre as theatre_copy at atl_dizzy
+#     if persistent.haptics_enabled:
+#         $ renpy.vibrate(0.5)
+#     naomi pain "(It makes me feel...)" with vpunch
+#     naomi troubled "(What was that?)"
+#     naomi troubled "..."
+#     naomi surprised "(Around me, people are stopping to listen.)"
+#     naomi happy "That's it!"
+#     naomi happy "If I can get Hideo to play at the cafe, people will come."
+#     naomi thinking "Now I need to convince Hideo to help."
+#     return
 
 
 label musician_6:
