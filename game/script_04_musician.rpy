@@ -26,6 +26,10 @@ label imperial_theatre:
             naomi thinking "(I'd better not disturb him.)"
         elif flag("musician_cafe_night_seen") and encounters["musician"] == 9:
             # After the missed cafe night, until he comes back in musician_9
+            show fans_less with dissolve
+            fan "Hideo-sama wasn't at rehearsal again."
+            fan "I waited all morning."
+            hide fans_less with dissolve
             ticketer "Are you the girl from the cellist's cafe?"
             ticketer "He's been skipping rehearsals."
             naomi troubled "(He isn't here either.)"
@@ -529,6 +533,8 @@ label musician_3:
 
 label musician_4:
     show cafetableright zorder 3.0
+    show fans_less with dissolve
+    naomi happy "(The theatre crowd's back for more pudding!)"
     show musician shy with dissolve:
         xalign 0.5
     naomi happy "Hi! The usual?"
@@ -538,6 +544,7 @@ label musician_4:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
     pause
+    hide fans_less with dissolve
     naomi happy "I've been meaning to ask. You're the cellist, right?"
     show musician shy
     musician "Yeah."
@@ -721,16 +728,16 @@ label musician_6:
         easein 1.0 ypos 0.7 zpos 0
     pause
     naomi thinking "(He's writing something on a napkin.)"
+    show fans_less zorder 1.0 with dissolve
     if flag("musician_visits_more"):
-        show fans_less zorder 1.0 with dissolve
         fan "Hideo-sama! I loved your cello solo!"
         show musician shy2
         musician "...Thank you."
         naomi happy "(Every table's taken!)"
         naomi troubled "(But he's hidden the napkin.)"
-        hide fans_less with dissolve
     else:
         naomi relieved "(His fans haven't spotted him in the corner yet.)"
+    hide fans_less with dissolve
 
     # The song
     show musician shy
@@ -796,9 +803,11 @@ label musician_6:
             naomi thinking "(They'll come for the cellist. Then they'll hear the song.)"
             naomi happy "The cellist of the Imperial Theatre!"
             kirako "Nice and big, so they can read it from the tram."
+            show fans_less behind kirako with dissolve
             fan "Hideo-sama, here? Save me a seat!"
             fan "Me too! Two seats!"
             naomi happy "(It's filling up already!)"
+            hide fans_less with dissolve
         "A night of music":
             $ add_point("musician")
             naomi thinking "Just... a night of music."
@@ -1259,7 +1268,11 @@ label musician_show:
 # Wednesday evening after the show: Hideo doesn't come (called from evening_time)
 label musician_cafe_night:
     stop music fadeout 3.0
-    scene bg caferight with fade
+    # "Every seat's taken" or "half the seats", depending on the poster
+    if flag("musician_poster_cellist"):
+        scene bg caferight_full with fade
+    else:
+        scene bg caferight_base with fade
     show cafetableright zorder 3.0
     show kirako happy with dissolve
     kirako "How do I look, darling?"
@@ -1284,7 +1297,7 @@ label musician_cafe_night:
         fan "Do you think he'll do his cello solo?"
         naomi happy "(They're about to hear something even better.)"
     else:
-        show fans_less zorder 2 with dissolve
+        # Not his fans: they don't know who's playing
         customer "I wonder what kind of music it is."
         naomi relieved "(They came without knowing. He'll like that.)"
     naomi thinking "(He should be here any minute.)"
@@ -1324,7 +1337,8 @@ label musician_cafe_night:
             naomi troubled "I don't know."
             naomi relieved "Please don't be angry with him."
     hide fans
-    hide fans_less
+    if flag("musician_poster_cellist"):
+        show bg caferight_empty
     with dissolve
 
     # After everyone's gone
@@ -1356,6 +1370,7 @@ label musician_cafe_night:
     hide pudding with dissolve
     naomi troubled "(He didn't even get his pudding.)"
     $ set_flag("musician_cafe_night_seen")
+    $ change_cafe_health(CAFE_BAD_NEWS)
     return
 
 label musician_9:
@@ -1837,6 +1852,7 @@ label musician_tower:
 label musician_12:
     $ set_flag("musician_cafe_show_seen")
     $ story_flags["musician_cafe_show_day"] = totaldays
+    scene bg caferight_full
     show musician shy2:
         xalign 0.85 zoom 0.6 yalign 0.6
     show fans
@@ -1860,7 +1876,7 @@ label musician_12:
     naomi troubled "(But why do I feel like I have heard this before...?)"
     show musician troubled:
         xalign 0.85 zoom 0.6 yalign 0.6
-    show bg caferight as cutscene_copy at atl_dizzy
+    show bg caferight_full as cutscene_copy at atl_dizzy
     if persistent.haptics_enabled:
         $ renpy.vibrate(0.5)
     naomi pain "(I know this tune!)" with vpunch

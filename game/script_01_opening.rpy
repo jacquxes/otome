@@ -184,15 +184,7 @@ label re_explain_cafegame:
     scene bg caferight
     
     # Recreate ending scene
-    image order0 = "images/cafe/[cafe_menu[0]].png"
-    show order0:
-        xalign 0.22 yalign 0.55 xzoom 0.10 yzoom 0.1
-    image order1 = "images/cafe/[cafe_menu[1]].png"
-    show order1:
-        xalign 0.5 yalign 0.55 xzoom 0.10 yzoom 0.1
-    image order2 = "images/cafe/[cafe_menu[2]].png"
-    show order2:
-        xalign 0.8 yalign 0.55 xzoom 0.10 yzoom 0.1
+    show cafe_plates
 
     image cafetableright = im.Scale("images/cafe/table_right.png",1920,1080)
     show cafetableright zorder 3.0
@@ -203,6 +195,7 @@ label re_explain_cafegame:
     kirako "Thank you for your help Naomi!"
     # $ tips = renpy.random.randint(10, 15)
     $ money += shift_tips
+    $ change_cafe_health(CAFE_SHIFT)
     kirako "Here you go, [shift_tips] yen in tips today."
     show kirako wink
     kirako "Very decent for your first day!"

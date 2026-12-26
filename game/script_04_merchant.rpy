@@ -485,7 +485,9 @@ label merchant_1:
     merchant "Hm."
     show merchant frown
     merchant "Thanks for the coffee."
-    hide merchant with dissolve
+    hide merchant
+    hide coffee
+    with dissolve
     naomi troubled "Was that rude of me?"
     naomi angry "But he was rude first."
     naomi thinking "He wasn't wrong, though."
@@ -559,7 +561,9 @@ label merchant_2:
     show merchant glitched0
     pause 0.5
     merchant "Come by my office and we'll discuss it."
-    hide merchant with dissolve
+    hide merchant
+    hide coffee
+    with dissolve
     naomi troubled "..."
     naomi thinking "Fujiya Apparel. The office is in Ginza."
     naomi troubled "I wonder what he wants to discuss."
@@ -830,7 +834,10 @@ label merchant_4:
     return
 
 label merchant_cafe_busy:
-    show fans_less with dissolve
+    # The steak brings people in, whatever the day was like before
+    if cafe_customers < 5:
+        show bg caferight_busy with dissolve
+    $ change_cafe_health(CAFE_GOOD_NEWS)
     show merchant frownside zorder 2.0 with dissolve:
         xalign 0.5
     merchant "A coffee."
@@ -862,7 +869,6 @@ label merchant_cafe_busy:
     merchant "I'm gathering feedback on the cafe for my assessment, that's all."
     naomi smirk "Sure."
     hide merchant with dissolve
-    hide fans_less with dissolve
     hide coffee with dissolve
     return
 

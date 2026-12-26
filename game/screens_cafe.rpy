@@ -1,22 +1,40 @@
 ## Drag and Drop screen  ###############################################################
 ## This screen is for the drag and drop game
 
-default served_food = 0
 default shift_tips = 0      # tips earned this shift (added to money in the labels after the game)
 
-# These are re-rolled at the start of every round by setup_cafe_round()
-default customer_table = [0.0, 0.5, 1.0]
-default customer_order = [" please.", ", thank you.", " for me."]
-default order_times = [1, 1, 1]
+# These are set at the start of every round by setup_cafe_round()
+default dish_home = [0.0, 0.5, 1.0]     # where each dish on the menu sits on the counter
+default order_group = 0                 # which group is ordering now (0, 1 or 2)
+default orders = {}                     # seat -> dish, for customers still waiting
+default order_words = {}                # seat -> how they ask for it
+default served_plates = {}              # seat -> dish, for customers already served
+default order_shown = {}                # seat -> name of the order text on screen
+default cafe_game_done = False
 
-define TIP_MIN = 4          # smallest tip for serving the right dish
-define TIP_MAX = 6          # biggest tip for serving the right dish
-define TIP_PENALTY = 3      # tip lost for taking a dish to the wrong table
+define TIP_MIN = 3          # smallest tip for serving the right dish
+define TIP_MAX = 5          # biggest tip for serving the right dish
+define TIP_PENALTY = 3      # tip lost for taking a dish to the wrong customer
+define TIP_FANS_FIRST = 10  # extra tips the first time Hideo's fans find the cafe
+define TIP_FANS_MIN = 3     # extra tips on later days when his fans are in
+define TIP_FANS_MAX = 5
 
-define TABLE_X = [0.22, 0.5, 0.8]   # where the three tables are (same as the drop targets)
+# Customers order in groups, in the same order the customer images are added:
+# seats 0-2 are always there, 3-4 when it's busy, 5-6 for a full house
+define ORDER_GROUPS = [[0, 1, 2], [3, 4], [5, 6]]
 
+# Middle of each customer's head (x), on the 1920 screen
+define SEAT_X = [355, 822, 1612, 562, 1210, 1122, 1388]
+# Where each customer's plate goes: middle of the plate (x), bottom of the plate (y)
+define PLATE_POS = [(362, 662), (915, 640), (1622, 662), (482, 640), (1062, 640), (985, 614), (1505, 640)]
+define PLATE_SIZE = (150, 74)
+define ORDER_Y = 350            # bottom of the order and feedback text
+define SEAT_REACH = 230         # how far to the side of a customer still counts as serving them
+define COUNTER_Y = 800          # a dish let go below this goes back to the counter
+
+define ORDER_WORDS = [" please.", ", thank you.", " for me."]
 define RIGHT_LINES = ["Thank you!", "Looks lovely.", "Just what I wanted."]
-define WRONG_LINES = ["Hm? This isn't mine.", "I didn't order this...", "Wrong table, I think."]
+define WRONG_LINES = ["Hm? This isn't mine.", "I didn't order this...", "That's not mine, I think."]
 
 define ORDER_COLOR = "#3b2a1a"     # dark brown for customer orders
 
@@ -38,68 +56,139 @@ init python:
 
     def setup_cafe_round():
         # Call this ONCE, right before the cafe_game screen is shown.
-        global customer_table, customer_order, order_times, served_food, shift_tips
+        global dish_home, order_group, orders, order_words, served_plates, order_shown, shift_tips, cafe_game_done
 
-        customer_table = [0.0, 0.5, 1.0]
-        customer_order = [" please.", ", thank you.", " for me."]
-        renpy.random.shuffle(customer_table)
-        renpy.random.shuffle(customer_order)
+        dish_home = [0.0, 0.5, 1.0]
+        renpy.random.shuffle(dish_home)
+        order_group = 0
+        orders = {}
+        order_words = {}
+        served_plates = {}
+        order_shown = {}
+        shift_tips = 0
+        cafe_game_done = False
+
+    def start_order_group():
+        # The next group of customers decide what they want, then say it one by one
+        seats = ORDER_GROUPS[order_group]
+        dishes = list(cafe_menu)
+        renpy.random.shuffle(dishes)
+        words = list(ORDER_WORDS)
+        renpy.random.shuffle(words)
 
         if tutorial_mode:
             # Kirako leaves at about 4.5s, so start after that and space them out.
-            # Shuffled, so who orders first is still random.
-            order_times = [5.0, 6.5, 8.0]
-            renpy.random.shuffle(order_times)
+            delays = [5.0, 6.5, 8.0]
+        elif order_group == 0:
+            delays = [1.0, 2.0, 3.0]
         else:
-            order_times = [renpy.random.randint(1, 3) for i in range(3)]
+            delays = [1.0, 2.0]     # after the last group's "Thank you!"
+        renpy.random.shuffle(delays)
 
-        served_food = 0
-        shift_tips = 0
+        for i, seat in enumerate(seats):
+            orders[seat] = dishes[i]
+            order_words[seat] = words[i]
+            show_order(seat, delays[i])
+
+    def show_order(seat, delay=0.0):
+        hide_order(seat)
+        # A new name each time, so the text always starts from the beginning
+        tag = "cafe_order_" + str(seat) + "_" + str(renpy.random.randint(0, 999999))
+        order_shown[seat] = tag
+        renpy.show_screen("cafe_order", orders[seat] + order_words[seat], delay, SEAT_X[seat],
+            250 if seat in ORDER_GROUPS[2] else 350, tag, _tag=tag)
+
+    def hide_order(seat):
+        if seat in order_shown:
+            renpy.hide_screen(order_shown.pop(seat))
 
     def send_dish_home(dish):
         # Slide a dish back to where it started at the bottom of the screen.
         i = cafe_menu.index(dish.drag_name)
-        home_x = int(customer_table[i] * (1920 - 640))
+        home_x = int(dish_home[i] * (1920 - 640))
         home_y = 1080 - 315
         dish.snap(home_x, home_y, 0.2)
 
-    def show_feedback(table, line, tip_text, color):
-        tag = "cafe_feedback_" + str(table)
-        renpy.show_screen("cafe_feedback", line, tip_text, color, TABLE_X[table], tag, _tag=tag)
+    def show_feedback(seat, line, tip_text, color):
+        tag = "cafe_feedback_" + str(seat)
+        renpy.show_screen("cafe_feedback", line, tip_text, color, SEAT_X[seat], tag, _tag=tag)
+
+    def seat_under(dish):
+        # The waiting customer closest to the middle of the dish, or None
+        x = dish.x + 320
+        y = dish.y + 157
+        if y > COUNTER_Y or not orders:
+            return None
+        seat = min(orders, key=lambda s: abs(SEAT_X[s] - x))
+        return seat if abs(SEAT_X[seat] - x) <= SEAT_REACH else None
 
     def dish_dropped(drags, drop):
-        global served_food, shift_tips
+        global shift_tips, order_group, cafe_game_done
         dish = drags[0]
+        seat = seat_under(dish)
 
-        # Let go over empty space: send it back, no penalty
-        if drop is None:
-            send_dish_home(dish)
+        # The dish always goes back to the counter, so it can be served again
+        send_dish_home(dish)
+
+        # Let go over empty space: no penalty
+        if seat is None:
             return
 
-        table = cafe_menu.index(drop.drag_name)
+        hide_order(seat)
 
-        if dish.drag_name == drop.drag_name:
-            # Right table
-            dish.snap(drop.x, drop.y)
-            dish.draggable = False
-            dish.set_child(im.FactorScale(dish.child, 0.2, 0.2))
-            served_food += 1
+        if orders[seat] == dish.drag_name:
+            # Right customer
+            served_plates[seat] = orders.pop(seat)
             tip = renpy.random.randint(TIP_MIN, TIP_MAX)
             shift_tips += tip
-            show_feedback(table, renpy.random.choice(RIGHT_LINES), "+" + str(tip), "#2e7d32")
+            show_feedback(seat, renpy.random.choice(RIGHT_LINES), "+" + str(tip), "#2e7d32")
 
-            # Shift finished: tips can't end below zero, so money never goes down
-            if served_food == 3:
-                shift_tips = max(0, shift_tips)
+            if not orders:
+                if sum(len(g) for g in ORDER_GROUPS[:order_group + 1]) < cafe_customers:
+                    order_group += 1
+                    start_order_group()
+                else:
+                    # Shift finished: tips can't end below zero, so money never goes down
+                    shift_tips = max(0, shift_tips)
+                    cafe_game_done = True
 
         else:
-            # Wrong table
-            send_dish_home(dish)
+            # Wrong customer: they repeat their order after complaining
             shift_tips -= TIP_PENALTY
-            show_feedback(table, renpy.random.choice(WRONG_LINES), "-" + str(TIP_PENALTY), "#990000")
+            show_feedback(seat, renpy.random.choice(WRONG_LINES), "-" + str(TIP_PENALTY), "#990000")
+            show_order(seat, 1.5)
 
         # Redraw the screen so the tip counter and end-of-round timer update
         renpy.restart_interaction()
+
+    def draw_plates(st, at):
+        # Small plates in front of everyone who's been served
+        w, h = PLATE_SIZE
+        plates = [
+            Transform(im.Scale("images/cafe/" + served_plates[s] + ".png", w, h),
+                pos=PLATE_POS[s], anchor=(0.5, 1.0))
+            for s in sorted(served_plates, key=lambda s: PLATE_POS[s][1])
+        ]
+        return Fixed(*plates, xysize=(1920, 1080)), None
+
+# Used in the serving game and in the scenes after a shift
+image cafe_plates = DynamicDisplayable(draw_plates)
+
+## What a customer wants, in the same text style as the feedback.
+screen cafe_order(line, delay, x, width, tag):
+
+    zorder 3
+
+    text line:
+        at order_pop(delay)
+        xpos x
+        xanchor 0.5
+        ypos ORDER_Y
+        yanchor 1.0
+        xmaximum width
+        textalign 0.5 size 40 color ORDER_COLOR outlines [(3, "#ffffff", 0, 0)]
+
+    timer delay + 3.2 action Hide(tag)
 
 screen cafe_feedback(line, tip_text, color, x, tag):
 
@@ -107,8 +196,10 @@ screen cafe_feedback(line, tip_text, color, x, tag):
 
     vbox:
         at feedback_pop
-        xalign x
-        yalign 0.40
+        xpos x
+        xanchor 0.5
+        ypos ORDER_Y
+        yanchor 1.0
         spacing 4
         text line size 40 color color xalign 0.5 outlines [(3, "#ffffff", 0, 0)]
         if tip_text:
@@ -122,7 +213,7 @@ screen cafe_menu:
     modal True
 
     # Render background
-    image im.Scale("images/cafe/caferight.png", 1920, 1080)
+    add "bg caferight"
 
     if tutorial_mode == True:
 
@@ -191,7 +282,7 @@ screen cafe_game:
     modal True
 
     # Render background
-    image im.Scale("images/cafe/caferight.png", 1920, 1080)
+    add "bg caferight"
 
     if tutorial_mode == True:
 
@@ -216,7 +307,7 @@ screen cafe_game:
             yalign 0.525
             box_wrap True
             xmaximum 370
-            text "Please bring the food to the correct table!" textalign 0.5 yalign 0.5 size 40 at transform:
+            text "Please bring the food to the right customer!" textalign 0.5 yalign 0.5 size 40 at transform:
                 alpha 0.0
                 pause 0.6
                 alpha 1.0
@@ -226,68 +317,20 @@ screen cafe_game:
     # Tip counter
     text "Tips: [shift_tips]" xalign 0.97 yalign 0.03 size 56 font "Staatliches-Regular.ttf" outlines [(3, "#ffffff", 0, 0)] color "#000000"
     
-    # Display dishes randomly
+    # Plates already served
+    add "cafe_plates"
+
+    # The three dishes on the counter, in random order
     draggroup:
-        # Left dish
-        drag:
-            align(customer_table[0], 1.0)
-            drag_name cafe_menu[0]
-            image im.Scale("images/cafe/"+cafe_menu[0]+".png",640,315)
-            drag_raise True
-            droppable False
-            dragged dish_dropped
-        drag:
-            drag_name cafe_menu[0]
-            draggable False
-            droppable True
-            align (0.22,0.55)
-            image "images/cafe/"+cafe_menu[0]+".png" xzoom 0.1 yzoom 0.1 alpha 0.0
-        # Middle dish
-        drag:
-            align(customer_table[1], 1.0)
-            drag_name cafe_menu[1]
-            drag_raise True
-            droppable False
-            dragged dish_dropped
-            image im.Scale("images/cafe/"+cafe_menu[1]+".png",640,315)
-        drag:
-            drag_name cafe_menu[1]
-            draggable False
-            droppable True
-            align (0.5,0.55) 
-            image "images/cafe/"+cafe_menu[1]+".png" xzoom 0.1 yzoom 0.1 alpha 0.0
-        # Right dish
-        drag:
-            align(customer_table[2], 1.0)
-            drag_name cafe_menu[2]
-            drag_raise True
-            droppable False
-            dragged dish_dropped
-            image im.Scale("images/cafe/"+cafe_menu[2]+".png",640,315)
-        drag:
-            drag_name cafe_menu[2]
-            draggable False
-            droppable True
-            align (0.8,0.55)
-            image "images/cafe/"+cafe_menu[2]+".png" xzoom 0.1 yzoom 0.1 alpha 0.0
+        for i, item in enumerate(cafe_menu):
+            drag:
+                align (dish_home[i], 1.0)
+                drag_name item
+                drag_raise True
+                droppable False
+                dragged dish_dropped
+                image im.Scale("images/cafe/" + item + ".png", 640, 315)
 
-    # Customer orders (same text style as the feedback, staggered by order_times)
-    # Left customer
-    text cafe_menu[0] + customer_order[0]:
-        at order_pop(order_times[0])
-        xalign 0.25 yalign 0.25 xmaximum 350
-        textalign 0.5 size 40 color ORDER_COLOR outlines [(3, "#ffffff", 0, 0)]
-    # Middle customer
-    text cafe_menu[1] + customer_order[1]:
-        at order_pop(order_times[1])
-        xalign 0.55 yalign 0.25 xmaximum 350
-        textalign 0.5 size 40 color ORDER_COLOR outlines [(3, "#ffffff", 0, 0)]
-    # Right customer
-    text cafe_menu[2] + customer_order[2]:
-        at order_pop(order_times[2])
-        xalign 0.785 yalign 0.25 xmaximum 350
-        textalign 0.5 size 40 color ORDER_COLOR outlines [(3, "#ffffff", 0, 0)]
-
-    # All three served: wait a moment so the last "Thank you!" is visible, then move on
-    if served_food == 3:
+    # Everyone's served: wait a moment so the last "Thank you!" is visible, then move on
+    if cafe_game_done:
         timer 1.5 action Jump("re_explain_cafegame" if tutorial_mode else "after_work_cafe")

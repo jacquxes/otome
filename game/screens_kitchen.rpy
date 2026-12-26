@@ -103,6 +103,7 @@ init python:
                     return "not_yet"
                 unlocked_menu.append(dish)
                 all_menu[dish] = True
+                change_cafe_health(CAFE_NEW_DISH)
                 return dish
         return None
 

@@ -1,6 +1,7 @@
 
 label cafe_game:
     $ setup_cafe_round()
+    $ start_order_group()
     call screen cafe_game
     return
     
@@ -26,6 +27,7 @@ label work_cafe_shift:
     
     # $ renpy.random.shuffle(cafe_menu)
     $ cafe_menu = []
+    $ update_cafe_customers()
     call screen cafe_menu with pushleft
 
 # ============================================
@@ -134,6 +136,9 @@ label check_cafe_visits:
 
     # ---- Slot 2 (skipped if slot 1 was a story encounter) ----
     if len(visiting_chars) >= 2 and not override1:
+        # Kirako is still there after merchant_2
+        if renpy.showing("kirako"):
+            hide kirako with dissolve
         $ char2 = visiting_chars[1]
         $ visited_today[char2] = True
         $ total_visits[char2] += 1
@@ -159,15 +164,7 @@ label check_cafe_visits:
 label after_work_cafe:
     scene bg caferight
     # Recreate ending scene
-    image order0 = "images/cafe/[cafe_menu[0]].png"
-    show order0:
-        xalign 0.22 yalign 0.55 xzoom 0.1 yzoom 0.1
-    image order1 = "images/cafe/[cafe_menu[1]].png"
-    show order1:
-        xalign 0.5 yalign 0.55 xzoom 0.1 yzoom 0.1
-    image order2 = "images/cafe/[cafe_menu[2]].png"
-    show order2:
-        xalign 0.8 yalign 0.55 xzoom 0.1 yzoom 0.1
+    show cafe_plates
 
     # Kirako's talk about the move closes this shift, so keep Yujiro
     # away today; merchant_4 then plays on a later shift.
@@ -180,6 +177,10 @@ label after_work_cafe:
 
     call check_cafe_visits
 
+    # Pudding brings Hideo's fans even when he isn't here
+    if fans_at_cafe() and not kirako_theatre_due and "musician" not in visiting_chars:
+        call cafe_fans_visit
+
     if flag("merchant_setback_seen") and not flag("merchant_tally_seen") and "Steak" in cafe_menu:
         call merchant_cafe_tally
 
@@ -189,7 +190,9 @@ label after_work_cafe:
     elif kirako_theatre_due:
         # Only reached if Naomi stayed to listen in musician_3
         show cafetableright zorder 3.0
-        show fans_less with dissolve
+        hide kirako
+        show fans_less
+        with dissolve
         fan "This is it! Cafe Diamond!"
         fan "We came all the way from the Imperial Theatre!"
         naomi surprised "(Those are Hideo's fans! The ones I gave directions to!)"
@@ -202,9 +205,30 @@ label after_work_cafe:
         show cafetableright zorder 3.0
         show kirako happy with dissolve
         kirako "Thank you for your help Naomi!"
-    # $ tips = renpy.random.randint(10, 15)
+    # Kirako notices when it's busier than the last shift
+    # (her other talks already have plenty to say, so it waits for the next one)
+    if not kirako_talk_due and not kirako_theatre_due:
+        if cafe_customers > kirako_noticed:
+            call expression "kirako_busier_" + str(cafe_customers)
+        $ kirako_noticed = cafe_customers
+
+    # Hideo's fans leave extra tips
+    $ fan_tips = 0
+    if kirako_theatre_due and not kirako_talk_due:
+        $ fan_tips = TIP_FANS_FIRST
+    elif fans_at_cafe() and not kirako_theatre_due:
+        $ fan_tips = renpy.random.randint(TIP_FANS_MIN, TIP_FANS_MAX)
+    $ shift_tips += fan_tips
+
     $ money += shift_tips
-    kirako "Here you go, [shift_tips] yen in tips today."
+    $ change_cafe_health(CAFE_SHIFT)
+    if fan_tips >= TIP_FANS_FIRST:
+        kirako "Here you go, [shift_tips] yen in tips today."
+        naomi surprised "(That's more than I usually get!)"
+    elif fan_tips > 0:
+        kirako "Here you go, [shift_tips] yen in tips today. The theatre crowd left extra!"
+    else:
+        kirako "Here you go, [shift_tips] yen in tips today."
 
     call end_activity("cafe_afternoon", "cafe_evening")
 
@@ -233,6 +257,44 @@ label cafe_evening:
     jump evening_time
 
 
+# Kirako's comment when the cafe goes up to 5 or 7 customers
+label kirako_busier_5:
+    show kirako pout
+    kirako "Is it just me, or was the cafe busier today?"
+    naomi happy "It's not just you!"
+    show kirako happy
+    kirako "Lovely! I'd better bake more cake."
+    return
+
+label kirako_busier_7:
+    show kirako happy
+    kirako "Not one empty chair, Naomi!"
+    show kirako pout
+    kirako "I had to eat my cake standing up."
+    naomi smirk "What a terrible problem to have."
+    show kirako wink
+    kirako "Isn't it just?"
+    show kirako happy
+    return
+
+
+# Hideo's fans come for the pudding on a day he isn't here
+label cafe_fans_visit:
+    show cafetableright zorder 3.0
+    hide kirako
+    show fans_less
+    with dissolve
+    $ fan_line = renpy.random.choice([
+        "Is Hideo-sama here today?",
+        "Is this where Hideo-sama sits?",
+        "The same pudding as Hideo-sama, please!",
+    ])
+    fan "[fan_line]"
+    naomi happy "Pudding, coming right up!"
+    hide fans_less with dissolve
+    return
+
+
 # ============================================
 # CASUAL VISITS
 # ============================================
@@ -248,7 +310,7 @@ label casual_musician:
         call musician_2
         return
     else:
-        if 4 <= encounters["musician"] <= 6:
+        if fans_at_cafe():
             show fans_less with dissolve
         show musician shy with dissolve:
             xalign 0.5
@@ -298,7 +360,7 @@ label casual_musician:
             show musician happy
             musician "It's when I am."
     if 4 <= encounters["musician"] <= 6:
-        customer "Pudding, please!"
+        fan "Pudding, please!"
         naomi happy "Right up!"
         if flag("casual_musician_5_seen"):
             naomi thinking "(He's at the corner table again.)"
@@ -317,7 +379,9 @@ label casual_musician:
     if encounters["musician"] == 9:
         # After musician_8, before the show
         if flag("casual_musician_9_seen_twice"):
-            hide musician with dissolve
+            hide musician
+            hide fans_less
+            with dissolve
             naomi thinking "(He's fallen asleep at the corner table.)"
             naomi relieved "(I'll wake him for the last tram.)"
         elif flag("casual_musician_9_seen"):
@@ -579,6 +643,9 @@ label merchant_chat_taste:
 
 # Kirako sees the café full of theatre fans (after musician_3)
 label kirako_theatre_talk:
+    # "Every table": the theatre crowd fills the cafe
+    if cafe_customers < 5:
+        show bg caferight_busy
     show cafetableright zorder 3.0
     show kirako happy with dissolve
     kirako "Every table, Naomi!"
@@ -604,6 +671,7 @@ label kirako_theatre_talk:
     kirako "Of course, dear."
     naomi relieved "(It's working.)"
     $ set_flag("kirako_theatre_seen")
+    $ change_cafe_health(CAFE_GOOD_NEWS)
     return
 
 # Naomi tells Kirako about the move (after merchant_3)

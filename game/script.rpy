@@ -252,6 +252,50 @@ default visit_reason = {}   # char -> menu item that brought them today
 
 
 # ============================================
+# HOW THE CAFE IS DOING
+# ============================================
+# cafe_health is hidden (0 to 100). The player sees it as customers in seats.
+default cafe_health = 20
+default cafe_customers = 3      # customers today: 3, 5 or 7
+default kirako_noticed = 3      # customers when Kirako last gave out tips
+
+define CAFE_BUSY = 40           # health needed for 5 customers
+define CAFE_FULL = 70           # health needed for 7 customers (full house)
+
+define CAFE_SHIFT = 3           # Naomi works a shift
+define CAFE_NEW_DISH = 10       # a new dish goes on the menu
+define CAFE_GOOD_NEWS = 10      # the story brings in customers
+define CAFE_BAD_NEWS = -20      # the story drives customers away
+
+init -10 python:
+    def cafe_picture(*groups):
+        # The empty cafe with customer groups on top, back to front
+        parts = [(0, 0), im.Scale("images/cafe/caferight_empty.png", 1920, 1080)]
+        for g in groups:
+            parts += [(0, 0), im.Scale("images/cafe/customers_" + g + ".png", 1920, 1080)]
+        return im.Composite((1920, 1080), *parts)
+
+init python:
+    def change_cafe_health(amount):
+        store.cafe_health = max(0, min(100, cafe_health + amount))
+
+    def update_cafe_customers():
+        # Called each morning and before each shift, so the number
+        # of customers never changes in the middle of a scene
+        if cafe_health >= CAFE_FULL:
+            store.cafe_customers = 7
+        elif cafe_health >= CAFE_BUSY:
+            store.cafe_customers = 5
+        else:
+            store.cafe_customers = 3
+
+    def fans_at_cafe():
+        # Pudding brings Hideo's fans, from musician_3 until the missed cafe night
+        return ("Pudding" in cafe_menu and encounters["musician"] >= 4
+            and not flag("musician_cafe_night_seen"))
+
+
+# ============================================
 # RECIPES
 # ============================================
 # dish: the ingredients it needs, and the story flag that has to be set first
@@ -657,7 +701,17 @@ image ticket_front_used = Transform("images/inventory/ticket_front_used.png",zoo
 image bg opening 1 = Transform("images/bg opening 1.png",zoom=0.5)
 image bg opening 2 = Transform("images/bg opening 2.png",zoom=0.5)
 image bg cafeleft = im.Scale("images/cafe/cafeleft.png", 1920, 1080)
-image bg caferight = im.Scale("images/cafe/caferight.png", 1920, 1080)
+# The cafe with 0, 3, 5 or 7 customers. The full-house pair goes first,
+# so the man in the dark suit stays in front of them.
+image bg caferight_empty = cafe_picture()
+image bg caferight_base = cafe_picture("base")
+image bg caferight_busy = cafe_picture("base", "busy")
+image bg caferight_full = cafe_picture("full", "base", "busy")
+# "bg caferight" picks the right one for how the cafe is doing today
+image bg caferight = ConditionSwitch(
+    "cafe_customers >= 7", "bg caferight_full",
+    "cafe_customers >= 5", "bg caferight_busy",
+    "True", "bg caferight_base")
 image bg dept = im.Scale("images/bg dept.png", 1920, 1080)
 image bg bedroom = im.Scale("images/bg bedroom.png",1920,1080)
 image bg office = im.Scale("images/bg office.png",1920,1080)

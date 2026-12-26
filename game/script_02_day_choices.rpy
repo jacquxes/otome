@@ -37,6 +37,7 @@ label next_morning:
 
     # Reset daily visit flags and clear today's menu
     call reset_daily_visits
+    $ update_cafe_customers()
 
     # Day change
     $ totaldays -= 1

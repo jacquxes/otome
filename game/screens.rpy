@@ -110,8 +110,9 @@ screen say(who, what):
 
         text what id "what"
 
-        #Added a skip button in the dialogue screen
-        textbutton _("▸▸▸") text_size 56 action Skip() yalign 0.84 xalign 0.94
+        # Skip button. It lines up with the start of the dialogue, away from the
+        # right side of the screen where players tap to continue.
+        textbutton _("▸▸▸") text_size 40 action Skip() xpos gui.dialogue_xpos yalign 1.0 yoffset -14
 
     ## If there's a side image, display it above the text. Do not display on the
     ## phone variant - there's no room.
