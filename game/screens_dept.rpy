@@ -10,31 +10,38 @@ screen dept_store:
         xpos 1226 ypos 581
         idle im.Scale("images/dept/accessories.png",394,393)
         hover im.MatrixColor(im.Scale("images/dept/accessories.png",394,393),im.matrix.brightness(0.2))
-        action Jump("accessories_section")
+        action [Function(mark_explored, "accessories"), Jump("accessories_section")]
 
     imagebutton:
         xalign 1.0 yalign 1.0
         idle im.Scale("images/dept/dept_clothes.png",471,569)
         hover im.MatrixColor(im.Scale("images/dept/dept_clothes.png",471,569),im.matrix.brightness(0.2))
-        action Jump("clothes_section")
+        action [Function(mark_explored, "clothes"), Jump("clothes_section")]
 
     imagebutton:
         xpos 832 ypos 482
         idle im.Scale("images/dept/exit.png",254,267)
         hover im.MatrixColor(im.Scale("images/dept/exit.png",254,267),im.matrix.brightness(0.2))
-        action Jump("dept_exit")
+        action [Function(mark_explored, "dept_exit"), Jump("dept_exit")]
 
     imagebutton:
         xpos 299 ypos 581
         idle im.Scale("images/dept/stationery.png",342,399)
         hover im.MatrixColor(im.Scale("images/dept/stationery.png",342,399),im.matrix.brightness(0.2))
-        action Jump("stationery_section")
+        action None  # Stationery not ready yet. To reopen: action Jump("stationery_section")
 
     imagebutton:
         xalign 0.0 yalign 1.0
         idle im.Scale("images/dept/cosmetics.png",470,430)
         hover im.MatrixColor(im.Scale("images/dept/cosmetics.png",470,430),im.matrix.brightness(0.2))
-        action Jump("cosmetics_section")
+        action [Function(mark_explored, "cosmetics"), Jump("cosmetics_section")]
+
+    # Name tags. Each one disappears once the player has tapped that thing.
+    use name_tag(_("Accessories"), 1370, 700, "accessories")
+    use name_tag(_("Clothes"), 1690, 790, "clothes")
+    use name_tag(_("Cosmetics"), 220, 850, "cosmetics")
+    use name_tag(_("Exit"), 959, 620, "dept_exit", pulse=False)
+    # When stationery is ready: use name_tag(_("Stationery"), 470, 700, "stationery")
 
 
 ## Stationery counter

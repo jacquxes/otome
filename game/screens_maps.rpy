@@ -2,6 +2,141 @@
 ##
 ## This screen is used to display the in-game choices in an image map.
 
+## Shared map pieces ###########################################################
+
+# Turns True the first time the player opens the Ginza map
+default ginza_visited = False
+
+# Places that have opened but the player hasn't visited yet.
+# They get the "New" tag (gui/map/new_tag.png) on the map.
+default new_places = []
+
+# Which map each place is on, so the right sign gets the tag
+define GINZA_PLACES = ["dept", "theatre", "office", "hospital"]
+define ASAKUSA_PLACES = ["shrine"]
+
+init python:
+
+    def open_place(key, name):
+        # Tag a place as new and tell the player. Call at the end of the scene.
+        if key not in new_places:
+            new_places.append(key)
+        renpy.show_screen("place_notice", [name])
+
+    def tag_starting_places():
+        # When Kirako gives Naomi the map: the places open from the start
+        for key in ["dept", "shrine"]:
+            if key not in new_places:
+                new_places.append(key)
+        renpy.show_screen("place_notice", ["Asakusa Shrine", "Department Store, Ginza"])
+
+    def any_new(places):
+        # True if any place in the list still has its tag
+        return any(key in new_places for key in places)
+
+    def visit_place(key):
+        # Remove the tag. Call at the start of the place's label.
+        if key in new_places:
+            new_places.remove(key)
+
+# The small card that announces a new place. It sits on the left, under the
+# day display, so it stays clear of the characters. It doesn't stop the story,
+# and it fades by itself.
+transform notice_slide:
+    on show:
+        alpha 0.0 xoffset -60
+        easeout 0.4 alpha 1.0 xoffset 0
+    on hide:
+        linear 0.4 alpha 0.0
+
+# names is a list, so one card can announce several places.
+screen place_notice(names):
+    zorder 3
+
+    frame at notice_slide:
+        xpos 38 ypos 140
+        xysize (470, 70 + 40 * len(names))
+        padding (3, 3, 3, 3)
+        background "#3b2a1a"
+
+        add Solid("#fbf3dc")
+        add im.Scale("gui/map/new_tag.png", 80, 80) xpos 12 yalign 0.5
+        vbox:
+            xpos 107 yalign 0.5
+            spacing 4
+            text (_("New place on your map") if len(names) == 1 else _("New places on your map")) size 26 font gui.text_font color "#3b2a1a"
+            for name in names:
+                text name size 28 font gui.text_font color "#990000"
+
+    timer 6.0 action Hide("place_notice")
+
+# The "New" tag on a building
+transform new_bounce:
+    subpixel True
+    yoffset 0
+    block:
+        ease 0.5 yoffset -12
+        ease 0.5 yoffset 0
+        pause 0.3
+
+screen new_tag(key, x, y, size=90):
+    if key in new_places:
+        add im.Scale("gui/map/new_tag.png", size, size) at new_bounce:
+            xpos x ypos y
+
+# Gentle pulse for the Ginza sign until the player has been there,
+# and again whenever something new opens in Ginza
+transform sign_pulse:
+    subpixel True
+    zoom 1.0
+    block:
+        ease 0.6 zoom 1.12
+        ease 0.6 zoom 1.0
+        pause 0.4
+
+transform sign_still:
+    zoom 1.0
+
+# The sign on the map edge that leads to the other map.
+#   use map_sign("ginza", "To\nGinza", "ginza_small", 0.0, 59)
+# side: 0.0 = left edge, 1.0 = right edge. label_x: middle of the sign's plate.
+screen map_sign(place, label, target, side, label_x, pulse=False, new=False):
+    button:
+        at (sign_pulse if pulse else sign_still)
+        xalign side yalign 0.5
+        xysize (140, 329)
+        padding (0, 0, 0, 0)
+        background im.Scale("gui/map/arrow_" + place + "_hover.png", 140, 329)
+        hover_background im.MatrixColor(im.Scale("gui/map/arrow_" + place + "_hover.png", 140, 329), im.matrix.brightness(-0.12))
+        action Jump(target)
+        if new:
+            add im.Scale("gui/map/new_tag.png", 80, 80) xpos label_x xanchor 0.5 ypos 44
+        text label:
+            xpos label_x xanchor 0.5 ypos 196
+            textalign 0.5 size 26 line_spacing -4
+            font gui.text_font color "#3b2a1a"
+
+# An invisible button over a place that isn't open yet
+screen locked_place(x, y, w, h):
+    button:
+        area (x, y, w, h)
+        background None
+        action Show("map_thought")
+
+# Naomi's thought when a locked place is tapped. Tap anywhere to close.
+screen map_thought(line="(I have no reason to go there yet.)"):
+    zorder 3
+    modal True
+    dismiss action Hide("map_thought")
+
+    window:
+        style "window"
+        window:
+            style "namebox"
+            text "Naomi" style "say_label" color "#702b00"
+        text line style "say_dialogue"
+        add "side naomi thinking" xalign 0.0 yalign 1.0
+
 screen ginza_large():
     # modal True
 
@@ -12,23 +147,41 @@ screen ginza_large():
     viewport:
         draggable True
         
-        imagemap:
-            idle "gui/map/ginza_idle.png"
-            hover "gui/map/ginza_hover.png"
-            if jp_lang == True:
-                ground "gui/map/ginza_ground_jp.png"
-            else:
-                ground "gui/map/ginza_ground.png"
+        fixed:
+            xysize (3840, 2160)
+
+            imagemap:
+                idle "gui/map/ginza_idle.png"
+                hover "gui/map/ginza_hover.png"
+                if jp_lang == True:
+                    ground "gui/map/ginza_ground_jp.png"
+                else:
+                    ground "gui/map/ginza_ground.png"
             
-            hotspot (1573, 1069, 670, 655) action Jump("dept_store")
-            if unlock_imp_th == True and dayofweeknumber < 6:
-                hotspot (149, 206, 709, 465) action Jump("imperial_theatre")
-            if unlock_off_bldg == True and dayofweeknumber < 6:
-                hotspot (3033, 1220, 554, 240) action Jump("office_bldg")
-            if unlock_hosp == True and dayofweeknumber < 6:
-                hotspot (2130, 1791, 853, 282) action Jump("hospital")
-            #hotspot (2553, 98, 1219, 556) action Jump("tokyo_station")
-    
+                hotspot (1573, 1069, 670, 655) action Jump("dept_store")
+                if unlock_imp_th == True and dayofweeknumber < 6:
+                    hotspot (149, 206, 709, 465) action Jump("imperial_theatre")
+                if unlock_off_bldg == True and dayofweeknumber < 6:
+                    hotspot (3033, 1220, 554, 240) action Jump("office_bldg")
+                if unlock_hosp == True and dayofweeknumber < 6:
+                    hotspot (2130, 1791, 853, 282) action Jump("hospital")
+                #hotspot (2553, 98, 1219, 556) action Jump("tokyo_station")
+
+            # Places that are not open yet: Naomi says so instead of nothing happening
+            if not (unlock_imp_th == True and dayofweeknumber < 6):
+                use locked_place(149, 206, 709, 465)
+            if not (unlock_off_bldg == True and dayofweeknumber < 6):
+                use locked_place(3033, 1220, 554, 240)
+            if not (unlock_hosp == True and dayofweeknumber < 6):
+                use locked_place(2130, 1791, 853, 282)
+            use locked_place(2553, 98, 1219, 556)
+
+            # "New" tags
+            use new_tag("dept", 2070, 950, 180)
+            use new_tag("theatre", 700, 160, 180)
+            use new_tag("office", 2960, 1140, 180)
+            use new_tag("hospital", 2540, 1720, 180)
+
     # Set the frame
     if jp_lang == True:
         image im.Scale("gui/map/ginza_frame_jp.png", 1920, 1080)
@@ -36,13 +189,7 @@ screen ginza_large():
         image im.Scale("gui/map/ginza_frame.png", 1920, 1080)  
 
     # Button to navigate to Asakusa map
-    vbox:
-        xalign 1.0
-        yalign 0.5
-        imagebutton:
-            idle im.Scale("gui/map/arrow_asakusa_idle.png", 93, 219)
-            hover im.Scale("gui/map/arrow_asakusa_hover.png", 93, 219)
-            action Jump("asakusa_large")
+    use map_sign("asakusa", "To\nAsakusa", "asakusa_large", 1.0, 81, pulse=any_new(ASAKUSA_PLACES), new=any_new(ASAKUSA_PLACES))
 
     # Button to zoom out
     vbox:
@@ -77,20 +224,29 @@ screen ginza_small():
             hotspot (1063, 898, 428, 136) action Jump("hospital")
         #hotspot (1266, 61, 613, 260) action Jump("tokyo_station")
 
+    # Places that are not open yet: Naomi says so instead of nothing happening
+    if not (unlock_imp_th == True and dayofweeknumber < 6):
+        use locked_place(81, 104, 347, 237)
+    if not (unlock_off_bldg == True and dayofweeknumber < 6):
+        use locked_place(1521, 611, 277, 114)
+    if not (unlock_hosp == True and dayofweeknumber < 6):
+        use locked_place(1063, 898, 428, 136)
+    use locked_place(1266, 61, 613, 260)
+
     # Set the frame
     if jp_lang == True:
         image im.Scale("gui/map/ginza_frame_jp.png",1920,1080)
     else:
         image im.Scale("gui/map/ginza_frame.png", 1920, 1080)
 
+    # "New" tags
+    use new_tag("dept", 1035, 475)
+    use new_tag("theatre", 350, 80)
+    use new_tag("office", 1480, 570)
+    use new_tag("hospital", 1270, 860)
+
     # Button to navigate to Asakusa map
-    vbox:
-        xalign 1.0
-        yalign 0.5
-        imagebutton:
-            idle im.Scale("gui/map/arrow_asakusa_idle.png", 93, 219)
-            hover im.Scale("gui/map/arrow_asakusa_hover.png", 93, 219)
-            action Jump("asakusa_small")
+    use map_sign("asakusa", "To\nAsakusa", "asakusa_small", 1.0, 81, pulse=any_new(ASAKUSA_PLACES), new=any_new(ASAKUSA_PLACES))
     
     # Button to zoom in
     vbox:
@@ -100,7 +256,7 @@ screen ginza_small():
             idle im.Scale("gui/zoomin_idle.png", 200, 200)
             hover im.Scale("gui/zoomin_hover.png", 200, 200)
             action Jump("ginza_large")
-    
+
 screen asakusa_large():
 
     # Toggle the day_display off
@@ -111,21 +267,33 @@ screen asakusa_large():
     viewport:
         draggable True
         
-        imagemap:
-            idle "gui/map/asakusa_idle.png"
-            hover "gui/map/asakusa_hover.png"
-            if jp_lang == True:
-                ground "gui/map/asakusa_ground_jp.png"
-            else:
-                ground "gui/map/asakusa_ground.png"
+        fixed:
+            xysize (3840, 2160)
+
+            imagemap:
+                idle "gui/map/asakusa_idle.png"
+                hover "gui/map/asakusa_hover.png"
+                if jp_lang == True:
+                    ground "gui/map/asakusa_ground_jp.png"
+                else:
+                    ground "gui/map/asakusa_ground.png"
             
-            hotspot(1360, 1584, 653, 514) action Jump("work_cafe")
-            if (unlock_movie_th == True and dayofweeknumber < 6) or (doctor_event == True and dayofweeknumber == 7 and timeslot == 1):
-                hotspot(418, 1194, 582, 412) action Jump("doctor_movie")
-            if unlock_dojo == True and dayofweeknumber < 6:
-                hotspot(130, 1578, 380, 287) action Jump("dojo")
-            hotspot(2277, 285, 1156, 487) action Jump("shrine")
-            
+                hotspot(1360, 1584, 653, 514) action Jump("work_cafe")
+                if (unlock_movie_th == True and dayofweeknumber < 6) or (doctor_event == True and dayofweeknumber == 7 and timeslot == 1):
+                    hotspot(418, 1194, 582, 412) action Jump("doctor_movie")
+                if unlock_dojo == True and dayofweeknumber < 6:
+                    hotspot(130, 1578, 380, 287) action Jump("dojo")
+                hotspot(2277, 285, 1156, 487) action Jump("shrine")
+
+            # Places that are not open yet: Naomi says so instead of nothing happening
+            if not ((unlock_movie_th == True and dayofweeknumber < 6) or (doctor_event == True and dayofweeknumber == 7 and timeslot == 1)):
+                use locked_place(418, 1194, 582, 412)
+            if not (unlock_dojo == True and dayofweeknumber < 6):
+                use locked_place(130, 1578, 380, 287)
+
+            # "New" tags
+            use new_tag("shrine", 3060, 300, 180)
+
     if jp_lang == True:
         image im.Scale("gui/map/asakusa_frame_jp.png", 1920, 1080)
     else:
@@ -133,13 +301,7 @@ screen asakusa_large():
 
 
     # Button to navigate to Ginza map
-    vbox:
-        xalign 0.0
-        yalign 0.5
-        imagebutton:
-            idle im.Scale("gui/map/arrow_ginza_idle.png", 93, 219)
-            hover im.Scale("gui/map/arrow_ginza_hover.png", 93, 219)
-            action Jump("ginza_large")
+    use map_sign("ginza", "To\nGinza", "ginza_large", 0.0, 59, pulse=(not ginza_visited or any_new(GINZA_PLACES)), new=any_new(GINZA_PLACES))
     
     # Button to zoom out
     vbox:
@@ -172,19 +334,22 @@ screen asakusa_small():
             hotspot(109, 1572, 394, 413) action Jump("dojo")
         hotspot(1133, 160, 581, 222) action Jump("shrine")
 
+    # Movie theatre and dojo can't be entered from this map yet (the hotspots above
+    # use the zoomed-in map's numbers, so they sit off screen). When the places are
+    # ready, use (209, 597, 291, 206) and (54, 786, 197, 206) for their hotspots.
+    use locked_place(209, 597, 291, 206)
+    use locked_place(54, 786, 197, 206)
+
     if jp_lang == True:
         image im.Scale("gui/map/asakusa_frame_jp.png", 1920, 1080)
     else:
         image im.Scale("gui/map/asakusa_frame.png", 1920, 1080)
 
+    # "New" tags
+    use new_tag("shrine", 1530, 150)
+
     # Button to navigate to Ginza map
-    vbox:
-        xalign 0.0
-        yalign 0.5
-        imagebutton:
-            idle im.Scale("gui/map/arrow_ginza_idle.png", 93, 219)
-            hover im.Scale("gui/map/arrow_ginza_hover.png", 93, 219)
-            action Jump("ginza_small")
+    use map_sign("ginza", "To\nGinza", "ginza_small", 0.0, 59, pulse=(not ginza_visited or any_new(GINZA_PLACES)), new=any_new(GINZA_PLACES))
 
     # Button to zoom in
     vbox:
@@ -194,96 +359,3 @@ screen asakusa_small():
             idle im.Scale("gui/zoomin_idle.png", 200, 200)
             hover im.Scale("gui/zoomin_hover.png", 200, 200)
             action Jump("asakusa_large")
-
-screen map_tutorial:
-
-    modal True
-    
-    # Toggle the day_display off
-    on "show" action SetVariable("day_display", False)
-    on "hide" action SetVariable("day_display", True)
-
-    if jp_lang == True:
-        image im.Scale("gui/map/asakusa_ground_jp.png", 1920, 1080)
-        image im.Scale("gui/map/asakusa_frame_jp.png", 1920, 1080)
-    else:
-        image im.Scale("gui/map/asakusa_ground.png", 1920, 1080)
-        image "gui/map/asakusa_idle.png" at transform:
-            xoffset 1133 yoffset 160 zoom 0.5 crop (2277, 285, 1156, 487)
-        image "gui/map/asakusa_hover.png" at transform:
-            xoffset 1133 yoffset 160 zoom 0.5 alpha 0.0 crop (2277, 285, 1156, 487)
-            pause 1.0
-            alpha 1.0
-            pause 0.5
-            alpha 0.0
-            pause 0.5
-            alpha 1.0
-            pause 0.5
-            alpha 0.0
-            pause 0.5
-            alpha 1.0
-            pause 0.5
-            alpha 0.0
-        image im.Scale("gui/map/asakusa_frame.png", 1920, 1080)
-
-    # Button to navigate to Ginza map
-    image "gui/map/arrow_ginza_idle.png" at transform:
-        xalign 0.0 yalign 0.5 zoom 0.5
-    image "gui/map/arrow_ginza_hover.png" at transform:
-        xalign 0.0 yalign 0.5 alpha 0.0 zoom 0.5
-        pause 5.6
-        alpha 1.0
-        pause 0.5
-        alpha 0.0
-        pause 0.5
-        alpha 1.0
-        pause 0.5
-        alpha 0.0
-        pause 0.5
-        alpha 1.0
-        pause 0.5
-        alpha 0.0
-
-    # Kirako appears
-    image "images/kirako/kirako happy.png" at transform:
-        xpos 0.35 ypos 0.0 xzoom -1.0 zoom 0.5
-        pause 4.0
-        xzoom 1.0
-        easeout 1.5 xpos 0.1 ypos 0.0
-        pause 4.0
-
-    # Cue Kirako's instructions after she appears - Asakusa Shrine
-    image "images/speech.png" xalign 0.8 yalign 0.4 zoom 0.5 at transform:
-        alpha 0.0 xzoom -1.0
-        pause 0.6
-        alpha 1.0
-        pause 3.5
-        alpha 0.0
-    hbox:
-        xalign 0.79
-        yalign 0.39
-        box_wrap True
-        xmaximum 370
-        text "Choose the place you want to visit!" textalign 0.5 yalign 0.5 size 40 at transform:
-            alpha 0.0
-            pause 0.6
-            alpha 1.0
-            pause 3.5
-            alpha 0.0
-
-    # Kirako's instructions on button to go to Ginza map
-    image "images/speech.png" xalign 0.03 yalign 0.3 zoom 0.5 at transform:
-        alpha 0.0 
-        pause 5.6
-        alpha 1.0
-    hbox:
-        xalign 0.045
-        yalign 0.29
-        box_wrap True
-        xmaximum 370
-        text "You can use the arrow to visit places in Ginza." textalign 0.5 yalign 0.5 size 40 at transform:
-            alpha 0.0 
-            pause 5.6
-            alpha 1.0
-    
-    timer 9.0 action Hide("map_tutorial")

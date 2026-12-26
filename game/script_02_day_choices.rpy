@@ -1,12 +1,14 @@
 ## Maps ##
 
 label ginza_large:
-        
+
+    $ ginza_visited = True
     call screen ginza_large
     pause
 
 label ginza_small:
-        
+
+    $ ginza_visited = True
     call screen ginza_small
     pause
 
@@ -65,19 +67,12 @@ label next_morning:
         show map zorder 3.0:
             xpos 0.4 ypos 0.5 zpos 0 zoom 0.25
             easein 1.0 ypos 0.6 zpos 800
-        kirako "Shall I show you how to use it?"
-        menu:
-            "Yes":
-                window hide
-                show screen map_tutorial
-                pause
-            "No":
-                naomi relieved "It's alright, I'll figure it out."
         show kirako pout
         kirako "Going somewhere or working at the cafe will take up half your day, so plan your time wisely!"
         naomi happy "I'll do that! Thank you, Miss Kirako!"
         hide map with moveoutbottom
         $ inventory.update({"map":["A map of the city."]})
+        $ tag_starting_places()
         show kirako happy
         kirako "Have a fun day!"
         hide kirako with moveoutright
@@ -154,6 +149,8 @@ label next_morning:
         with Fade(2.0,0.5,0.5)
         pause
         return
+    if musician_cafe_night_today():
+        naomi happy "It's Wednesday. The cafe night's tonight!"
     menu:
         naomi sleepy "It's morning. What shall I do today?"        
         "Try new recipe" if kitchen_open():
@@ -362,6 +359,8 @@ label evening_time:
     if merchant_event == True and dayofweeknumber == 6:
         call merchant_dance
     else:    
+        if musician_cafe_night_today():
+            call musician_cafe_night
         scene bg bedroom with dissolve
         call screen bedroom
 

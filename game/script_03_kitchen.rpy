@@ -36,8 +36,14 @@ label kitchen_intro_steak:
 # label kitchen_intro_omurice:
 
 label kitchen:
+    $ day_display = False
     $ pot = []
-    call screen kitchen
+    $ kitchen_label = None
+    $ kitchen_holding = None
+    # Show every ingredient's name briefly, only the first time the kitchen opens
+    $ first_visit = not flag("kitchen_labels_seen")
+    $ set_flag("kitchen_labels_seen")
+    call screen kitchen(first_visit)
     if _return == "leave":
         jump after_kitchen
 
@@ -52,8 +58,13 @@ label kitchen:
     elif result == "known":
         naomi "We already serve this."
     elif result:
+        show kitchen_bowl at bowl_spot
         call expression "cooking_" + result.lower()
+        hide kitchen_bowl
         show screen dish_reveal(result)
+        # Hide the text box and wait for a click, so the player can see the dish
+        window hide
+        pause
         call expression "unlock_" + result.lower()
         hide screen dish_reveal
         jump after_kitchen
@@ -79,9 +90,39 @@ label unlock_steak:
     naomi happy "This is it."
     naomi thinking "A steak, cooked in butter, like how foreign guests know it."
     naomi happy "But with onions and soy sauce, like the beef hotpot that locals love."
+
+    # Kirako tries it first
+    hide screen dish_reveal
+    show bg caferight
+    show kirako happy
+    show cafetableright
+    show steak zorder 3.0:
+        xalign 0.5 yalign 1.0 zoom 0.5
+    with fade
+    pause
+    kirako "I could smell that from upstairs, dear."
+    naomi happy "You're just in time. Try it!"
+    show kirako pout
+    kirako "Steak? In my café?"
+    kirako "..."
+    naomi troubled "Is it bad?"
+    kirako "..."
+    show kirako happy
+    kirako "It tastes new. But familiar, too."
+    naomi relieved "(That's exactly what I wanted.)"
+    show kirako wink
+    kirako "So? Who's it for?"
+    naomi blush "F-for the customers!"
+    kirako "Of course, dear."
+    hide kirako with moveoutleft
+    hide steak with dissolve
+    naomi blush "..."
+    naomi thinking "(Now I just need to put it on the menu.)"
+    naomi smirk "(Let's see if he calls this 'the same'.)"
     return
 
 label after_kitchen:
+    $ day_display = True
     call end_activity("kitchen_afternoon", "kitchen_evening")
 
 label kitchen_afternoon:

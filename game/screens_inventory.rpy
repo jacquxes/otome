@@ -7,7 +7,7 @@ screen inventory():
         xalign 0.5 yalign 0.5
         xsize 500 ysize 400
         modal True
-        image "images/menu/suitcase.png" zoom 0.1 xalign 0.5 yalign 0.5
+        image "images/menu/suitcase.png" zoom 0.5 xalign 0.5 yalign 0.5
         hbox:
             xalign 0.5 yalign 0.5
             for item in inventory:

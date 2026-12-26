@@ -1,4 +1,5 @@
 label shrine:
+    $ visit_place("shrine")
     scene bg shrine:
         zoom 0.5 xalign 1.0 yalign 1.0 
     show miko happy:

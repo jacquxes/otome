@@ -4,41 +4,32 @@ label opening_sequence:
 
     show bg opening 1:
         zoom 1.5 xalign 0.5 yalign 0.0
+    show text "{color=#ffffff}'Wait! Come back!'{/color}":
+        xalign 0.5 yalign 0.9
     pause
     show bg opening 2:
-        zoom 1.5 xalign 0.5 yalign 1.0
+        zoom 1.25 xalign 0.5 yalign 0.5
     show text "{color=#ffffff}I'm chasing a cat.{/color}":
         xalign 0.5 yalign 0.9
     pause
-    show bg opening 1:
-        zoom 1.0
+    # No cat on screen here, so these lines read as Naomi's body
+    scene black
+    show text "{color=#ffffff}My lungs burn. My shoes pound against the road.{/color}":
+        xalign 0.5 yalign 0.5
+    pause
     hide text
+    show bg opening 1:
+        zoom 1.0 xalign 0.5 yalign 0.5
     show text "{color=#ffffff}It's getting away from me.{/color}":
         xalign 0.5 yalign 0.9
     pause
     show bg opening 2:
-        zoom 1.0
-    hide text
-    show text "{color=#ffffff}My lungs burn.{/color}":
-        xalign 0.5 yalign 0.9
-    pause
-    show bg opening 1:
-        zoom 1.0
-    hide text
-    show text "{color=#ffffff}My feet pound against the ground.{/color}":
-        xalign 0.5 yalign 0.9
-    pause
-    show bg opening 2:
         zoom 1.5 xalign 0.5 yalign 1.0
-    hide text
-    show text "{color=#ffffff}I reach out and lunge forward in one last desperate grab—{/color}":
+    show text "{color=#ffffff}I reach out. My fingers brush its tail—{/color}":
         xalign 0.5 yalign 0.9
     pause
     hide text
-    show black1:
-        xalign 0.5 yalign 1.0 #full close
-    show black2:
-        xalign 0.5 yalign 0.0 #full close
+    scene black
     show text "{color=#ffffff}Then there is nothing.{/color}":
         xalign 0.5 yalign 0.5
     pause
@@ -59,24 +50,25 @@ label opening_sequence:
     # with Fade(2.0,0.5,0.5)
     
     # Start introduction to cat
-    scene bg cafeleft
+    show bg cafeleft
     play music "<from 1 to 79.5>spring.mp3" loop if_changed
     show table_left:
         xalign 1.0 yalign 1.0 zoom 0.5
     show cat neutral
-    show black1 zorder 2:
-        xalign 0.5 yalign 1.0 #full close
-        easein 3.5 yalign 1.3 #part open
-        pause 0.5
-        easeout 2.5 yalign 3.5 #full open
-    show black2 zorder 2:
-        xalign 0.5 yalign 0.0 #full close
-        easein 3.5 yalign -0.3 #part open
-        pause 0.5
-        easeout 2.5 yalign -2.5 #full open
-    pause
-    hide black1
-    hide black2
+    with Pixellate(2.0,5)
+    # show black1 zorder 2:
+    #     xalign 0.5 yalign 1.0 #full close
+    #     easein 3.5 yalign 1.3 #part open
+    #     pause 0.5
+    #     easeout 2.5 yalign 3.5 #full open
+    # show black2 zorder 2:
+    #     xalign 0.5 yalign 0.0 #full close
+    #     easein 3.5 yalign -0.3 #part open
+    #     pause 0.5
+    #     easeout 2.5 yalign -2.5 #full open
+    # pause
+    # hide black1
+    # hide black2
     $ day_display = True
     ## Cat is unnamed yet
     $ cat_name = "???"

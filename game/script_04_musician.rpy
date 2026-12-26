@@ -1,37 +1,35 @@
 label imperial_theatre:
 
+    $ visit_place("theatre")
+
     scene bg imperial theatre
     play music "<from 246>cello.mp3" fadein 3 if_changed
 
     $ location_visits["theatre"] += 1
 
-    ## Post-show disappearance
-    $ days_since_show = story_flags.get("musician_show_day", -9999) - totaldays
-
     $ musician_next = get_musician_action()
     if musician_next:
         call expression musician_next from _call_musician_encounter
     else:
-        if days_since_show >= 4 and not flag("musician_ticketer_talk_seen"):
-            naomi troubled "(Barely any fans waiting around for Hideo today...)"
-            ticketer "Are you the girl from the cellist's cafe?"
-            ticketer "I heard he's been skipping rehearsals."
-            naomi surprised "You mean Hideo?"
-            ticketer "Yes. If you see him, tell him the orchestra is waiting for him."
-            naomi happy "Sure, I'll pass on the message."
-            naomi troubled "(Perhaps he will drop by the cafe instead.)"
-            $ set_flag("musician_ticketer_talk_seen")
-        elif 0 < days_since_show < 4:
+        if flag("musician_show_seen") and not flag("musician_cafe_night_seen"):
+            # Between the show and the cafe night
             show fans_less with dissolve
-            naomi happy "Pudding from the Cafe Diamond! It's Hideo's favorite pudding."
-            fan "I'll have one!"
-            fan "I'll pass this time."
-            naomi thinking "(Sales were a little less today.)"
-            fan "The orchestra came out during their break, but I didn't see Hideo."
-            fan "I waited since early this morning, but he didn't appear either."    
-            naomi troubled "(I wonder where Hideo's been. It looks like his fans haven't spotted him lately.)"
-            naomi thinking "(He hasn't been coming to the cafe, either.)"
+            if flag("musician_poster_cellist"):
+                fan "He's playing at the Cafe Diamond on Wednesday!"
+                naomi happy "(They're all coming!)"
+            else:
+                fan "There's music at the Cafe Diamond on Wednesday, isn't there?"
+                naomi happy "Yes! Come and listen!"
+            fan "I haven't seen Hideo-sama today, though."
+            fan "He's been in the conductor's office all morning."
             hide fans_less with dissolve
+            naomi thinking "(I'd better not disturb him.)"
+        elif flag("musician_cafe_night_seen") and encounters["musician"] == 9:
+            # After the missed cafe night, until he comes back in musician_9
+            ticketer "Are you the girl from the cellist's cafe?"
+            ticketer "He's been skipping rehearsals."
+            naomi troubled "(He isn't here either.)"
+            naomi thinking "(I'll keep a pudding ready for him at the cafe.)"
         else:
             if encounters["musician"] <= 2:
                 show fans_less
@@ -39,33 +37,27 @@ label imperial_theatre:
                 fan "I heard the tickets for Saturday's performance are all sold out."
                 fan "As expected of Hideo-sama."
                 fan "I can't wait to hear his cello solo."
-                naomi thinking "(So he plays the cello.)"
-                naomi troubled "(But, what's that instrument he's always carrying around?)"
+                naomi thinking "(They only ever talk about the cello.)"
                 hide fans_less with dissolve
-                naomi thinking "(Nothing left for me to do here.)"
+                naomi thinking "(I might have better luck catching him at the cafe.)"
             if 3 < encounters["musician"] <= 4:
                 show fans_less
                 fan "Someone said she saw Hideo leave the building."
-                naomi thinking "(Looks like I missed him this time.)"
+                naomi thinking "(I missed him. He might come by the cafe for pudding.)"
                 naomi happy "Hideo's favourite pudding, come get yours!"
                 fan "Is this from the rumoured cafe?"
-                naomi happy "Yes, Hideo's a regular at the Cafe Diamond in Asakusa!"
+                naomi happy "Yes, the Cafe Diamond in Asakusa!"
                 naomi happy "This is his favourite pudding."
                 fan "I'll have one pudding, please!"
                 naomi thinking "(The pudding is popular, and Hideo even more so!)"
                 fan "Oh, the same flavor as Hideo-sama!"
                 fan "I'll have a pudding too, please!"
                 naomi troubled "I'm sorry, we are out of pudding."
-                naomi happy "But you can visit us in Asakusa. You might run into Hideo himself!"
-                fan "A chance to run into Hideo? Let's visit that cafe!"
-                naomi happy "(Good. More business for the cafe.)"
+                naomi happy "But there's more at the cafe, in Asakusa!"
+                fan "Maybe Hideo-sama will be there. Let's go!"
+                naomi relieved "(Kirako will be glad.)"
             if 4 < encounters["musician"] <= 10:
-                show fans_less
-                naomi happy "Pudding from the Cafe Diamond! It's Hideo's favorite pudding."
-                fan "I'll have one!"
-                fan "I'll pass this time."
-                hide fans_less with dissolve
-                naomi thinking "(Sales were a little less today.)"
+                call song_session
             if encounters["musician"] > 10:
                 show fans_less
                 naomi happy "Pudding from the Cafe Diamond! It's Hideo's favorite pudding."
@@ -88,6 +80,142 @@ label imperial_theatre:
         naomi relieved "I'll head home now."
         stop music fadeout 5
         jump evening_time
+
+# ============================================
+# SONG SESSIONS (theatre visits with no story scene)
+# ============================================
+# next_song_session() in script.rpy picks the first one not seen yet.
+# No points, so the route stays level with Yujiro's.
+
+label song_session:
+    $ song_session_name = next_song_session()
+    show fans_less
+    naomi thinking "(His fans are waiting out front again.)"
+    stop music fadeout 3.0
+    hide fans_less with dissolve
+    # Up the stairs, as in musician_5
+    show bg imperial theatre:
+        linear 2.0 xalign 0.0 yalign 0.0 zoom 2.0
+    pause 2.0
+    call expression song_session_name
+    $ set_flag(song_session_name)
+    hide musician with dissolve
+    show bg imperial theatre:
+        linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
+    pause 2.0
+    play music "<from 246>cello.mp3"
+    if encounters["musician"] == 6:
+        naomi thinking "(I'll have pudding ready for him at the cafe.)"
+    return
+
+label song_session_ways:
+    show musician thinking with dissolve:
+        xalign 0.5
+    musician "Tell me which one's better."
+    # play music "shamisen.mp3"
+    window hide
+    pause
+    musician "That's the first."
+    window hide
+    pause
+    show musician shy
+    musician "And the second."
+    menu:
+        naomi thinking "(Which one?)"
+        "The first":
+            naomi happy "The first!"
+        "The second":
+            naomi happy "The second!"
+    show musician happy
+    musician "...I thought so too."
+    naomi smirk "You'd have said that either way."
+    show musician shy2
+    musician "..."
+    return
+
+label song_session_spoon:
+    show musician thinking with dissolve:
+        xalign 0.5
+    musician "I keep losing the beat here."
+    naomi happy "Hold on."
+    naomi thinking "(Tap. Tap, tap. Tap.)"
+    show musician shy
+    musician "...Is that a pudding spoon?"
+    naomi smirk "Do you want the beat or not?"
+    # play music "shamisen.mp3"
+    window hide
+    pause
+    show musician happy
+    musician "...Again."
+    return
+
+label song_session_called:
+    # play music "shamisen.mp3"
+    naomi relieved "(There's the song. He's nearly got it.)"
+    show musician thinking with dissolve:
+        xalign 0.5
+    musician "And then it goes..."
+    fan "Where's our cellist? They're starting!"
+    show musician shy2
+    naomi troubled "(He stopped straight away.)"
+    musician "I should go."
+    naomi troubled "You were nearly there."
+    show musician shy
+    musician "...I know."
+    return
+
+# Waiting for the show
+label song_session_seats:
+    show musician thinking with dissolve:
+        xalign 0.5
+    musician "Do you want to see something?"
+    naomi thinking "(He's holding the stage door open.)"
+    naomi surprised "(Rows and rows of empty seats.)"
+    show musician shy
+    musician "It's easier like this."
+    naomi thinking "With nobody here?"
+    show musician shy2
+    musician "Someone used to sit and listen when I practised."
+    naomi thinking "Who?"
+    musician "...I don't remember."
+    naomi relieved "Well, I'll sit. You practise."
+    show musician happy
+    musician "...Alright."
+    window hide
+    pause
+    return
+
+label song_session_nerves:
+    naomi thinking "(No music today.)"
+    show musician shy2 with dissolve:
+        xalign 0.5
+    musician "My hands won't stay still."
+    naomi relieved "Then hold this."
+    window hide
+    show pudding zorder 3.0:
+        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+        easein 1.0 ypos 0.7 zpos 0
+    pause
+    show musician shy
+    musician "...It's pudding."
+    naomi happy "And now they're busy."
+    show musician happy
+    musician "..."
+    naomi relieved "(We sat on the stairs until it was gone.)"
+    hide pudding with dissolve
+    return
+
+# Once she's seen the others
+label song_session_listen:
+    # play music "shamisen.mp3"
+    naomi relieved "(I'll just sit here for a while.)"
+    window hide
+    pause
+    show musician happy with dissolve:
+        xalign 0.5
+    musician "...You're still here."
+    naomi happy "I'm still here."
+    return
 
 label musician_0:
     show cafetableright zorder 3.0
@@ -172,6 +300,7 @@ label musician_0:
     musician "After a show, people look for somewhere to go."
     show musician thinking
     musician "...I perform at the Imperial Theatre. In Ginza."
+    naomi thinking "(With that shamisen on his back, I suppose.)"
     naomi thinking "(Ginza is a little far. But if he came here just for pudding...)"
     naomi thinking "(If the theatre crowd came too...)"
     naomi angry "(It could save the cafe.)"
@@ -192,6 +321,7 @@ label musician_0:
     naomi thinking "(I should go and have a look.)"
     $ story_flags["musician_0_day"] = totaldays
     $ unlock_imp_th = True
+    $ open_place("theatre", "Imperial Theatre, Ginza")
     return
 
 label musician_1:
@@ -229,7 +359,6 @@ label musician_1:
             hide ticket_back_new with moveoutbottom
             $ inventory.update({"ticket_back_new":["Ticket for a seat in the last row."]})
             $ musician_choice += 1
-            $ musician_event = 1
         "I'll pass":
             naomi relieved "I'll pass. Maybe next time."
             ticketer "Alright."
@@ -238,14 +367,23 @@ label musician_1:
     show bg imperial theatre:
         linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
     pause
-    fan "Did you hear? Hideo was spotted at a cafe in Asakusa."
-    naomi thinking "(Eh? Hideo's fan?)"
-    fan "Really? Which one?"
-    fan "I don't know, but I'd go just to see him!"
-    naomi surprised "(Hideo's fans follow him outside the theatre.)"
+    fan "Did you hear? Hideo-sama was spotted at a cafe in Asakusa."
+    naomi surprised "(Hideo?)"
+    show fans zorder 2 with dissolve
+    play sound "<from 1 to 6>fangirl.mp3" fadeout 1.0
+    show musician shy zorder 1 with dissolve:
+        xalign 1.0 yalign 0.6 zoom 0.4
+    fan "There he is! Our cellist!"
+    naomi surprised "(He's the handsome cellist?!)"
+    naomi troubled "(But that's a shamisen on his back...)"
+    show musician surprised zorder 1:
+        xalign 1.0 yalign 0.6 zoom 0.4
+    naomi thinking "(Did he just see me?)"
+    hide musician with dissolve
+    fan "Which cafe was it? I'd go just to see him!"
     naomi thinking "(If they knew about Cafe Diamond...)"
-    naomi happy "That's it."
-    naomi thinking "I need a plan to get these fans to our cafe."
+    naomi troubled "(It would help Kirako so much.)"
+    naomi thinking "(But I should ask him first.)"
     $ story_flags["musician_1_day"] = totaldays
     $ encounters["musician"] += 1
     return
@@ -255,7 +393,7 @@ label musician_2:
     show musician shy with dissolve:
         xalign 0.5
     naomi thinking "..."
-    naomi thinking "(How do I get Hideo's fans to Cafe Diamond?)"
+    naomi thinking "(How do I ask him about his fans?)"
     musician "..."
     naomi surprised "Oh, sorry!"
     naomi happy "Pudding, yes?"
@@ -281,6 +419,10 @@ label musician_2:
     naomi smirk "You just want to eat pudding, don't you?"
     show musician happy
     musician "You caught me."
+    musician "You can tell them it's my favourite."
+    naomi surprised "Is that alright?"
+    show musician shy2
+    musician "...If it helps."
     hide musician
     hide pudding
     with dissolve
@@ -293,23 +435,26 @@ label musician_3:
     $ encounters["musician"] += 1
     naomi thinking "(Hideo's fans are here as usual.)"
     naomi thinking "(I've brought the puddings from the cafe.)"
-    naomi happy "Hello! Would you like to give Hideo's favourite pudding a try?"
-    fan "Hideo's favourite pudding?"
-    naomi happy "Yes, Hideo's a regular at the Cafe Diamond in Asakusa!"
-    naomi happy "This is his favourite pudding."
-    fan "Tasting the same flavor as Hideo-sama? Give me one!"
-    fan "A pudding, please!"
+    naomi happy "Pudding from the Cafe Diamond! Would you like to try some?"
+    fan "Cafe Diamond? Isn't that in Asakusa?"
+    fan "Hideo-sama was spotted in Asakusa!"
+    naomi thinking "(He did say I could tell them.)"
+    naomi relieved "This pudding's his favourite."
+    fan "The same pudding as Hideo-sama? Give me one!"
     fan "I'll have a pudding too, please!"
     naomi troubled "I'm sorry, we are out of pudding."
-    naomi happy "But you can visit us in Asakusa. You might run into Hideo himself!"
-    fan "A chance to run into Hideo? Let's visit that cafe!"
-    fan "He might have gone there. Let's go now!"
-    naomi happy "(Good. More business for the cafe.)"
+    naomi happy "But there's more at the cafe!"
+    fan "Will Hideo-sama be there?"
+    naomi troubled "I can't promise that."
+    naomi happy "Only the pudding."
+    fan "I'll take my chances. How do we get there?"
+    naomi surprised "(That cello... Is that him?)"
     menu:
-        naomi thinking "(I should guide these customers to the cafe, but this music...)"
+        naomi thinking "(I should show them the way. But this music...)"
         "Guide the customers":
             naomi happy "Please follow me, I will bring you to the cafe."
             fan "Lead the way!"
+            naomi thinking "(I'll listen properly next time.)"
             scene bg caferight
             show fans_less
             show cafetableright zorder 3.0
@@ -321,20 +466,24 @@ label musician_3:
                 easein 1.0 ypos 0.7 zpos 0
             fan "The food is delicious!"
             fan "I'll come again to see if I can catch Hideo."
-            naomi thinking "(Good, my strategy is working out.)"
-            naomi thinking "(I'll visit the theatre again to get more fans here.)"
+            naomi relieved "(He was right about the theatre crowd.)"
+            naomi happy "(Kirako will be so happy.)"
+            show kirako pout with dissolve
+            kirako "Naomi dear, have you seen the spoons?"
+            naomi happy "They're all out on the tables."
+            show kirako happy
+            kirako "...So they are."
+            hide kirako with dissolve
             naomi happy "Thank you for your patronage!"
             hide fans_less
             hide pudding
             with dissolve
-            show kirako happy with dissolve
-            kirako "Thank you for your help Naomi!"
-            show kirako pout
-            kirako "Is it just me, or was the cafe busier today?"
-            $ tips = renpy.random.randint(10, 15)
+            # Sets kirako_theatre_seen, so it won't play again after a shift
+            call kirako_theatre_talk
+            $ tips = renpy.random.randint(20, 25)
             $ money += tips
-            show kirako happy
             kirako "Here you go, [tips] yen in tips today."
+            naomi surprised "(That's more than I usually get!)"
 
             # Not returning to imperial_theatre, so drop its return address
             $ renpy.pop_call()
@@ -344,6 +493,9 @@ label musician_3:
                 jump cafe_afternoon
             jump cafe_evening
         "Listen to music":    
+            naomi troubled "It's near the tram stop in Asakusa. You can't miss it!"
+            fan "Oh... Maybe another day, then."
+            fan "I'll go! I want that pudding."
             hide fans_less with dissolve
             naomi sleepy "(I'll just listen for a while.)"
             stop music fadeout 3
@@ -355,20 +507,22 @@ label musician_3:
             musician "...Naomi?"
             naomi surprised "Hideo?"
             musician "What are you doing here?"
-            naomi blush "I came to promote the cafe, like you suggested."
+            naomi blush "Listening."
             show musician shy
-            musician "I see. How did it go?"
-            naomi happy "I think it worked! People are heading to the cafe."
-            naomi thinking "I brought your favourite pudding, and it was a hit."
-            naomi troubled "It sold out within minutes... Sorry."
+            musician "...It's only rehearsal."
+            naomi happy "I liked it."
+            show musician shy2
+            musician "..."
+            show musician shy
+            musician "How did the pudding go?"
+            naomi happy "It sold out within minutes!"
             show musician happy
-            musician "It's alright, I'm glad for the cafe."
+            musician "I'm glad."
             musician "I've got to get back to practice now."
-            musician "Bring extra for me next time."
             hide musician with dissolve
             play music "<from 246>cello.mp3"
-            naomi happy "We're off to a promising start."
-            naomi thinking "I'll just have to keep coming with the puddings."
+            naomi troubled "(I hope the others found their way to the cafe.)"
+            naomi relieved "(But I'm glad I stayed.)"
             $ add_point("musician")
             return
 
@@ -384,34 +538,47 @@ label musician_4:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
     pause
-    naomi happy "I've been meaning to ask, what's that you're always carrying?"
-    show musician surprised
-    musician "...This?"
+    naomi happy "I've been meaning to ask. You're the cellist, right?"
     show musician shy
-    musician "A shamisen."
-    naomi happy "Do you play that in the orchestra?"
-    musician "Nah, it doesn't fit in an orchestra."
+    musician "Yeah."
+    naomi thinking "But that's a shamisen."
+    show musician shy2
+    musician "...Yes."
+    show musician shy
+    musician "It doesn't fit in an orchestra."
     musician "I play the cello now."
+    naomi thinking "Why the change?"
+    show musician shy2
+    musician "...Nobody came to hear the shamisen."
+    naomi troubled "(He says it like it doesn't matter.)"
     menu:
-        "Ask about cello":
-            naomi thinking "I see."
-            naomi happy "When did you pick up the cello?"
-            musician "Just about half a year back."
-            naomi surprised "Half a year?"
-            naomi thinking "(Unthinkable given his level of mastery.)"
-            naomi thinking "You must have worked very hard at it."
+        naomi thinking "(What should I say?)"
+        "They come for you now":
+            naomi happy "Well, they come for you now! Your fans love the cello."
             show musician happy
-            musician "Yeah, it was difficult."
-        "Ask about shamisen":
-            naomi thinking "Why do you carry it around then?"
+            musician "...Yeah. They do."
+            naomi thinking "How long have you been playing it?"
+            musician "About half a year."
+            naomi surprised "Only half a year?!"
+            show musician shy
+            musician "I practised a lot."
+            naomi troubled "(He's stopped smiling.)"
+        "But you still carry it":
+            $ add_point("musician")
+            naomi thinking "But you still carry it with you."
+            show musician surprised
+            musician "..."
             show musician shy2
             musician "...I'm just used to having it with me."
-            naomi thinking "(It means enough to him that he carries it with him.)" 
-            show musician surprised
-            naomi relieved "I'd love to hear you play the shamisen someday."
+            naomi relieved "I'd love to hear it someday."
             show musician shy
             musician "...Maybe someday."
-            $ add_point("musician")
+    naomi relieved "I'll get you another pudding."
+    show musician surprised
+    musician "I haven't finished this one."
+    naomi smirk "Then you'll have to stay a little longer."
+    show musician happy
+    musician "...Alright."
     hide musician
     hide pudding
     with dissolve
@@ -445,9 +612,9 @@ label musician_5:
     window hide
     pause
     naomi sleepy "Hm, hm-hm..."
-    if persistent.haptics_enabled:
-        $ renpy.vibrate(0.5)
-    naomi pain "(Ah!)" with vpunch
+    # if persistent.haptics_enabled:
+    #     $ renpy.vibrate(0.5)
+    # naomi pain "(Ah!)" with vpunch
     stop music fadeout 1.0
     show musician surprised with dissolve:
         xalign 0.5
@@ -457,6 +624,7 @@ label musician_5:
     show musician thinking
     musician "That's the part I can't finish."
     naomi surprised "It is?"
+    show musician troubled
     musician "How did you know it?"
     naomi troubled "I don't know. It was just... there."
     show musician shy
@@ -466,7 +634,7 @@ label musician_5:
         "Your fans would love this":
             $ set_flag("musician_visits_more")
             naomi happy "Your fans would love this!"
-            show musician surprised
+            show musician thinking
             musician "...This?"
             show musician shy
             musician "They come for the cello."
@@ -482,6 +650,7 @@ label musician_5:
             show musician surprised
             musician "...Now?"
             naomi happy "Before I forget how it goes."
+            show musician shy
             # play music "shamisen.mp3"
             window hide
             pause
@@ -542,207 +711,286 @@ label musician_5:
 
 label musician_6:
     show cafetableright zorder 3.0
-    show musician shy with dissolve:
+    show musician shy zorder 2.0 with dissolve:
         xalign 0.5
-    naomi happy "Welcome back!"
-    show musician shy2
-    musician "Thanks. The usual, please."
-    naomi happy "Coming right up!"
+    naomi happy "Welcome back! The usual?"
+    musician "Yes, please."
     window hide
     show pudding zorder 3.0:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
     pause
-    naomi relieved "Here you go!"
-    show musician happy
-    naomi thinking "(I need his help for the cafe.)"
+    naomi thinking "(He's writing something on a napkin.)"
+    if flag("musician_visits_more"):
+        show fans_less zorder 1.0 with dissolve
+        fan "Hideo-sama! I loved your cello solo!"
+        show musician shy2
+        musician "...Thank you."
+        naomi happy "(Every table's taken!)"
+        naomi troubled "(But he's hidden the napkin.)"
+        hide fans_less with dissolve
+    else:
+        naomi relieved "(His fans haven't spotted him in the corner yet.)"
+
+    # The song
+    show musician shy
+    musician "I wrote it down. The part you hummed."
+    naomi happy "Let me see!"
+    show musician thinking
+    musician "It fits. But I don't know where it goes next."
+    naomi happy "Show me."
+    naomi thinking "(He taps it out on the table.)"
+    naomi thinking "(It climbs, and climbs... then it just stops.)"
     menu:
-        naomi thinking "(How should I ask him?)"
-        "It would help the cafe":
-            naomi troubled "Actually, I wanted to ask you something."
-            naomi troubled "Would you consider playing here sometime? It would really bring in customers."
-            show musician surprised
-            musician "...Here?"
-            naomi relieved "Just once, even. The theatre crowd already knows your name."
-            show musician thinking
-            musician "..."
-            musician "The cello doesn't work well on its own."
-            musician "It needs an orchestra to be complete."
-        "Your music moved me":
-            $ add_point("musician")
-            naomi troubled "Actually, I wanted to ask you something."
-            naomi troubled "I was listening to your music at rehearsal."
-            naomi relieved "And it moved me, somehow."
-            naomi happy "Would you play something like that here? Just for us?"
-            show musician surprised
-            musician "...Here?"
-            naomi happy "It wouldn't have to be anything big."
-            show musician thinking
-            musician "..."
-            musician "The cello doesn't work well on its own."
-            musician "It needs an orchestra to be complete."
-            show musician troubled
-            musician "...Sorry."
-    naomi thinking "(He didn't say no, but he seems reluctant.)"
+        naomi thinking "(What should come next?)"
+        "It should rise":
+            $ story_flags["song_next"] = "rise"
+            naomi happy "Up! Like someone's answering."
+            naomi sleepy "Hm, hm-HM..."
+        "It should rest":
+            $ story_flags["song_next"] = "rest"
+            naomi relieved "Let it rest. Like it's catching its breath."
+            naomi sleepy "Hm... hm..."
+    show musician surprised
+    musician "..."
+    naomi thinking "(He's writing so fast.)"
+    show musician happy
+    musician "This is good."
+
+    # The cafe night
+    naomi relieved "(It's too good to stay on a napkin.)"
+    naomi troubled "(And Kirako needs a full house...)"
+    naomi troubled "Hideo, can I ask you something? You can say no."
+    show musician shy
+    musician "Hm?"
+    naomi thinking "Would you play here? Just for one night."
+    naomi troubled "One full night could cover the month."
     show musician shy2
-    musician "I should head back."
-    naomi happy "Thanks for stopping by."
+    musician "...If it helps."
+    show musician thinking
+    musician "Could I play this?"
+    naomi surprised "Our song?"
+    show musician happy
+    musician "...Our song."
+    show musician shy
+    musician "It's not finished."
+    naomi happy "Then we'll finish it!"
+    show musician happy
+    musician "After the next show, then."
     hide musician
     hide pudding
     with dissolve
-    naomi thinking "I don't want to be pushy, but I do hope he can help."
+    naomi blush "(Did I just say 'our song'?)"
+
+    # The poster
+    show kirako happy with dissolve
+    kirako "A concert, in my cafe?"
+    naomi happy "For one night!"
+    show kirako wink
+    kirako "Then we need a poster, darling."
+    show kirako happy
+    menu:
+        kirako "What should it say?"
+        "The cellist, Hideo":
+            $ set_flag("musician_poster_cellist")
+            naomi thinking "(They'll come for the cellist. Then they'll hear the song.)"
+            naomi happy "The cellist of the Imperial Theatre!"
+            kirako "Nice and big, so they can read it from the tram."
+            fan "Hideo-sama, here? Save me a seat!"
+            fan "Me too! Two seats!"
+            naomi happy "(It's filling up already!)"
+        "A night of music":
+            $ add_point("musician")
+            naomi thinking "Just... a night of music."
+            show kirako pout
+            kirako "Not his name? That's what sells, dear."
+            naomi thinking "It's what he wants to play."
+            show kirako happy
+            kirako "...Then that's what it should say."
+            customer "Music? That sounds nice. One seat, please."
+            naomi troubled "(One seat. It's a start.)"
+    hide kirako with dissolve
     return
 
 label musician_7:
     show fans_less
     $ encounters["musician"] += 1
-    naomi happy "Pudding from the Cafe Diamond!"
-    fan "I'll have a pudding, please."
-    naomi happy "Here you go! Come visit our cafe!"
+    if flag("musician_poster_cellist"):
+        fan "Did you see the poster? Hideo-sama's playing at the Cafe Diamond!"
+        fan "I've already got my seat!"
+        naomi happy "(Word's getting around!)"
+    else:
+        fan "Did you see that poster? A night of music, at the Cafe Diamond."
+        fan "Who's playing?"
+        fan "It doesn't say."
+        naomi relieved "(At least they're curious.)"
     stop music fadeout 3.0
     hide fans_less with dissolve
-    naomi troubled "(There's pudding left over this time.)"
-    naomi troubled "(I've got to think of something else to get people to come.)"
-    show musician shy:
+
+    # Up the stairs, as in musician_5
+    show bg imperial theatre:
+        linear 2.0 xalign 0.0 yalign 0.0 zoom 2.0
+    pause 2.0
+    # play music "shamisen.mp3" fadein 1.0
+    naomi relieved "(There's our song.)"
+    stop music fadeout 1.0
+    show musician thinking with dissolve:
         xalign 0.5
-    with dissolve
-    pause
-    musician "You're here again."
-    naomi happy "There's pudding left over this time."
-    show musician happy
-    musician "Just what I need right now."
-    naomi happy "How is your rehearsal going?"
+    musician "...No. Not that."
+    naomi thinking "Stuck?"
     show musician shy
-    musician "Still some parts I'm not happy with..."
-    musician "How is the cafe's business?"
-    naomi troubled "Better than before, but I need to keep the momentum going."
+    if story_flags.get("song_next") == "rise":
+        musician "The part where it rises is good."
+    else:
+        musician "The part where it rests is good."
     show musician thinking
-    musician "Huh."
-    naomi smirk "Some music might be nice."
-    show musician shy2
-    musician "Not the cello."
+    musician "But every ending sounds wrong."
+    naomi happy "Play me the last one."
+    window hide
+    pause
+    naomi thinking "(It just fades away.)"
     menu:
-        naomi thinking "(How should I convince him?)"
-        "Just a fan meet then?":
-            naomi happy "What if it's just a fan meet then?"
+        naomi thinking "(How can I help?)"
+        "End it on a high note":
+            $ set_flag("musician_high_note")
+            naomi thinking "What if it ended on a high note?"
+            naomi happy "Then everyone would leave smiling."
+            naomi sleepy "Hm-hm, hm-HM!"
+            show musician shy
+            musician "Like this?"
+            naomi happy "That's it! They'll love it."
+            show musician happy
+            musician "...Yeah. They will."
+            naomi relieved "(We have an ending!)"
+            naomi thinking "(It just doesn't sound like the rest of the song.)"
+        "End it your way":
+            $ add_point("musician")
+            naomi relieved "It's your song. End it your way."
+            show musician surprised
+            musician "...My way?"
             show musician thinking
             musician "..."
-            musician "I don't think anyone will come."
-            naomi thinking "Really?"
-            naomi thinking "I overheard your fans."
-            naomi smirk "They went to the cafe looking for you."
-            show musician troubled
-            musician "That's..."
-            naomi relieved "You don't have to decide now."
-            naomi happy "Just think about it."
             show musician shy
+            musician "I don't know what that is yet."
+            naomi happy "Then take your time. It'll come."
+            show musician happy
             musician "...Alright."
-        "How about shamisen?":
-            $ add_point("musician")
-            naomi thinking "How about the shamisen then?"
-            show musician shy
-            musician "..."
-            naomi thinking "(Did I assume too much? Just because he carries it...)"
-            naomi surprised "I'm sorry!"
-            naomi troubled "You're always carrying it around, so I thought..."
-            show musician shy2
-            musician "No, it's fine."
-            musician "Now that I perform the cello, I don't play it so much."
-    naomi relieved "You don't have to decide now."
-    naomi happy "Just think about it."
+            naomi troubled "(I hope we find it before the cafe night.)"
+    fan "Hideo-sama! They're calling for you!"
     show musician shy
-    musician "...Alright."    
-    musician "I've got to head back."
-    naomi happy "See you at the cafe."
+    naomi thinking "(He's putting the shamisen away already.)"
+    show musician shy2
+    musician "I should go."
     hide musician with dissolve
+    show bg imperial theatre:
+        linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
+    pause 2.0
     play music "<from 246>cello.mp3"
-    naomi troubled "I hope I wasn't too pushy."
+    naomi troubled "(And there's the cello.)"
     return
 
 label musician_8:
     show fans_less
-    naomi happy "Pudding from the Cafe Diamond!"
-    fan "I'll pass, thanks."
-    fan "Maybe next time."
+    fan "Only a few days until the show!"
+    if flag("musician_poster_cellist"):
+        fan "And then the cafe night. Twice in one month!"
+    else:
+        fan "I got the best seat. I can't wait!"
     stop music fadeout 3.0
     hide fans_less with dissolve
-    naomi troubled "(More pudding left over this time.)"
-    show musician shy:
+
+    # Up the stairs, as in musician_5
+    show bg imperial theatre:
+        linear 2.0 xalign 0.0 yalign 0.0 zoom 2.0
+    pause 2.0
+    naomi troubled "(It's quiet up here today.)"
+    show musician shy with dissolve:
         xalign 0.5
-    with dissolve
-    pause
-    naomi surprised "Hideo!"
-    naomi relieved "Good news, there's extra pudding."
-    show musician shy
+    naomi happy "There you are! I hid a pudding for you."
     musician "...I'm not hungry right now."
-    naomi angry "(He doesn't want pudding?)"
+    naomi surprised "(He doesn't want pudding?)"
     naomi troubled "Is something wrong?"
     show musician shy2
     musician "No, I'm just."
     show musician shy
     musician "..."
     musician "I hope I won't mess up."
-    naomi surprised "(Is he nervous?)"
-    naomi thinking "(It doesn't show on him at all.)"
-    naomi thinking "You've been rehearsing so many times."
+    naomi thinking "The show, or the cafe night?"
+    musician "...Both."
     show musician thinking
-    musician "Yes, but with everyone watching... It's different."
-    naomi troubled "(How should I encourage him?)"
+    musician "With the cello, I know what they want to hear."
+    naomi troubled "(And with the shamisen, he doesn't.)"
+    if flag("musician_high_note"):
+        musician "At least the song's finished."
+    else:
+        musician "And the song still isn't finished."
     menu:
-        "You got this":
-            naomi happy "I believe you can pull it off. You'll be great."
-            show musician shy2
-            musician "...Thanks."
-        "Focus on the music":
-            $ add_point("musician")
-            naomi thinking "When I overheard your music, I was so absorbed I didn't notice you approach."
-            naomi happy "Once you focus on your music, the crowd will fade away too."
-            musician "Focus on my music."
-            show musician shy2
-            musician "I guess I can do that."
-            naomi relieved "(He just needed to change his perspective. Good.)"
+        naomi troubled "(How should I encourage him?)"
+        "Everyone's cheering you":
+            naomi happy "Everyone's cheering for you, you know."
+            naomi relieved "Nobody's waiting for you to mess up."
+            show musician happy
+            musician "...Yeah. They're not."
+            naomi relieved "(That seemed to help.)"
         "Play for one person":
             $ add_point("musician")
             naomi thinking "What if you don't play for everyone?"
             show musician surprised
             naomi relieved "Just one person."
-            naomi happy "Imagine you're playing for that person."
             show musician thinking
-            musician "That... could work."
-            naomi relieved "(He just needed to change his perspective. Good.)"
-            $ set_flag("pre_musician_event_1")
+            musician "One person..."
+            show musician shy
+            musician "That could work."
+
+    # The invitation: this is what starts the show
     show musician shy2
     musician "Umm..."
     show musician shy
     musician "Will you come this Saturday?"
-    if musician_choice == 1:
-        naomi happy "Yes, of course!"
+    if "ticket_back_new" in inventory:
+        naomi happy "Of course! I've already got a seat in the back."
         show musician surprised
-        naomi thinking "It was selling out fast, but I managed to get a seat in the back."
-        naomi happy "I'll be cheering you on from behind!"
-        $ musician_event = 1
+        musician "...You do?"
     else:
-        naomi troubled "I would have, but the tickets were selling out..."
+        naomi troubled "I'd love to, but it must be sold out by now."
         show musician shy2
-        musician "I see."
-        naomi troubled "I'm sorry, I..."
+        musician "..."
+        musician "I have one."
+        window hide
+        show ticket_back_new:
+            xalign 0.4 yalign 0.6 zpos 0 zoom 0.5
+            easein 1.0 xalign 0.5 yalign 0.7 zpos 400 zoom 1.0
+        pause
         show musician shy
-        musician "It can't be helped, don't worry about it."
-        naomi relieved "You'll do great, you've been practicing so much."
-        naomi happy "I'll be cheering you on in spirit."
+        musician "It's only the last row."
+        naomi surprised "You kept one for me?"
+        musician "...In case."
+        naomi happy "Thank you."
+        hide ticket_back_new with moveoutbottom
+        $ inventory.update({"ticket_back_new":["Ticket for a seat in the last row."]})
+        # musician_show needs this ticket in the inventory
+    naomi happy "I'll be cheering you on from behind!"
+    naomi happy "And then Wednesday's our turn."
+    $ musician_event = 1
     show musician happy
     musician "Thanks. I'll do my best."
-    musician "I'll head back to practice now."
-    naomi happy "See you!"
-    hide musician with moveoutleft
-    naomi relieved "(Good. He looks less tense now.)"
+    naomi smirk "Take the pudding. You'll want it later."
+    musician "...Alright."
+    hide musician with dissolve
+    show bg imperial theatre:
+        linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
+    pause 2.0
+    play music "<from 246>cello.mp3"
+    naomi relieved "(He took the pudding.)"
     $ encounters["musician"] += 1
-    $ set_flag("musician_6_seen")
     return
 
 label musician_show:
     $ set_flag("musician_show_seen")
     $ story_flags["musician_show_day"] = totaldays
+    # Front seat: she's listened to him most of the time (4 of 6 points)
+    if relationship_points["musician"] >= 4:
+        $ set_flag("pre_musician_event_1")
     scene bg cafeleft with dissolve
     naomi thinking "I'll head to the theatre now for the performance."
     # At theatre
@@ -782,7 +1030,7 @@ label musician_show:
         naomi troubled "I already have a-"
         show musician troubled:
             zoom 1.2
-        musician "I want you to sit here."
+        musician "...This one's closer."
         naomi blush "Um, sure! I- I can sit here instead."
         naomi surprised "(This seat is right in the centre!)"
         hide ticket_front_new with moveoutbottom
@@ -814,6 +1062,8 @@ label musician_show:
     if flag("pre_musician_event_1"):
         $ inventory.update({"ticket_front_used":["A used ticket for a seat in the front row."]})
         $ del inventory["ticket_front_new"]
+        # She doesn't need the back-row ticket any more
+        $ inventory.pop("ticket_back_new", None)
         show musician_cutscene_11 with Fade(2.0,0.5,0.5)
         $ persistent.musician_cutscene_1_unlocked = True
     else:
@@ -829,8 +1079,8 @@ label musician_show:
     play music "<from 0 to 43.5>cello.mp3"
     pause
     naomi surprised "(Hideo?)"
-    naomi surprised "(He's usually quiet, but this music.)"
-    naomi thinking "(I hear his resolve, his passion.)"
+    naomi surprised "(He's different up there.)"
+    naomi thinking "(Every note's perfect.)"
     if flag("pre_musician_event_1"):
         show musician_cutscene_12
         window hide
@@ -838,21 +1088,49 @@ label musician_show:
         naomi blush "(Is he looking at me?)"
         show musician_cutscene_12 as cutscene_copy at atl_dizzy
         naomi pain "(Ah!)"
-        hide musician_cutscene_12
-        naomi blush "(Was it just my imagination?)"
         window hide
+        stop music fadeout 2.0
+
+        # Dream: the music room at school
+        scene black with Pixellate(2.0, 5)
+        show text "{color=#ffffff}Late sun on the floor. Rows of empty chairs.{/color}":
+            xalign 0.5 yalign 0.5
+        with dissolve
+        pause
+        show text "{color=#ffffff}The same few notes, over and over.{/color}":
+            xalign 0.5 yalign 0.5
+        with dissolve
+        pause
+        show text "{color=#ffffff}'Sorry. It's not finished.'{/color}":
+            xalign 0.7 yalign 0.4
+        with dissolve
+        pause
+        show text "{color=#ffffff}Don't stop... I want to hear the rest.{/color}":
+            xalign 0.5 yalign 0.8
+        with dissolve
+        pause
+        show text "{color=#ffffff}And the notes begin again.{/color}":
+            xalign 0.5 yalign 0.5
+        with dissolve
+        pause
+        hide text with dissolve
     else:
+        naomi troubled "(From back here, he looks like everyone else's Hideo.)"
         hide black1
         hide black2
-    show bg theatre
+    show bg imperial theatre
     show fans zorder 2
     hide musician_cutscene_11
     with Fade(2.0,0.5,2.0)
     stop music fadeout 5.0
     $ day_display = True
+    if flag("pre_musician_event_1"):
+        play sound "<from 1 to 6>fangirl.mp3" fadeout 1.0
+        naomi pain "(An empty room...?)"
+        naomi troubled "(Was it just my imagination?)"
     naomi relieved "That was intense."
     naomi happy "I think I can understand now why he has so many fans."
-    naomi blush "His face when he's engrossed in his music..."
+    naomi thinking "(But it's nothing like when he plays our song.)"
     if flag("pre_musician_event_1"):
         play sound "<from 1 to 6>fangirl.mp3" fadeout 1.0
         show musician shy zorder 1 with dissolve:
@@ -865,29 +1143,34 @@ label musician_show:
         show musician happy with dissolve:
             yalign 0.5 xalign 0.5 zoom 1.2
         musician "Thanks for coming."
-        naomi blush "Hideo! You did great."
+        naomi blush "Hideo! That was..."
+        naomi blush "(I can't find the word.)"
         show musician thinking:
             zoom 1.2
         musician "I was less nervous than I thought."
-        show musician happy:
-            zoom 1.2
-        musician "...Thanks to you."
-        naomi surprised "Me?"
         show musician shy2:
             zoom 1.2
-        musician "Yeah, I..."
-        musician "I was playing just for you."
-        naomi blush "(Just for me?)"
+        musician "I just..."
+        show musician shy:
+            zoom 1.2
+        musician "...Played for one person."
+        naomi surprised "One person?"
+        show musician shy2:
+            zoom 1.2
+        musician "..."
+        naomi blush "(He's looking away.)"
         play sound "<from 1 to 6>fangirl.mp3" fadeout 1.0
         fan "Hideo!! We love you!"
-        show musician shy2:
+        fan "The conductor's looking for him!"
+        musician "...Are you heading back to the cafe?"
+        naomi thinking "Yes, why?"
+        show musician shy:
             zoom 1.2
-        musician "Let's get out of here, I'll walk you back."
-        musician "Can you meet me at the back of the theatre?"
+        musician "I could walk with you. If that's alright."
         naomi blush "Sure!"
         show musician happy zorder 3 with dissolve:
             xalign 0.8 yalign 1.0 zoom 0.9
-        musician "I'll find you later."
+        musician "The back door, then."
         show musician shy zorder 1 with dissolve:
             xalign 1.0 yalign 0.6 zoom 0.4
         play sound "<from 1 to 6>fangirl.mp3" fadeout 1.0
@@ -896,6 +1179,12 @@ label musician_show:
         hide musician
     else:
         naomi troubled "His fans are all waiting for him to come out."
+        play sound "<from 1 to 6>fangirl.mp3" fadeout 1.0
+        show musician shy zorder 1 with dissolve:
+            xalign 1.0 yalign 0.6 zoom 0.4
+        fan "Look, the conductor's shaking his hand!"
+        naomi thinking "(He isn't smiling.)"
+        hide musician with dissolve
         naomi troubled "I should head off quickly."
     #### Back home
     hide fans
@@ -907,41 +1196,58 @@ label musician_show:
             xalign 0.5
         show table_left:
             xalign 1.0 yalign 1.0 zoom 0.5
-        naomi troubled "..."
-        naomi troubled "(He was quiet on the way back, like his mind was elsewhere.)"
-        naomi troubled "...Hideo?"
-        show musician troubled
-        musician "..."
+        naomi troubled "(He's been quiet the whole way back.)"
         show musician shy
-        musician "...Thanks again for coming to the show."
+        musician "...It's quiet here."
         menu:
-            naomi thinking "(Should I probe?)"
-            "Leave it":
-                naomi happy "Come by for celebratory pudding!"
+            naomi thinking "(What should I say?)"
+            "See? You didn't mess up":
+                naomi smirk "See? You didn't mess up."
+                naomi happy "And everyone was cheering for you."
                 show musician happy
-                musician "Yeah. I will."
-            "Ask him":
-                $ add_point("musician")
-                naomi troubled "You seem distracted. Is something bothering you?"
+                musician "...Yeah. They were."
+                naomi happy "Wait till they hear you here!"
                 show musician shy2
-                musician "...Just thinking."
-                naomi surprised "About the show?"
-                show musician shy
-                musician "Not really."
                 musician "..."
-                naomi relieved "It's alright, you don't have to say it now."
-                naomi happy "If you need someone to talk to, you know where to find me."
-                show musician happy
-                musician "Thanks."
+                naomi relieved "(He must be worn out.)"
+            "You look tired":
+                $ add_point("musician")
+                naomi relieved "You look tired. Sit, I'll get your pudding."
+                show musician surprised
+                musician "..."
+                show musician shy
+                musician "Could I stay a while?"
+                naomi happy "As long as you like."
+                show musician shy2
+                musician "The conductor wants to see me on Monday."
+                naomi thinking "What about?"
+                musician "...He didn't say."
+        show musician shy
+        musician "The cafe night. It'll help, won't it?"
+        naomi happy "It really will."
+        show musician happy
+        musician "...Then I'll be there."
+        hide table_left
     hide musician with dissolve
     show cat neutral with moveinbottom
-    cat "How was the show?"
-    naomi blush "Great."
+    cat "Meow."
+    naomi blush "The show? It was great."
+    if flag("pre_musician_event_1"):
+        # The flashback during his performance
+        naomi troubled "But something strange happened."
+        cat "..."
+        naomi thinking "I saw a classroom. Everyone had gone home."
+        naomi thinking "Someone was practising, and I was listening."
+        show cat happy
+        cat "Meow."
+        naomi troubled "No, I couldn't see who."
     show cat eyeroll
-    cat "You're besotted."
+    cat "Meow."
+    naomi angry "I am not besotted."
     hide cat with moveoutbottom
     if flag("pre_musician_event_1"):
-        naomi blush "(...He played just for me.)"
+        naomi blush "(...One person.)"
+    naomi relieved "(On Wednesday, everyone will hear our song.)"
     $ musician_event = 2
     if merchant_event == True:
         jump merchant_dance
@@ -949,6 +1255,108 @@ label musician_show:
         scene bg cafeleft with fade
         naomi sleepy "It's been a long day. I'll head to bed."
         jump evening_time
+
+# Wednesday evening after the show: Hideo doesn't come (called from evening_time)
+label musician_cafe_night:
+    stop music fadeout 3.0
+    scene bg caferight with fade
+    show cafetableright zorder 3.0
+    show kirako happy with dissolve
+    kirako "How do I look, darling?"
+    naomi happy "Ready for a full house!"
+    if flag("musician_poster_cellist"):
+        show kirako wink
+        kirako "Every seat's taken. Every one!"
+    else:
+        kirako "Half the seats, and we never even said who's playing."
+    hide kirako with dissolve
+    window hide
+    show pudding zorder 3.0:
+        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+        easein 1.0 ypos 0.7 zpos 0
+    pause
+    naomi relieved "(I saved the best pudding for him.)"
+
+    # The crowd
+    if flag("musician_poster_cellist"):
+        show fans zorder 2 with dissolve
+        fan "I can't believe he's playing this close to us!"
+        fan "Do you think he'll do his cello solo?"
+        naomi happy "(They're about to hear something even better.)"
+    else:
+        show fans_less zorder 2 with dissolve
+        customer "I wonder what kind of music it is."
+        naomi relieved "(They came without knowing. He'll like that.)"
+    naomi thinking "(He should be here any minute.)"
+
+    # The wait
+    window hide
+    show time zorder 4:
+        xalign 0.5 yalign 0.5
+        ease 1.0 rotate 45
+        ease 1.0 rotate -45
+        ease 1.0 rotate 0
+    pause 3.0
+    hide time
+    naomi thinking "(Maybe the tram's late.)"
+    customer "Shouldn't it have started by now?"
+    naomi troubled "(The cream's melting.)"
+    show kirako pout zorder 2 with dissolve
+    kirako "Naomi dear. It's been an hour."
+    if flag("pre_musician_event_1"):
+        naomi troubled "He said he'd be here."
+    else:
+        naomi troubled "He said he'd be ready."
+    kirako "..."
+    hide kirako with dissolve
+    menu:
+        naomi troubled "(I have to tell them something.)"
+        "He'll play for you another night":
+            $ set_flag("musician_night_promised")
+            naomi happy "I'm so sorry! He'll play for you another night."
+            customer "You promise?"
+            naomi relieved "I promise."
+            customer "Alright. We'll come back, then."
+            naomi troubled "(That wasn't mine to promise.)"
+        "He isn't coming tonight":
+            naomi troubled "He isn't coming tonight. I'm sorry."
+            customer "Is he unwell?"
+            naomi troubled "I don't know."
+            naomi relieved "Please don't be angry with him."
+    hide fans
+    hide fans_less
+    with dissolve
+
+    # After everyone's gone
+    show kirako happy with dissolve
+    kirako "We'll manage, darling. We always do."
+    naomi troubled "But the month's almost over."
+    show kirako pout
+    kirako "..."
+    show kirako happy
+    kirako "Sit. You've been standing all night."
+    hide kirako with dissolve
+    if flag("musician_poster_cellist"):
+        naomi troubled "(I should take the poster down.)"
+        naomi surprised "(There's something tucked under it. A napkin?)"
+        naomi pain "(It's our song.)"
+        if flag("musician_high_note"):
+            naomi troubled "(He's crossed out the ending.)"
+        else:
+            naomi troubled "(The last line's still empty.)"
+        naomi pain "(He came as far as the door.)"
+        naomi troubled "('If it helps.')"
+        naomi pain "(...He never said he wanted to.)"
+    else:
+        customer "Didn't you hear? The orchestra's offered Hideo a permanent place."
+        naomi surprised "What?"
+        customer "It's all anyone's talking about at the theatre."
+        naomi troubled "(So that's what the conductor wanted.)"
+        naomi pain "(He could have told me.)"
+    hide pudding with dissolve
+    naomi troubled "(He didn't even get his pudding.)"
+    $ set_flag("musician_cafe_night_seen")
+    return
 
 label musician_9:
     $ set_flag("musician_5_seen")

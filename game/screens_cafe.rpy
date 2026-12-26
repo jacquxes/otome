@@ -155,26 +155,32 @@ screen cafe_menu:
                 alpha 1.0
 
     vbox:
-        xpos 0.50
+        xpos 900
         ypos 0.4
-        for item in unlocked_menu:
-            textbutton item.title():
-                action If(
-                    item in cafe_menu,
-                    true=Function(cafe_menu.remove, item),
-                    false=Function(cafe_menu.append, item)
-                )
-                sensitive (item in cafe_menu or len(cafe_menu) < 3)
-                selected (item in cafe_menu)
-                text_font "Staatliches-Regular.ttf"
-                text_size 72
-                text_selected_color "#990000"
+        # Two dishes per row
+        for i in range(0, len(unlocked_menu), 2):
+            hbox:
+                for item in unlocked_menu[i:i+2]:
+                    textbutton item.title():
+                        action If(
+                            item in cafe_menu,
+                            true=Function(cafe_menu.remove, item),
+                            false=Function(cafe_menu.append, item)
+                        )
+                        sensitive (item in cafe_menu or len(cafe_menu) < 3)
+                        selected (item in cafe_menu)
+                        xsize 340
+                        text_font "Staatliches-Regular.ttf"
+                        text_size 72
+                        text_selected_color "#990000"
 
         textbutton "Confirm":
             action [Hide("cafe_menu"), Jump("cafe_game")]
             sensitive (len(cafe_menu) == 3)
             text_font "Staatliches-Regular.ttf"
             text_size 100
+            text_xalign 0.5
+            xpos 98
             xminimum 400
             yminimum 80
             top_margin 20

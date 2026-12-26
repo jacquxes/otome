@@ -1,12 +1,35 @@
+# The staff talk in speech bubbles at the counters, so the normal dialogue box
+# isn't needed there. Without this, Ren'Py fades in an empty one for a moment
+# before each "Buy / Don't buy" menu.
+default shop_window_auto = None
+
+init python:
+
+    def counter_window_off():
+        # Remember the current setting the first time, then switch it off
+        global shop_window_auto, _window_auto
+        if shop_window_auto is None:
+            shop_window_auto = _window_auto
+        _window_auto = False
+
+    def counter_window_restore():
+        # Back on the shop floor: put the setting back as it was
+        global shop_window_auto, _window_auto
+        if shop_window_auto is not None:
+            _window_auto = shop_window_auto
+            shop_window_auto = None
+
 # Tutorial mode for dept store
 
 label dept_store:
+    $ visit_place("dept")
     scene bg dept
     if encounters["merchant"] == 0:
         jump merchant_0
     call screen dept_store
 
 label dept_only:
+    $ counter_window_restore()
     scene bg dept
     call screen dept_store
     pause
@@ -29,6 +52,7 @@ label dept_exit:
             jump dept_only
 
 label stationery_section:
+    $ counter_window_off()
     call screen stationery_counter
     pause
 
@@ -57,6 +81,7 @@ label purchase_notebook:
             jump stationery_section
 
 label accessories_section:
+    $ counter_window_off()
     # scene counter_bg
     # show screen accessories_counter
     # pause
@@ -234,6 +259,7 @@ label purchase_shoes_boots:
             jump accessories_section
 
 label clothes_section:
+    $ counter_window_off()
     call screen clothes_counter
     pause
 
@@ -298,6 +324,7 @@ label purchase_dress_prim:
             jump clothes_section
 
 label cosmetics_section:
+    $ counter_window_off()
     call screen cosmetics_counter
     pause
 

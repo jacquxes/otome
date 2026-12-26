@@ -1,47 +1,37 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/script_04_merchant.rpy", line 2597, in script
-    scene black with Dissolve(2.0, 5)
-TypeError: Dissolve.__init__() got multiple values for argument 'old_widget'
+  File "game/script_04_musician.rpy", line 13, in script call
+    call expression musician_next from _call_musician_encounter
+  File "game/script_04_musician.rpy", line 243, in script
+    show fans zorder 2 with dissole
+  File "game/script_04_musician.rpy", line 243, in <module>
+    show fans zorder 2 with dissole
+                            ^^^^^^^
+NameError: name 'dissole' is not defined. Did you mean: 'dissolve'?
 
 -- Full Traceback ------------------------------------------------------------
 
 Traceback (most recent call last):
-  File "game/script_04_merchant.rpy", line 2597, in script
-    scene black with Dissolve(2.0, 5)
-  File "renpy/ast.py", line 1581, in execute
-    renpy.exports.with_statement(trans, paired=paired)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/exports/statementexports.py", line 260, in with_statement
-    return renpy.game.interface.do_with(trans, paired, clear=clear)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/core.py", line 1478, in do_with
-    return self.interact(
-           ~~~~~~~~~~~~~^
-        trans_pause=True, suppress_overlay=not renpy.config.overlay_during_with, mouse="with", clear=clear
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "renpy/display/core.py", line 2117, in interact
-    repeat, rv = self.interact_core(
-                 ~~~~~~~~~~~~~~~~~~^
-        preloads=preloads,
-        ^^^^^^^^^^^^^^^^^^
-    ...<4 lines>...
-        **kwargs,
-        ^^^^^^^^^
-    )
-    ^
-  File "renpy/display/core.py", line 2578, in interact_core
-    trans = instantiate_transition(None, old_root, layers_root)
-            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/core.py", line 2494, in instantiate_transition
-    trans = self.ongoing_transition[layer](old_widget=old_d, new_widget=new_d)
-            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: Dissolve.__init__() got multiple values for argument 'old_widget'
+  File "game/script_04_musician.rpy", line 13, in script call
+    call expression musician_next from _call_musician_encounter
+  File "game/script_04_musician.rpy", line 243, in script
+    show fans zorder 2 with dissole
+  File "renpy/ast.py", line 1574, in execute
+    trans = renpy.python.py_eval(self.expr)
+            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "renpy/python.py", line 1305, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1298, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/script_04_musician.rpy", line 243, in <module>
+    show fans zorder 2 with dissole
+                            ^^^^^^^
+NameError: name 'dissole' is not defined. Did you mean: 'dissolve'?
 
 macOS-15.6.1-arm64-arm-64bit arm64
 Ren'Py 8.5.0.25111603
 Naomi in Romanceland 1.0
-Thu Dec 24 18:13:25 2026
+Fri Dec 25 10:20:17 2026

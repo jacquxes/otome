@@ -80,6 +80,7 @@ label check_cafe_visits:
                 c for c in mapping
                 if c in unlocked_chars and not visited_today[c] and c not in already_picked
                 and not casual_paused(c)
+                and encounters[c] > 0   # only people Naomi has already met
             ]
             if candidates:
                 if renpy.random.random() < CATCHUP_CHANCE:
@@ -174,6 +175,8 @@ label after_work_cafe:
     if kirako_talk_due:
         $ visited_today["merchant"] = True
     $ kirako_theatre_due = encounters["musician"] >= 4 and not flag("kirako_theatre_seen")
+    if kirako_theatre_due:
+        $ visited_today["musician"] = True
 
     call check_cafe_visits
 
@@ -184,6 +187,16 @@ label after_work_cafe:
         # Opens with Kirako's interrupted "Thank you for your-"
         call kirako_move_talk
     elif kirako_theatre_due:
+        # Only reached if Naomi stayed to listen in musician_3
+        show cafetableright zorder 3.0
+        show fans_less with dissolve
+        fan "This is it! Cafe Diamond!"
+        fan "We came all the way from the Imperial Theatre!"
+        naomi surprised "(Those are Hideo's fans! The ones I gave directions to!)"
+        naomi happy "You found us!"
+        fan "I brought all my friends, too."
+        naomi relieved "(They really came.)"
+        hide fans_less with dissolve
         call kirako_theatre_talk
     else:
         show cafetableright zorder 3.0
@@ -211,8 +224,11 @@ label cafe_afternoon:
             jump asakusa_small
 
 label cafe_evening:
-    kirako "Have a good rest, dear."
-    naomi happy "You too, good night!"
+    if musician_cafe_night_today():
+        kirako "Go and freshen up, dear. It's nearly time!"
+    else:
+        kirako "Have a good rest, dear."
+        naomi happy "You too, good night!"
     stop music fadeout 3
     jump evening_time
 
@@ -223,16 +239,27 @@ label cafe_evening:
 
 label casual_musician:    
     show cafetableright zorder 3.0
+    # Tea but no Pudding today: his story scenes wait for the pudding
+    if visit_reason.get("musician", "Pudding") == "Tea":
+        call casual_musician_tea
+        return
     if encounters["musician"] == 2:
+        # Return here: musician_2 raises the count to 3
         call musician_2
+        return
     else:
         if 4 <= encounters["musician"] <= 6:
             show fans_less with dissolve
         show musician shy with dissolve:
             xalign 0.5
-        naomi happy "Craving something sweet today?"
-        show musician shy2
-        musician "Yeah, pudding please."
+        if encounters["musician"] >= 3:
+            naomi happy "The usual?"
+            show musician shy2
+            musician "Yes, please."
+        else:
+            naomi happy "Craving something sweet today?"
+            show musician shy2
+            musician "Yeah, pudding please."
         naomi happy "Coming right up!"
         window hide
         show pudding zorder 3.0:
@@ -242,29 +269,71 @@ label casual_musician:
         naomi relieved "Here you go!"
         show musician happy
         musician "Thanks."
+    if encounters["musician"] == 1:
+        if flag("casual_musician_1_seen"):
+            naomi troubled "I still haven't made it to the theatre."
+            show musician shy
+            musician "It's not going anywhere."
+        else:
+            $ set_flag("casual_musician_1_seen")
+            naomi thinking "I haven't been to the Imperial Theatre yet."
+            show musician shy
+            musician "It's hard to miss. Just follow the crowd."
+            naomi surprised "Are they all there for the show?"
+            show musician shy2
+            musician "...Something like that."
+    if encounters["musician"] == 3:
+        if flag("casual_musician_3_seen"):
+            show musician thinking
+            musician "No pudding at the theatre yet?"
+            naomi blush "Soon! I promise."
+            show musician happy
+            musician "I'll wait."
+        else:
+            $ set_flag("casual_musician_3_seen")
+            naomi happy "I'm bringing pudding to the theatre soon!"
+            show musician thinking
+            musician "Come during the break."
+            naomi thinking "Is that when people are hungriest?"
+            show musician happy
+            musician "It's when I am."
     if 4 <= encounters["musician"] <= 6:
         customer "Pudding, please!"
         naomi happy "Right up!"
-        show musician shy
-        musician "There's been more customers lately."
-        naomi smirk "Yeah, the pudding's been selling out lately."
-        show musician thinking
-        musician "Selling out?"
-        naomi smirk "Don't worry, we keep one just for you."
-        show musician happy
-        musician "Thanks."
+        if flag("casual_musician_5_seen"):
+            naomi thinking "(He's at the corner table again.)"
+            naomi thinking "(It'd be quieter for him without the pudding.)"
+        else:
+            $ set_flag("casual_musician_5_seen")
+            show musician shy
+            musician "There's been more customers lately."
+            naomi happy "It's the theatre crowd. That was your idea!"
+            show musician happy
+            musician "...I'm glad."
+            naomi thinking "(He's moved to the corner table today.)"
+    if 7 <= encounters["musician"] <= 8:
+        naomi thinking "(He's tapping on the table. It's our song.)"
+        naomi relieved "(I don't think he knows he's doing it.)"
     if encounters["musician"] == 9:
-        naomi troubled "How was rehearsal today?"
-        show musician shy
-        musician "...Fine."
-        naomi troubled "..."
-        show musician shy2
-        musician "It really was. I've been..."
-        show musician shy
-        musician "Back to my usual."
-        naomi relieved "Alright."
-        show musician happy
-        musician "...Thanks for asking."
+        # After musician_8, before the show
+        if flag("casual_musician_9_seen_twice"):
+            hide musician with dissolve
+            naomi thinking "(He's fallen asleep at the corner table.)"
+            naomi relieved "(I'll wake him for the last tram.)"
+        elif flag("casual_musician_9_seen"):
+            $ set_flag("casual_musician_9_seen_twice")
+            naomi smirk "That's your second pudding today."
+            show musician shy2
+            musician "...It's a long week."
+        else:
+            $ set_flag("casual_musician_9_seen")
+            naomi thinking "Ready for Saturday?"
+            show musician shy
+            musician "...Getting there."
+            naomi smirk "Eat up, then."
+            show musician happy
+            musician "Is that your cure for everything?"
+            naomi happy "It's worked so far."
     if encounters["musician"] == 10:
         show musician shy2
         musician "...I'll be at the theatre then."
@@ -291,6 +360,62 @@ label casual_musician:
     with dissolve
     return
 
+# Hideo comes in for Tea on a day without Pudding
+label casual_musician_tea:
+    # Once the fans have found the cafe (after musician_4, until the show),
+    # he comes for tea on purpose: no pudding means no fans
+    $ musician_quiet_tea = 5 <= encounters["musician"] <= 9
+    show musician shy with dissolve:
+        xalign 0.5
+    if musician_quiet_tea and flag("casual_musician_quiet_seen"):
+        musician "Tea, please."
+        naomi relieved "The corner table's free."
+        show musician happy
+        musician "...Thanks."
+    elif musician_quiet_tea:
+        $ set_flag("casual_musician_quiet_seen")
+        musician "A tea, please."
+        naomi troubled "Sorry, there's no pudding to-"
+        show musician shy2
+        musician "I know. I saw the menu."
+        naomi surprised "You came in for tea?"
+        show musician shy
+        musician "...It's quieter."
+        naomi thinking "(No pudding. No fans.)"
+        naomi troubled "(He gave up his favourite for a quiet seat.)"
+    elif flag("casual_musician_tea_seen"):
+        musician "...Tea again?"
+        naomi blush "Tea again."
+    else:
+        $ set_flag("casual_musician_tea_seen")
+        musician "Pudding, pl-"
+        naomi troubled "Sorry, there's no pudding today."
+        show musician surprised
+        musician "..."
+        naomi relieved "How about some tea?"
+    window hide
+    show expression "images/cafe/Tea.png" as tea zorder 3.0:
+        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+        easein 1.0 ypos 0.7 zpos 0
+    pause
+    if musician_quiet_tea:
+        show musician happy
+        if encounters["musician"] >= 6:
+            musician "That part you hummed. Could you do it again?"
+            naomi sleepy "Hm, hm-hm..."
+            naomi relieved "(He's writing it down.)"
+        else:
+            naomi relieved "(He's staying longer than usual.)"
+    else:
+        show musician shy2
+        musician "...Thanks."
+        naomi thinking "(He looks a little lost without his pudding.)"
+        naomi thinking "(I should put it back on the menu.)"
+    hide musician
+    hide tea
+    with dissolve
+    return
+
 label casual_doctor:
     "Dr. Yumoto drops in on his way from the hospital."
     return
@@ -299,47 +424,152 @@ label casual_merchant:
     show cafetableright zorder 3.0
     if encounters["merchant"] == 2:
         call merchant_2
-    elif encounters["merchant"] == 4:
+        return
+    if encounters["merchant"] == 4:
         call merchant_cafe_waiting
-    elif 5 <= encounters["merchant"] <= 7:
+        return
+    # Mr Harris only thanks him once
+    if 5 <= encounters["merchant"] <= 7 and not flag("merchant_harris_seen"):
+        $ set_flag("merchant_harris_seen")
         call merchant_cafe_busy
+        return
+
+    $ order = visit_reason.get("merchant", "Coffee")
+    show merchant frownside with dissolve:
+        xalign 0.5
+    if order == "Steak":
+        merchant "The steak."
     else:
-        $ order = visit_reason.get("merchant", "Coffee")
-        show merchant frownside with dissolve:
-            xalign 0.5
-        if order == "Steak":
-            merchant "The steak."
-        elif order == "Curry":
-            merchant "Curry rice."
-        else:
-            merchant "A coffee."
-        naomi happy "Coming right up."
-        window hide
-        show expression ("images/cafe/" + order + ".png") as order_dish zorder 3.0:
-            xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
-            easein 1.0 ypos 0.7 zpos 0
-        pause
-        if get_stage("merchant") <= 1:
-            naomi thinking "In the area again?"
-            show merchant frown
-            merchant "I had business nearby."
-            show merchant frownside
-            hide merchant with dissolve
-        elif get_stage("merchant") <= 3:
-            naomi smirk "Business nearby again?"
-            show merchant frownside
-            merchant "...Yes."
-            hide merchant with dissolve
-        else:
-            naomi smirk "Let me guess. Business nearby?"
-            show merchant frown
-            merchant "..."
-            show merchant happy
-            merchant "Something like that."
-            naomi blush "..."
-            show merchant frownside
-            hide merchant with dissolve
-        hide order_dish with dissolve
+        merchant "A coffee."
+    naomi happy "Coming right up."
+    window hide
+    show expression ("images/cafe/" + order + ".png") as order_dish zorder 3.0:
+        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+        easein 1.0 ypos 0.7 zpos 0
+    pause
+
+    if merchant_ending:
+        call merchant_chat_after_dance
+    elif merchant_event:
+        call merchant_chat_before_dance
+    elif encounters["merchant"] == 11:
+        call merchant_chat_after_visit
+    elif encounters["merchant"] <= 3:
+        call merchant_chat_office_hint
+    else:
+        $ merchant_chat = next_merchant_chat()
+        call expression merchant_chat
+
+    hide merchant
+    hide order_dish
+    with dissolve
+    return
+
+# --- Yujiro's casual chats: key moments ---
+# After merchant_2, before she visits the office
+label merchant_chat_office_hint:
+    naomi thinking "In the area again?"
+    show merchant frown
+    merchant "I had business nearby."
+    show merchant frownside
+    merchant "You haven't come by the office."
+    naomi surprised "(Is that why he's here?)"
+    return
+
+# After his father's visit
+label merchant_chat_after_visit:
+    merchant "The old man asked for your steak recipe."
+    naomi surprised "The president did?"
+    show merchant frown
+    merchant "For Ginza."
+    show merchant happy
+    merchant "I told him no."
+    return
+
+# Before the dance
+label merchant_chat_before_dance:
+    merchant "Saturday."
+    naomi happy "I haven't forgotten."
+    show merchant frown
+    merchant "I didn't come to remind you."
+    naomi smirk "Then why did you come?"
+    show merchant thinkingside
+    merchant "...The food."
+    return
+
+# After the dance
+label merchant_chat_after_dance:
+    naomi smirk "Business nearby?"
+    if flag("merchant_will_ask"):
+        show merchant frown
+        merchant "No."
+        naomi blush "..."
+    else:
+        show merchant thinkingside
+        merchant "...Something like that."
+    show merchant frownside
+    merchant "Come by the office. There's something I want to show you."
+    return
+
+# --- Yujiro's casual chats: shuffled (see next_merchant_chat) ---
+label merchant_chat_time:
+    show merchant thinkingside
+    merchant "Forty minutes."
+    naomi surprised "Sorry?"
+    show merchant thinking
+    merchant "That couple. They finished eating forty minutes ago."
+    naomi troubled "Should I ask them to leave?"
+    show merchant happy
+    merchant "No. That's what I want to see."
+    return
+
+label merchant_chat_seat:
+    show kirako wink with moveinleft:
+        xalign 0.1
+    kirako "Your usual seat, Director?"
+    show merchant frown
+    merchant "I don't have a usual seat."
+    kirako "Of course not, dear."
+    hide kirako with moveoutleft
+    naomi smirk "(He always sits there.)"
+    return
+
+label merchant_chat_cat:
+    show merchant frown
+    merchant "There's a cat on my chair."
+    naomi smirk "I think it's his chair."
+    cat "Meow."
+    show merchant resigned
+    merchant "..."
+    naomi happy "(He moved to the next one.)"
+    return
+
+label merchant_chat_work:
+    naomi thinking "You brought your paperwork?"
+    show merchant frown
+    merchant "It's quieter here."
+    customer "Two coffees, please!"
+    customer "And a steak!"
+    naomi smirk "Is it?"
+    show merchant thinkingside
+    merchant "..."
+    return
+
+label merchant_chat_taste:
+    show merchant thinking
+    merchant "Hm."
+    if get_stage("merchant") >= 2:
+        merchant "It tastes better."
+        naomi thinking "It's the same as always."
+        show merchant surprised
+        merchant "..."
+        show merchant thinkingside
+        merchant "Is it."
+    else:
+        merchant "Same as always."
+        naomi smirk "Is that a compliment?"
+        show merchant frownside
+        merchant "It's an observation."
     return
 
 
@@ -514,6 +744,7 @@ label doctor_0:
     naomi blush "I do feel a little warm, now."
     naomi troubled "That dizzy spell came out of nowhere, too."
     naomi thinking "I should pay him a visit."
+    $ open_place("hospital", "Hospital, Ginza")
     return
 
 label soldier_2:

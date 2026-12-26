@@ -261,6 +261,41 @@ default dev_overlay = False
 ## Bedroom screen ###############################################################
 ## This screen is shown at the end of the day.
 
+## Name tags for things the player can tap. A tag disappears for good once the
+## player has tapped that thing. Taps go through the tag to the button behind it.
+##   use name_tag("Dresser", 1370, 640, "dresser")            -> pulses
+##   use name_tag("Exit", 959, 620, "dept_exit", pulse=False) -> stays still
+
+default explored = []
+
+init python:
+    def mark_explored(key):
+        if key not in explored:
+            explored.append(key)
+
+transform tag_pulse:
+    subpixel True
+    zoom 1.0
+    block:
+        ease 0.6 zoom 1.12
+        ease 0.6 zoom 1.0
+        pause 0.4
+
+transform tag_still:
+    zoom 1.0
+
+screen name_tag(label, x, y, key, pulse=True):
+    if key not in explored:
+        frame:
+            at (tag_pulse if pulse else tag_still)
+            xpos x ypos y xanchor 0.5 yanchor 0.5
+            padding (3, 3, 3, 3)
+            background "#3b2a1a"
+            frame:
+                padding (19, 6, 19, 6)
+                background "#fbf3dc"
+                text label size 36 font gui.text_font color "#3b2a1a"
+
 screen bedroom():
 
     image im.Scale("images/bg bedroom.png", 1920, 1080)
@@ -269,13 +304,16 @@ screen bedroom():
         xpos 1119 ypos 262
         idle im.Scale("images/bedroom/bedroom_dresser.png",501,725)
         hover im.MatrixColor(im.Scale("images/bedroom/bedroom_dresser.png",501,725),im.matrix.brightness(0.2))
-        action Show("wardrobe")
+        action [Function(mark_explored, "dresser"), Show("wardrobe")]
 
     imagebutton:
         xalign 0.0 yalign 1.0
         idle im.Scale("images/bedroom/bedroom_bed.png",1200,494)
         hover im.MatrixColor(im.Scale("images/bedroom/bedroom_bed.png",1200,494),im.matrix.brightness(0.2))
-        action Jump("end_day")
+        action [Function(mark_explored, "bed"), Jump("end_day")]
+
+    use name_tag(_("Dresser"), 1370, 640, "dresser")
+    use name_tag(_("Bed: end the day"), 560, 860, "bed", pulse=False)
 
 ## DayDisplay screen ###############################################################
 ## This screen is used to show the time of the day
@@ -349,11 +387,7 @@ screen DayDisplay():
         hbox:
             xalign 0.95 ypos 0.05
             text "¥[money]"
-        imagebutton:
-            ypos 32 xpos 0.81
-            idle im.MatrixColor(im.Scale("images/menu/menu_open.png",90,90),im.matrix.opacity(0.8))
-            hover im.MatrixColor(im.Scale("images/menu/menu_open.png",90,90),im.matrix.brightness(0.2))
-            action Show("ExpandMenu")
+        use menu_button
         # imagebutton:
         #     ypos 0.03 xpos 0.6
         #     idle im.Scale("images/menu/inventory.png",80,80)
@@ -411,41 +445,57 @@ init python:
 
 default day_display = True
 
+## The button that opens the menu. Used by DayDisplay.
+screen menu_button():
+    use menu_tab("images/menu/menu_open.png", _("Menu"), Show("ExpandMenu"))
+
+## The tab on the money bar, with its word on the left
+screen menu_tab(icon, label, act):
+    button:
+        xpos 1645 xanchor 1.0 ypos 32
+        ysize 90
+        padding (0, 0, 0, 0)
+        background None
+        action act
+        hbox:
+            spacing 10
+            text label:
+                yalign 0.5
+                size 30 font gui.text_font
+                color "#3b2a1a" hover_color "#990000"
+                outlines [(3, "#ffffff", 0, 0)]
+            add im.Scale(icon, 90, 90) alpha 0.8
+
+## One icon with its name underneath
+screen menu_icon(icon, label, act):
+    button:
+        xysize (130, 150)
+        padding (0, 0, 0, 0)
+        background None
+        action act
+        add im.Scale(icon, 100, 100) xalign 0.5 yalign 0.0
+        text label:
+            xalign 0.5 yalign 1.0
+            size 30 font gui.text_font
+            color "#3b2a1a" hover_color "#990000"
+            outlines [(3, "#ffffff", 0, 0)]
+
+## Stays open until the player picks something, presses Close or taps elsewhere.
 screen ExpandMenu():
     zorder 2
     dismiss action Hide("ExpandMenu")
 
-    imagebutton:
-        ypos 32 xpos 0.81
-        idle im.MatrixColor(im.Scale("images/menu/menu_close.png",90,90),im.matrix.opacity(0.8))
-        hover im.MatrixColor(im.Scale("images/menu/menu_close.png",90,90),im.matrix.brightness(0.2))
-        action Hide("ExpandMenu")
+    use menu_tab("images/menu/menu_close.png", _("Close"), Hide("ExpandMenu"))
 
-    frame at expand_menu:
-        background Null()
-        ypos 24 xpos 0.52
-        xsize 320 ysize 80
+    fixed at expand_menu:
+        xpos 865 ypos 10
+        xysize (580, 150)
         hbox:
-            spacing 40
-            xalign 0.0 yalign 0.0
-            imagebutton:
-                idle "images/menu/inventory.png"
-                hover im.MatrixColor("images/menu/inventory.png",im.matrix.brightness(0.2))
-                action Show("inventory")
-            imagebutton:
-                idle "images/menu/clothes.png"
-                hover im.MatrixColor("images/menu/clothes.png",im.matrix.brightness(0.2))
-                action Show("wardrobe")
-            imagebutton:
-                idle "images/menu/save.png"
-                hover im.MatrixColor("images/menu/save.png",im.matrix.brightness(0.2))
-                action ShowMenu("save")
-            imagebutton:
-                idle "images/menu/settings.png"
-                hover im.MatrixColor("images/menu/settings.png",im.matrix.brightness(0.2))
-                action ShowMenu("preferences")
-
-    timer 3.25 action Hide('ExpandMenu')
+            spacing 20
+            use menu_icon("images/menu/inventory.png", _("Bag"), [Hide("ExpandMenu"), Show("inventory")])
+            use menu_icon("images/menu/clothes.png", _("Clothes"), [Hide("ExpandMenu"), Show("wardrobe")])
+            use menu_icon("images/menu/save.png", _("Save"), [Hide("ExpandMenu"), ShowMenu("save")])
+            use menu_icon("images/menu/settings.png", _("Settings"), [Hide("ExpandMenu"), ShowMenu("preferences")])
 
 
 transform expand_menu:

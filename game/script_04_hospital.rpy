@@ -1,5 +1,7 @@
 label hospital:
 
+    $ visit_place("hospital")
+
     # First visit to the hospital
     if encounters["doctor"] == 1:
         call doctor_2

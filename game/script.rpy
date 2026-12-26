@@ -233,7 +233,7 @@ define config.tag_transform["stranger"] = Transform(zoom=0.5)
 # ============================================
 # CAFE MENU
 # ============================================
-default unlocked_menu = ["Pudding", "Coffee", "Cake"]
+default unlocked_menu = ["Pudding", "Coffee", "Cake", "Tea"]
 default cafe_menu = []  # today's selected specials (max 3)
 
 default all_menu = {
@@ -256,7 +256,8 @@ default visit_reason = {}   # char -> menu item that brought them today
 # ============================================
 # dish: the ingredients it needs, and the story flag that has to be set first
 define recipes = {
-    "Steak":    {"ingredients": ["Beef", "Butter", "Soy Sauce", "Onion"], "needs": "merchant_new_dish"},
+    "Steak":    {"ingredients": ["Beef", "Butter", "Soy Sauce", "Onion"], "needs": "merchant_new_dish",
+                 "hint": "A steak, but with a Japanese twist."},
     "Katsudon": {"ingredients": ["Pork", "Egg", "Rice", "Breadcrumbs"], "needs": "katsudon_ready"},
     "Curry":    {"ingredients": ["Curry Powder", "Beef", "Potato", "Carrot", "Onion"], "needs": "curry_ready"},
     "Omurice":  {"ingredients": ["Rice", "Chicken", "Onion", "Egg", "Ketchup"], "needs": "omurice_ready"},
@@ -420,7 +421,6 @@ default doctor_ending = False
 # Flags to enable events
 default enable_doctor_event_1 = False
 default musician_show_seen = False
-default musician_ticketer_talk_seen = False
 default pre_musician_event_1 = False
 default pre_musician_event_2 = False
 default enable_merchant_event_1 = False
@@ -445,18 +445,26 @@ init python:
     def musician_8_gate():
         return _musician_day_gate("musician_1_day")
 
-    def musician_8_ready():
-        return relationship_points["musician"] >= 3 and not flag("musician_show_seen")
-
     def musician_show_today():
-        return dayofweeknumber == 6 and musician_event == 1 and totaldays <= 16
+        # Never before musician_8, which raises the count to 9
+        return (dayofweeknumber == 6 and musician_event == 1 and totaldays <= 16
+            and encounters["musician"] >= 9)
 
     def musician_casual_paused():
         show_window = (flag("musician_show_seen") or musician_show_today()) and encounters["musician"] < 10
         return show_window or musician_tower_today()
 
+    def musician_8_condition():
+        # Leaves time for the show, the cafe night and the rest of the route
+        return totaldays >= 10
+
+    def musician_cafe_night_today():
+        # The Wednesday evening after the show
+        return (dayofweeknumber == 3 and flag("musician_show_seen")
+            and not flag("musician_cafe_night_seen"))
+
     def musician_9_condition():
-        return flag("musician_ticketer_talk_seen")
+        return flag("musician_cafe_night_seen")
 
     def musician_9_blocked():
         encounters["musician"] += 1
@@ -476,9 +484,20 @@ init python:
         3: {"label": "musician_3"},
         5: {"label": "musician_5"},
         7: {"label": "musician_7"},
-        8: {"condition": musician_8_ready, "label": "musician_8"},
+        8: {"condition": musician_8_condition, "label": "musician_8"},
         10: {"branch": musician_9_branch},
     }
+
+    # Theatre visits with no story scene: work on the song together
+    song_sessions = ["song_session_ways", "song_session_spoon", "song_session_called"]
+    song_sessions_show = ["song_session_seats", "song_session_nerves"]
+
+    def next_song_session():
+        waiting_for_show = encounters["musician"] == 9
+        for name in (song_sessions_show if waiting_for_show else []) + song_sessions:
+            if not flag(name):
+                return name
+        return "song_session_listen"
 
     def get_musician_action():
         entry = musician_encounter_table.get(encounters["musician"])
@@ -498,6 +517,7 @@ init python:
 # ============================================
 
 default merchant_task_bag = []
+default merchant_chat_bag = []
 default merchant_setback = None
 
 # Condition functions for merchant encounters
@@ -508,10 +528,19 @@ init python:
             merchant_task_bag.extend(merchant_office_tasks)
             renpy.random.shuffle(merchant_task_bag)
         return merchant_task_bag.pop()
+
+    # Yujiro's casual cafe chats, shuffled so they don't repeat until all are seen
+    def next_merchant_chat():
+        if not merchant_chat_bag:
+            merchant_chat_bag.extend(["merchant_chat_time", "merchant_chat_seat",
+                "merchant_chat_cat", "merchant_chat_work", "merchant_chat_taste"])
+            renpy.random.shuffle(merchant_chat_bag)
+        return merchant_chat_bag.pop()
     
     def merchant_6_condition():
-        # Overnight scene needs a weekday next morning
-        return dayofweeknumber < 5 and totaldays > 1
+        # Overnight scene needs a weekday next morning, and skips the evening,
+        # so not on the day of Hideo's cafe night
+        return dayofweeknumber < 5 and totaldays > 1 and not musician_cafe_night_today()
 
     def merchant_7_condition():
         # The meeting was the day after merchant_6
@@ -640,13 +669,15 @@ image bg dancehall 2 = im.Scale("images/bg dancehall 2.png",1920,1080)
 image bg irl = im.Scale("images/bg irl.png",1920,1080)
 image bg movie = im.Scale("images/bg movie.png",1920,1080)
 image bg movie theatre = im.Scale("images/bg movie theatre.png",1920,1080)
+image bg kitchen = im.Scale("images/bg kitchen.png", 1920,1080)
 
 # Define cutscene images, thumbnails and set flags
 image merchant_cutscene_1 = im.Scale("images/merchant/merchant_cutscene_1.png",1920,1080)
 default persistent.merchant_cutscene_1_unlocked = False
 image merchant_cutscene_2 = im.Scale("images/merchant/merchant_cutscene_2.png",1920,1080)
 default persistent.merchant_cutscene_2_unlocked = False
-image merchant_cutscene_3 = im.Scale("images/merchant/merchant_cutscene_3.png",1920,1080)
+image merchant_cutscene_3a = im.Scale("images/merchant/merchant_cutscene_3a.png",1920,1080)
+image merchant_cutscene_3b = im.Scale("images/merchant/merchant_cutscene_3b.png",1920,1080)
 image musician_cutscene_11 = im.Scale("images/musician/musician_cutscene_11.png",1920,1080)
 image musician_cutscene_12 = im.Scale("images/musician/musician_cutscene_12.png",1920,1080)
 default persistent.musician_cutscene_1_unlocked = False

@@ -12,6 +12,7 @@ init python:
         dragged_clothes[0].set_child(im.FactorScale("images/naomi/"+dragged_clothes[0].drag_name+".png",0.25,0.25))
         dragged_clothes[0].droppable = True
         naomi_dress = dragged_clothes[0].drag_name
+        mark_explored("drag")
         renpy.restart_interaction()
     
     ## When item is dragged onto dress image, the dropped on dress will revert to item form and return to shelf
@@ -25,6 +26,7 @@ init python:
         dragged[0].dragging = dragging_clothes
         dragged[0].droppable = True
         naomi_dress = dragged[0].drag_name
+        mark_explored("drag")
         renpy.restart_interaction()
 
     ## When dress is dragged off torso, it reverts to item form
@@ -52,6 +54,7 @@ init python:
         dragged_shoes[0].set_child(im.FactorScale("images/naomi/"+dragged_shoes[0].drag_name+".png",0.25,0.25))
         dragged_shoes[0].droppable = True
         naomi_shoes = dragged_shoes[0].drag_name
+        mark_explored("drag")
         renpy.restart_interaction()
 
     ## When item is dragged onto shoes image, the dropped on shoes will revert to item form and return to shelf
@@ -65,6 +68,7 @@ init python:
         dragged[0].droppable = True
         dragged[0].draggling = dragging_shoes
         naomi_shoes = dragged[0].drag_name
+        mark_explored("drag")
         renpy.restart_interaction()
     
     ## When shoes is dragged off feet, it reverts to item form
@@ -92,6 +96,7 @@ init python:
         dragged_hat[0].set_child(Crop((600,100,899,899),"images/naomi/"+dragged_hat[0].drag_name+".png"))
         dragged_hat[0].droppable = True
         naomi_hair = dragged_hat[0].drag_name
+        mark_explored("drag")
         renpy.restart_interaction()
 
     ## When item is dragged onto hair with hat, the dropped on hat will revert to item form and return to shelf
@@ -105,6 +110,7 @@ init python:
         dragged[0].droppable = True
         dragged[0].dragging = dragging_hat
         naomi_hair = dragged[0].drag_name
+        mark_explored("drag")
         renpy.restart_interaction()
 
     ## Reverts hat to item and reverts hair to default when hat is dragged off
@@ -127,6 +133,7 @@ init python:
         dragged_accessories[0].snap(dropped_on.x,dropped_on.y)
         dragged_accessories[0].set_child(im.FactorScale("images/naomi/"+dragged_accessories[0].drag_name+".png",0.25,0.25))
         naomi_accessories_left = dragged_accessories[0].drag_name
+        mark_explored("drag")
         renpy.restart_interaction()
 
     ## Reverts parasol to item when parasol is dragged off
@@ -154,6 +161,7 @@ init python:
         dragged_accessories[0].set_child(im.FactorScale("images/naomi/"+dragged_accessories[0].drag_name+".png",0.25,0.25))
         dragged_accessories[0].droppable = True
         naomi_accessories_right = dragged_accessories[0].drag_name
+        mark_explored("drag")
         renpy.restart_interaction()
 
     ## When item is dragged onto hand with bag, the dropped on bag will revert to item form and return to shelf
@@ -167,6 +175,7 @@ init python:
         dragged[0].droppable = True
         dragged[0].dragged = drag_accessories_right
         naomi_accessories_right = dragged[0].drag_name
+        mark_explored("drag")
         renpy.restart_interaction()
 
     ## Reverts bag to item when bag is dragged off. 
@@ -196,6 +205,7 @@ init python:
         cheek_color_b = naomi_cheek_rgb[dragged_cheek[0].drag_name][2]
         #dropped_on.set_child(im.MatrixColor("images/naomi/makeup_cheek"+dragged_cheek[0].drag_name+".png",im.matrix.opacity(0.2)))
         dragged_cheek[0].snap(init_cheekxpos[dragged_cheek[0].drag_name],230)
+        mark_explored("drag")
         renpy.restart_interaction()
     
     ## Returns item to box when dragged but not dropped
@@ -213,6 +223,7 @@ init python:
         eye_color_b = naomi_eye_rgb[dragged_eye[0].drag_name][2]
         #dropped_on.set_child("images/naomi/makeup_eye"+dragged_eye[0].drag_name+".png")
         dragged_eye[0].snap(init_eyexpos[dragged_eye[0].drag_name],100)
+        mark_explored("drag")
         renpy.restart_interaction()
     
     ## Returns item to box when dragged but not dropped
@@ -230,6 +241,7 @@ init python:
         lip_color_v = naomi_lip_hsv[dragged_lip[0].drag_name][2]
         #dropped_on.set_child("images/naomi/makeup_lip"+dragged_lip[0].drag_name+".png")
         dragged_lip[0].snap(init_lipxpos[dragged_lip[0].drag_name],600)
+        mark_explored("drag")
         renpy.restart_interaction()
     
     ## Returns item to box when dragged but not dropped
@@ -246,6 +258,7 @@ init python:
         lip_color_s = 0.85
         lip_color_v = 0.15
         dragged[0].snap(1600,750)
+        mark_explored("cold_cream")
         renpy.restart_interaction()
 
     def clean_cheek(dropped_on, dragged):
@@ -255,6 +268,7 @@ init python:
         cheek_color_g = 1.5
         cheek_color_b = 1.5
         dragged[0].snap(1600,750)
+        mark_explored("cold_cream")
         renpy.restart_interaction()
     
     def clean_eye(dropped_on, dragged):
@@ -264,11 +278,75 @@ init python:
         eye_color_g = 1.2
         eye_color_b = 1.2
         dragged[0].snap(1600,750)
+        mark_explored("cold_cream")
         renpy.restart_interaction()
     
     ## Returns item to side when dragged but not dropped
     def drag_cream(drags,drop):
         drags[0].snap(1600,750,0.0) 
+
+    #### Drag hint #######
+
+    ## These find something the player could try on and return where the hint's
+    ## hand should start and end: (from x, from y, to x, to y).
+    ## They return None when there's nothing new to wear.
+    def clothes_hint():
+        for item in wardrobe_dress:
+            if item != naomi_dress and item in init_dressxpos:
+                return (init_dressxpos[item]+100, init_dressypos[item]+85, 545, 450)
+        for item in wardrobe_shoes:
+            if item != naomi_shoes and item in init_shoexpos:
+                return (init_shoexpos[item]+80, init_shoeypos[item]+80, 545, 890)
+        for item in wardrobe_accessories:
+            if item != naomi_accessories_right and item in init_accessoriesxpos:
+                return (init_accessoriesxpos[item]+90, 195, 430, 560)
+        if "hand_parasol" in wardrobe_parasol and naomi_accessories_left != "hand_parasol":
+            return (1810, 660, 650, 560)
+        return None
+
+    def hat_hint():
+        for item in wardrobe_hair:
+            if item != naomi_hair:
+                return (wardrobe_hair[item][0]+80, wardrobe_hair[item][1]+80, 480, 250)
+        return None
+
+    def makeup_hint():
+        for item in wardrobe_cheek:
+            if item in init_cheekxpos:
+                return (init_cheekxpos[item]+90, 335, 500, 560)
+        for item in wardrobe_eye:
+            if item in init_eyexpos:
+                return (init_eyexpos[item]+80, 165, 550, 430)
+        for item in wardrobe_lip:
+            if item in init_lipxpos:
+                return (init_lipxpos[item]+75, 750, 600, 580)
+        return None
+
+    def remover_hint():
+        # Only when Naomi is wearing makeup, so there's something to remove
+        if naomi_cheek or naomi_eye or naomi_lip:
+            return (1740, 900, 500, 560)
+        return None
+
+## The hand that shows how to drag. The offsets put its fingertip on the spot.
+transform drag_hand(x1, y1, x2, y2):
+    subpixel True
+    xoffset -44 yoffset -8
+    block:
+        xpos x1 ypos y1 alpha 0.0
+        linear 0.3 alpha 1.0
+        pause 0.4
+        ease 1.3 xpos x2 ypos y2
+        pause 0.4
+        linear 0.3 alpha 0.0
+        pause 0.6
+
+## Shown until the player has done that drag once. path comes from one of the
+## functions above. "drag" covers putting on clothes, hats and makeup;
+## "cold_cream" is the makeup remover.
+screen drag_hint(path, key="drag"):
+    if path and key not in explored:
+        add "gui/drag_hand.png" at drag_hand(*path)
 
 ### Dictionaries to store initial x and y positions of items
 default init_shoexpos = {}
@@ -291,7 +369,7 @@ screen wardrobe():
         xpos 611 ypos 170
         idle im.Scale("images/wardrobe/dresser.png",474,745)
         hover im.MatrixColor(im.Scale("images/wardrobe/dresser.png",474,745),im.matrix.brightness(0.2))
-        action Show("wardrobe_face")
+        action [Function(mark_explored, "wardrobe_face"), Show("wardrobe_face")]
     
     # Insert images of hats in background
     python:
@@ -482,14 +560,20 @@ screen wardrobe():
         xalign 0 yalign 0
         idle im.FactorScale("images/back.png",0.5,0.5)
         hover im.FactorScale(im.MatrixColor("images/back.png",im.matrix.brightness(0.2)),0.5,0.5)
-        action Hide("wardrobe")
+        action [Function(mark_explored, "wardrobe_back"), Hide("wardrobe")]
 
     ## Button to zoom in
     imagebutton:
         xalign 0.1 yalign 1.0
         idle im.Scale("gui/zoomin_idle.png",200,200)
         hover im.Scale("gui/zoomin_hover.png",200,200)
-        action Show("wardrobe_zoom")
+        action [Function(mark_explored, "wardrobe_zoom"), Show("wardrobe_zoom")]
+
+    ## Name tags (see name_tag in screens.rpy). Each disappears once tapped.
+    use name_tag(_("Hats and makeup"), 890, 560, "wardrobe_face")
+    use name_tag(_("Zoom in"), 272, 860, "wardrobe_zoom", pulse=False)
+    use name_tag(_("Back"), 245, 84, "wardrobe_back", pulse=False)
+    use drag_hint(clothes_hint())
 
 screen wardrobe_zoom():
     modal True
@@ -610,7 +694,7 @@ screen wardrobe_face():
         xpos 1049 ypos 652
         idle "images/wardrobe/makeup.png"
         hover im.MatrixColor("images/wardrobe/makeup.png",im.matrix.brightness(0.2))
-        action Show("wardrobe_makeup")
+        action [Function(mark_explored, "wardrobe_makeup"), Show("wardrobe_makeup")]
 
     ## Hat
     draggroup:
@@ -657,7 +741,11 @@ screen wardrobe_face():
         xalign 0 yalign 0
         idle im.FactorScale("images/back.png",0.5,0.5)
         hover im.FactorScale(im.MatrixColor("images/back.png",im.matrix.brightness(0.2)),0.5,0.5)
-        action Hide("wardrobe_face")
+        action [Function(mark_explored, "wardrobe_back"), Hide("wardrobe_face")]
+
+    use name_tag(_("Makeup"), 1206, 625, "wardrobe_makeup")
+    use drag_hint(hat_hint())
+    use name_tag(_("Back"), 245, 84, "wardrobe_back", pulse=False)
 
 screen wardrobe_makeup():
     modal True
@@ -793,4 +881,10 @@ screen wardrobe_makeup():
         xalign 0 yalign 0
         idle im.FactorScale("images/back.png",0.5,0.5)
         hover im.FactorScale(im.MatrixColor("images/back.png",im.matrix.brightness(0.2)),0.5,0.5)
-        action Hide("wardrobe_makeup")
+        action [Function(mark_explored, "wardrobe_back"), Hide("wardrobe_makeup")]
+
+    # This one goes once the player has used the makeup remover on Naomi
+    use name_tag(_("Makeup remover"), 1740, 735, "cold_cream", pulse=False)
+    use drag_hint(makeup_hint())
+    use drag_hint(remover_hint(), "cold_cream")
+    use name_tag(_("Back"), 245, 84, "wardrobe_back", pulse=False)

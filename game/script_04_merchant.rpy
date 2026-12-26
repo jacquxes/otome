@@ -1,5 +1,7 @@
 label office_bldg:
 
+    $ visit_place("office")
+
     scene bg office:
         xalign 0.8 yalign 0.0
 
@@ -568,6 +570,7 @@ label merchant_2:
     show kirako angry
     kirako "Who's harassing you? I'll give them a piece of my mind!"
     naomi pain "..."
+    $ open_place("office", "Office, Ginza")
     return
 
 # First visit to office, courage 0-1
@@ -837,8 +840,6 @@ label merchant_cafe_busy:
         easein 1.0 ypos 0.7 zpos 0
     pause
     naomi relieved "Enjoy!"
-    # $ busy_line = renpy.random.randint(1, 3)
-    # if busy_line == 1:
     customer "Steak here, please!"
     naomi happy "Got it!"
     naomi relieved "The steak has been popular."
@@ -860,31 +861,9 @@ label merchant_cafe_busy:
     show merchant resigned
     merchant "I'm gathering feedback on the cafe for my assessment, that's all."
     naomi smirk "Sure."
-    # elif busy_line == 2:
-    #     customer "I'll have a steak."
-    #     customer "Me too."
-    #     naomi happy "Right up!"
-    #     show merchant happy
-    #     merchant "That's good."
-    #     show stranger zorder 1.0 with dissolve:
-    #         xpos 0.3 ypos 0.05 zoom 0.8
-    #     show merchant surprised
-    #     customer "Mr Fujiya? Thanks for the recommendation. The food was excellent!"
-    #     merchant "...Mr Harris."
-    #     show merchant thinkingside
-    #     merchant "You're welcome."
-    #     hide stranger with dissolve
-    #     naomi surprised "(Recommendation?)"
-    #     naomi blush "(Did he help to promote the cafe?)"
-    #     show merchant scowlside
-    #     merchant "Don't jump to wrong conclusions."
-    #     show merchant resigned
-    #     merchant "I'm gathering feedback on the cafe for my assessment, that's all."
-    #     naomi smirk "Sure."
-    # else:
-    #     customer "Steak, please."
     hide merchant with dissolve
     hide fans_less with dissolve
+    hide coffee with dissolve
     return
 
 label merchant_5:
@@ -1705,7 +1684,7 @@ label merchant_9:
     naomi thinking "Oh, and about the roof. I heard-"
     show merchant frownside
     merchant "One thing at a time."
-    naomi pain "(So bossy...)"
+    naomi relieved "One thing at a time, then."
 
     # He finally eats
     show merchant thinking
@@ -2639,8 +2618,9 @@ label merchant_final_irl:
     hide black2
     hide merchant
     hide text
-    show merchant_cutscene_3:
-        xalign 0.0 yalign 0.4 zoom 1.5
+    # Picture 1: the look
+    show merchant_cutscene_3a:
+        xalign 0.0 yalign 0.4 zoom 1.8
         pause 3.0
         ease 6.0 zoom 1.0
     with Fade(2.0,0.5,0.5)
@@ -2649,10 +2629,34 @@ label merchant_final_irl:
         xalign 0.5 yalign 0.93
     with dissolve
     pause
-    show black1:
+    hide text with dissolve
+    # Picture 2: the almost-kiss
+    show merchant_cutscene_3b zorder 1:
+        xalign 0.55 yalign 0.35 zoom 1.0
+        pause 2.0
+        ease 10.0 zoom 1.2
+    with Dissolve(2.0)
+    pause
+    show expression Text("'Is this... okay?'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.7 yalign 0.93
+    with dissolve
+    pause
+    show expression Text("Yes.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.3 yalign 0.93
+    with dissolve
+    pause
+    show expression Text("Took you long enough.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.3 yalign 0.93
+    with dissolve
+    pause
+    show black1 zorder 2:
         xalign 0.5 yalign 1.0 #full close
-    show black2:
+    show black2 zorder 2:
         xalign 0.5 yalign 0.0 #full close
+    show text "{color=#ffffff}And this time, I was awake.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with Fade(2.0,0.5,0.5)
+    pause
     show text "{color=#ffffff}Thank you for playing!{/color}" zorder 3:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
