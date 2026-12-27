@@ -222,6 +222,7 @@ define nurse = Character("Nurse", image="nurse", color="#000000")
 define config.tag_transform["nurse"] = Transform(zoom=0.6)
 
 define ticketer = Character("Ticket Staff", color="#000000")
+define conductor = Character("Conductor", color="#000000")
 define customer = Character("Customer", color="#000000")
 define fan = Character("Fan", color='#000000')
 define father = Character("President", color="#000000")
@@ -266,6 +267,7 @@ define CAFE_SHIFT = 3           # Naomi works a shift
 define CAFE_NEW_DISH = 10       # a new dish goes on the menu
 define CAFE_GOOD_NEWS = 10      # the story brings in customers
 define CAFE_BAD_NEWS = -20      # the story drives customers away
+define CAFE_SETBACK_MAX = 25    # most the health can be after the missed cafe night
 
 init -10 python:
     def cafe_picture(*groups):
@@ -278,6 +280,11 @@ init -10 python:
 init python:
     def change_cafe_health(amount):
         store.cafe_health = max(0, min(100, cafe_health + amount))
+
+    def cafe_setback():
+        # The missed cafe night: down to 3 customers, however well it was doing
+        change_cafe_health(CAFE_BAD_NEWS)
+        store.cafe_health = min(cafe_health, CAFE_SETBACK_MAX)
 
     def update_cafe_customers():
         # Called each morning and before each shift, so the number
@@ -778,6 +785,30 @@ transform atl_dizzy(x=0.5, y=1.0, xa=0.5, ya=1.0, a=1.0, t=0.4, z=1.05):
             linear t alpha 0.5 zoom z blur 5.0
         ease t xalign 0.45 rotate a 
     linear t rotate 0.0 alpha 0 zoom 1.0 xalign 0.5
+
+# A good choice: a small sign floats up beside him and fades away.
+# x, y = where it starts, size = how big, wait = seconds before it appears
+transform note_rise(x, y, size=0.8, wait=0.0):
+    anchor (0.5, 0.5) xpos x ypos y zoom size alpha 0.0
+    pause wait
+    parallel:
+        easein 2.2 ypos (y - 170)
+    parallel:
+        ease 0.3 alpha 1.0
+        pause 1.0
+        ease 0.9 alpha 0.0
+    parallel:
+        ease 0.7 rotate 8
+        ease 0.8 rotate -6
+        ease 0.7 rotate 0
+
+# Same idea for Yujiro: a seal is pressed down, stays a moment, then fades away.
+transform seal_press(x, y, size=1.0):
+    anchor (0.5, 0.5) xpos x ypos y rotate -6 zoom (size * 1.7) alpha 0.0
+    easeout 0.18 zoom (size * 0.94) alpha 1.0
+    ease 0.1 zoom size
+    pause 1.2
+    ease 0.9 alpha 0.0
 
 # Haptics (Android only)
 define persistent.haptics_enabled = True

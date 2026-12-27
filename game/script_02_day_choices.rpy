@@ -95,6 +95,7 @@ label next_morning:
         cat "What dream?"
         naomi troubled "I felt like I was waking from sleep."
         naomi thinking "Someone was holding my hand..."
+        $ write_memory("Dreamt I was waking from sleep. Someone was holding my hand.")
         cat "Who?"
         naomi thinking "(That warmth...)"
         naomi blush "[doctor_name]..."
@@ -116,6 +117,7 @@ label next_morning:
         cat "..."
         naomi troubled "A song that I've forgotten."
         naomi pain "Such a lonesome tune..."
+        $ write_memory("Dreamt of a song I've forgotten. When I woke up, I thought of Hideo.")
         naomi thinking "(That music...)"
         naomi blush "Hideo..."
         show cat happy
@@ -222,6 +224,7 @@ label weekend_sunday:
         naomi thinking "Someone was calling my name..."
         cat "Meow."
         naomi thinking "I don't know who. But there was this scent. Cedarwood..."
+        $ write_memory("Dreamt I was waking from a long sleep. Someone was calling my name. That cedarwood again.")
         naomi blush "Yujiro."
         show cat happy
         cat "Meow."

@@ -438,6 +438,7 @@ label doctor_5:
             scene clinic with Fade(0.2,0.5,2.0)
             pause
             naomi sleepy "(So warm...)"
+            $ write_memory("Blacked out at the clinic. Something felt so warm.")
             window hide
             pause
             show clinic

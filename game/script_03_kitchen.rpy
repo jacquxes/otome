@@ -83,6 +83,7 @@ label cooking_steak:
     hide text with dissolve
     naomi troubled "(Someone said that to me...)"
     naomi troubled "(Who...?)"
+    $ write_memory("'Thanks for staying back with me.' Someone said that to me once. Who?")
     naomi surprised "Ah, the steak!"
     return
 

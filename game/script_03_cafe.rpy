@@ -205,6 +205,25 @@ label after_work_cafe:
         show cafetableright zorder 3.0
         show kirako happy with dissolve
         kirako "Thank you for your help Naomi!"
+        # Between the show and the cafe night: Hideo hasn't come for his pudding
+        if (flag("musician_show_seen") and not flag("musician_cafe_night_seen")
+                and "Pudding" in cafe_menu and not flag("kirako_no_hideo_seen")):
+            $ set_flag("kirako_no_hideo_seen")
+            show kirako pout
+            kirako "No Hideo today?"
+            naomi relieved "He must be busy getting ready."
+            kirako "..."
+            show kirako happy
+            kirako "I'm sure that's it, dear."
+        # After the missed cafe night, until Hideo comes back
+        if (flag("musician_cafe_night_seen") and encounters["musician"] == 9
+                and not flag("kirako_quiet_seen")):
+            $ set_flag("kirako_quiet_seen")
+            show kirako pout
+            kirako "Quiet today."
+            naomi troubled "..."
+            show kirako happy
+            kirako "Well. More cake for us."
     # Kirako notices when it's busier than the last shift
     # (her other talks already have plenty to say, so it waits for the next one)
     if not kirako_talk_due and not kirako_theatre_due:
@@ -590,11 +609,14 @@ label merchant_chat_time:
 label merchant_chat_seat:
     show kirako wink with moveinleft:
         xalign 0.1
+    show merchant frown:
+        linear 0.5 xalign 0.8
     kirako "Your usual seat, Director?"
-    show merchant frown
     merchant "I don't have a usual seat."
     kirako "Of course not, dear."
     hide kirako with moveoutleft
+    show merchant frown:
+        linear 0.5 xalign 0.5
     naomi smirk "(He always sits there.)"
     return
 
@@ -753,6 +775,7 @@ label doctor_0:
     show doctor concerned
     doctor "Are you alright?"
     naomi pain "...I felt dizzy suddenly."
+    $ write_memory("Maachan ran off, and the room began to spin. Why?")
     naomi relieved "But I'm fine now."
     show doctor concerned:
         zoom 1.0

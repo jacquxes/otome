@@ -75,6 +75,7 @@ label doctor_movie:
             show doctor glitched2:
                 zoom 1.5 yalign 0.1
             naomi surprised "('...just wanted to..')"
+            $ write_memory("'I just wanted to.' I've heard him say that before. But when?")
             show bg movie as bg_copy at atl_dizzy
             show doctor glitched2:
                 zoom 1.5 yalign 0.1

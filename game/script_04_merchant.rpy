@@ -402,6 +402,7 @@ label merchant_1:
         menu:
             merchant "...Something the matter?"
             "It's nothing":
+                $ write_note("merchant", "The director from the department store came by for a coffee. Didn't ask him about what happened at the store.")
                 naomi thinking "It's nothing, please excuse me."
                 merchant "Hm."
                 naomi troubled "Here's your coffee."
@@ -419,12 +420,14 @@ label merchant_1:
                 naomi thinking "Still, did you really need to make her cry?"
                 show merchant surprised
                 merchant "..."
-                $ relationship_points["merchant"] += 1
+                $ add_point("merchant")
+                $ write_note("merchant", "Asked the director why he shouted at his staff. He was worried she'd get hurt. He's going to talk to her.", True)
                 show merchant thinkingside
                 merchant "I could have handled it better."
                 show merchant thinking
                 merchant "..."
                 show merchant resigned
+                show screen merchant_sign
                 merchant "I will talk to her about it."
                 naomi happy "Glad to hear that!"
                 show merchant thinkingside
@@ -452,8 +455,10 @@ label merchant_1:
         show merchant resigned
         merchant "I had apologised to her for my conduct."
         show merchant scowlside
+        show screen merchant_sign
         merchant "Consider your meddling appreciated."
-        $ relationship_points["merchant"] += 1
+        $ add_point("merchant")
+        $ write_note("merchant", "The director apologised to his staff. He called me meddlesome. I think it was a thank you.", True)
         show merchant frownside
         naomi thinking "(...is that his way of saying thanks?)"
         show merchant frown
@@ -533,7 +538,7 @@ label merchant_2:
     show merchant frownside
     merchant "But not here."
     show merchant frown
-    merchant "Here."
+    merchant "My card."
     window hide
     show merchant_namecard zorder 3.0:
         xalign 0.5 yalign 0.5 zpos 0 zoom 0.2
@@ -541,11 +546,12 @@ label merchant_2:
     pause
     show merchant_namecard_front zorder 3.0:
         xalign 0.5 yalign 0.5
-    pause
+    naomi thinking "(A name card...)"
+    naomi thinking "Fujiya Apparel, Ginza. Director..."
+    naomi surprised "Fujiya Yujiro?"
     hide merchant_namecard_front
-    naomi thinking "Mr Fujiya Yujiro..."
     hide merchant_namecard with moveoutbottom
-    $ inventory.update({"namecard":["Fujiya Yujiro's namecard."]})
+    $ inventory.update({"namecard":["Fujiya Yujiro's name card. Director, Fujiya Apparel, Ginza."]})
     $ merchant_name = "Yujiro"
     $ unlock_off_bldg = True
     show merchant frownside
@@ -559,13 +565,13 @@ label merchant_2:
         pause 0.1
         "merchant frownside"
     show merchant glitched0
+    $ write_memory("'Just Yujiro will do.' I've been told that before.")
     pause 0.5
     merchant "Come by my office and we'll discuss it."
     hide merchant
     hide coffee
     with dissolve
     naomi troubled "..."
-    naomi thinking "Fujiya Apparel. The office is in Ginza."
     naomi troubled "I wonder what he wants to discuss."
     naomi thinking "I guess I can drop by when I'm in the area."
     show kirako pout
@@ -681,9 +687,11 @@ label merchant_3:
     menu:
         naomi thinking "(What should I say?)"
         "Agree":
+            $ write_note("merchant", "Said I'd help Yujiro with the new store. Cafe Diamond could be moving in.")
             naomi happy "Alright. I'll help."
         "Set a condition":
-            $ relationship_points["merchant"] += 1
+            $ add_point("merchant")
+            $ write_note("merchant", "Said I'd help Yujiro with the new store, if he's gentler with his staff. He'll do his best.", True)
             naomi thinking "On one condition."
             show merchant surprised
             naomi troubled "From what I've observed, you're pretty harsh on your staff."
@@ -696,6 +704,7 @@ label merchant_3:
             show merchant thinkingside
             merchant "You're right, I can be pretty harsh."
             show merchant resigned
+            show screen merchant_sign
             merchant "I'll do my best."
             naomi relieved "Alright. I'll help."
     show merchant thinking
@@ -806,6 +815,7 @@ label merchant_4:
     menu:
         naomi thinking "(What should I ask him?)"
         "Is it good enough?":
+            $ write_note("merchant", "Made Yujiro a steak with soy sauce. He says it's what he asked for.")
             naomi surprised "So... is it good enough?"
             show merchant happy
             merchant "It's what I asked for."
@@ -813,6 +823,7 @@ label merchant_4:
         "Do you like it?":
             $ add_point("merchant")
             $ set_flag("merchant_asked_steak")
+            $ write_note("merchant", "Asked Yujiro if he likes the steak. He didn't answer. He took another bite.", True)
             naomi thinking "But do you like it?"
             show merchant surprised
             merchant "...Me?"
@@ -821,6 +832,7 @@ label merchant_4:
             merchant "That's not what I came to decide."
             show merchant thinkingside
             merchant "..."
+            show screen merchant_sign
             naomi surprised "(He took another bite.)"
             naomi smirk "(I'll take that as a yes.)"
     show merchant happy
@@ -937,11 +949,13 @@ label merchant_5:
             show merchant surprised
             merchant "..."
             $ add_point("merchant")
+            $ write_note("merchant", "Yujiro rarely got to go out and play as a boy. Told him all about the amusement park.", True)
             naomi surprised "Sorry, I shouldn't have asked something so personal!"
             show merchant resigned
             merchant "No, it's fine."
             merchant "I was the one who asked about your childhood first."
             show merchant frown
+            show screen merchant_sign
             merchant "Well, to answer your question."
             show merchant frownside
             merchant "Taking over the business was the priority for my father."
@@ -954,10 +968,12 @@ label merchant_5:
             merchant "Tell me about this amusement park."
             naomi relieved "Sure!"
         "Leave it":
+            $ write_note("merchant", "Told Yujiro all about the amusement park, and the Ferris wheel.")
             naomi happy "Sure!"
     naomi happy "You can get on a ride, and it will take you high into the sky, round and round, or back and forth."
     naomi relieved "I rode the Ferris wheel with my mother and she was too scared to look down from the top!"
     naomi thinking "(...When was that, again?)"
+    $ write_memory("I rode a Ferris wheel with my mother. She was too scared to look down. When was that?")
     show merchant happy
     merchant "Perfect."
     show merchant thinking
@@ -1026,6 +1042,7 @@ label merchant_5:
         pause 0.1
         "merchant resigned"
     show merchant glitched3
+    $ write_memory("'...Good work.' Someone else used to say it just like that.")
     naomi surprised "..."
     naomi relieved "You too."
     $ guy_display = False
@@ -1081,6 +1098,7 @@ label merchant_6:
     menu:
         naomi troubled "(He's planning to work on it alone?)"
         "Trust him to finish":
+            $ write_note("merchant", "Yujiro has to redo the proposal by tomorrow. Left him to it.")
             naomi relieved "Alright, I trust you'll be able to finish it."
             show merchant thinking
             merchant "Of course, I'll get it done."
@@ -1104,10 +1122,14 @@ label merchant_6:
             merchant "..."
             $ add_point("merchant")
             $ set_flag("merchant_stayed_late")
+            $ write_note("merchant", "Stayed late at the office to redo the proposal with Yujiro. He said he could manage.", True)
             show merchant resigned
+            show screen merchant_sign
             merchant "Alright, I got it."
             show merchant happy
             merchant "Let's get started."
+            # Gone before the papers, even if the player taps quickly
+            hide screen merchant_sign
             window hide
             show paperstack:
                 xpos 0.4 ypos 0.5 zpos 0 zoom 0.5
@@ -1261,6 +1283,7 @@ label merchant_6:
             with dissolve
             pause
             hide text with Fade(1.0, 1.0, 1.0)
+            $ write_memory("Dreamt of a glowing screen, with rows and rows of numbers. Someone told me to go home, but I wanted to stay. It smelled of cedarwood.")
             $ day_display = True
 
             $ totaldays -= 1
@@ -1394,6 +1417,7 @@ label merchant_7:
             "merchant scowlside"
         show merchant glitched
         naomi surprised "..."
+        $ write_memory("Yujiro thanked me for staying back with him. The same words. The same voice?")
         show merchant frown
         naomi relieved "You can rely on me."
         naomi happy "Let's keep working hard together."
@@ -1446,6 +1470,7 @@ label merchant_8:
         naomi troubled "(What should I do?)"
         "Step in":
             $ merchant_setback = "stepped_in"
+            $ write_note("merchant", "Yujiro was shouting at his staff again. Told him to stop, in front of her.")
             naomi angry "Yujiro, stop!"
             show bg office:
                 linear 2.0 xalign 0.8 yalign 0.0 zoom 1.3
@@ -1483,6 +1508,7 @@ label merchant_8:
         "Wait":
             $ merchant_setback = "private"
             $ add_point("merchant")
+            $ write_note("merchant", "Yujiro was shouting at his staff again. Waited until she'd left to tell him it was too much.", True)
             naomi troubled "(Not now. Not in front of her.)"
             show merchant resigned:
                 xalign 0.65 yalign 0.23 zoom 0.3
@@ -1504,6 +1530,7 @@ label merchant_8:
             naomi troubled "But that was too much."
             show merchant resigned
             merchant "..."
+            show screen merchant_sign
             merchant "I know."
     $ guy_display = True
     naomi troubled "What happened?"
@@ -1632,15 +1659,18 @@ label merchant_9:
     menu:
         naomi troubled "(He did say that...)"
         "I wanted to help":
+            $ write_note("merchant", "Showed Yujiro every steak we've sold. Told him I just wanted to help.")
             naomi troubled "I just wanted to help."
             show merchant resigned
             merchant "...I know."
         "It's my cafe too":
             $ add_point("merchant")
+            $ write_note("merchant", "Showed Yujiro every steak we've sold. Told him it's my cafe too.", True)
             naomi angry "It's my cafe too."
             show merchant surprised
             merchant "..."
             show merchant resigned
+            show screen merchant_sign
             merchant "...It is."
 
     # Why numbers aren't enough
@@ -1735,14 +1765,17 @@ label merchant_10:
     menu:
         naomi thinking "(How do I convince him?)"
         "Show him the tally":
+            $ write_note("merchant", "Yujiro brought the president to the cafe. Showed him our numbers. He has people for that.")
             naomi happy "These are our numbers, sir."
             father "I have people for numbers."
             naomi pain "(That didn't work...)"
         "Let him look around":
             $ add_point("merchant")
+            $ write_note("merchant", "Yujiro brought the president to the cafe. Let him see it for himself.", True)
             naomi relieved "Take your time, sir."
             naomi thinking "(He should see it for himself.)"
             show merchant surprised
+            show screen merchant_sign(1090, 240)
             merchant "..."
 
     window hide
@@ -2061,6 +2094,7 @@ label merchant_dance:
     menu:
         naomi blush "(He wanted to...)"
         "Could have said so":
+            $ write_note("merchant", "Told Yujiro he could have just said he wanted me to come. He'll do that next time.")
             naomi relieved "You could have just said so."
             show merchant surprised_suit:
                 zoom 1.1
@@ -2071,6 +2105,7 @@ label merchant_dance:
             naomi blush "(Next time?)"
         "I wanted to come too":
             $ add_point("merchant")
+            $ write_note("merchant", "Told Yujiro I wanted to come to the dance hall too. Not for Mr Endo.", True)
             naomi blush "I wanted to come too."
             show merchant surprised_suit:
                 zoom 1.1
@@ -2079,6 +2114,7 @@ label merchant_dance:
             merchant "..."
             show merchant smile_suit:
                 zoom 1.1
+            show screen merchant_sign(1090, 120)
             merchant "...Good."
 
     if naomi_dress == "dress_flapper":
@@ -2182,6 +2218,7 @@ label merchant_dance:
             stop music fadeout 3
             hide merchant
             $ merchant_dream = True
+            $ write_memory("'From now on, stay by my side.' Something was ringing. Did I ever answer him?")
             $ set_flag("merchant_will_ask")
         else:
             hide merchant_cutscene_2

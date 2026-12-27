@@ -112,7 +112,7 @@ screen say(who, what):
 
         # Skip button. It lines up with the start of the dialogue, away from the
         # right side of the screen where players tap to continue.
-        textbutton _("▸▸▸") text_size 40 action Skip() xpos gui.dialogue_xpos yalign 1.0 yoffset -14
+        textbutton _("Skip") text_size 34 text_font gui.text_font text_selected_color "#990000" action Skip() xpos gui.dialogue_xpos yalign 1.0 yoffset -14
 
     ## If there's a side image, display it above the text. Do not display on the
     ## phone variant - there's no room.
@@ -313,6 +313,17 @@ screen bedroom():
         hover im.MatrixColor(im.Scale("images/bedroom/bedroom_bed.png",1200,494),im.matrix.brightness(0.2))
         action [Function(mark_explored, "bed"), Jump("end_day")]
 
+    # The little red book by the flowers is Naomi's notebook. It can be opened
+    # once she has written something. A "!" bounces on it when there is a new line.
+    if notebook_pages():
+        button:
+            area (1600, 400, 220, 195)
+            background None
+            action [Function(mark_explored, "notebook"), Function(open_notebook), Show("notebook")]
+        use name_tag(_("Notebook"), 1710, 435, "notebook", pulse=False)
+        if notebook_unread:
+            use new_mark(1722, 515)
+
     use name_tag(_("Dresser"), 1370, 640, "dresser")
     use name_tag(_("Bed: end the day"), 560, 860, "bed", pulse=False)
 
@@ -446,26 +457,28 @@ init python:
 
 default day_display = True
 
-## The button that opens the menu. Used by DayDisplay.
+## The button that opens the menu. Used by DayDisplay. Its "Menu" name tag
+## disappears for good after the first tap, like the tags on the other screens.
 screen menu_button():
-    use menu_tab("images/menu/menu_open.png", _("Menu"), Show("ExpandMenu"))
+    use menu_tab("images/menu/menu_open.png", [Function(mark_explored, "menu"), Show("ExpandMenu")])
 
-## The tab on the money bar, with its word on the left
-screen menu_tab(icon, label, act):
+    if "menu" not in explored:
+        # Lets the player tap the name tag as well as the button
+        button:
+            area (1390, 32, 165, 90)
+            background None
+            action [Function(mark_explored, "menu"), Show("ExpandMenu")]
+        use name_tag(_("Menu"), 1467, 77, "menu")
+
+## The tab on the money bar
+screen menu_tab(icon, act):
     button:
-        xpos 1645 xanchor 1.0 ypos 32
-        ysize 90
+        xpos 1555 ypos 32
+        xysize (90, 90)
         padding (0, 0, 0, 0)
         background None
         action act
-        hbox:
-            spacing 10
-            text label:
-                yalign 0.5
-                size 30 font gui.text_font
-                color "#3b2a1a" hover_color "#990000"
-                outlines [(3, "#ffffff", 0, 0)]
-            add im.Scale(icon, 90, 90) alpha 0.8
+        add im.Scale(icon, 90, 90) alpha 0.8
 
 ## One icon with its name underneath
 screen menu_icon(icon, label, act):
@@ -481,15 +494,15 @@ screen menu_icon(icon, label, act):
             color "#3b2a1a" hover_color "#990000"
             outlines [(3, "#ffffff", 0, 0)]
 
-## Stays open until the player picks something, presses Close or taps elsewhere.
+## Stays open until the player picks something, presses the tab or taps elsewhere.
 screen ExpandMenu():
     zorder 2
     dismiss action Hide("ExpandMenu")
 
-    use menu_tab("images/menu/menu_close.png", _("Close"), Hide("ExpandMenu"))
+    use menu_tab("images/menu/menu_close.png", Hide("ExpandMenu"))
 
     fixed at expand_menu:
-        xpos 865 ypos 10
+        xpos 965 ypos 10
         xysize (580, 150)
         hbox:
             spacing 20
@@ -1696,21 +1709,39 @@ style confirm_button_text:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#skip-indicator
 
+init python:
+
+    def skip_is_on():
+        return bool(config.skipping)
+
+    def end_skip():
+        config.skipping = None
+        renpy.restart_interaction()
+
+# Shows at the top of the screen while skipping. Tapping it stops the skip.
 screen skip_indicator():
 
     zorder 100
-    style_prefix "skip"
 
-    frame:
+    if skip_is_on():
+        button:
+            xalign 0.5 ypos 24
+            padding (3, 3, 3, 3)
+            background "#fbf3dc"
+            action Function(end_skip)
 
-        hbox:
-            spacing 9
+            frame:
+                padding (28, 12, 28, 12)
+                background "#990000"
 
-            # text _("Skipping")
+                hbox:
+                    spacing 6
 
-            text "▸" at delayed_blink(0.0, 1.0) style "skip_triangle"
-            text "▸" at delayed_blink(0.2, 1.0) style "skip_triangle"
-            text "▸" at delayed_blink(0.4, 1.0) style "skip_triangle"
+                    text "▸" at delayed_blink(0.0, 1.0) style "skip_triangle" yalign 0.5
+                    text "▸" at delayed_blink(0.2, 1.0) style "skip_triangle" yalign 0.5
+                    text "▸" at delayed_blink(0.4, 1.0) style "skip_triangle" yalign 0.5
+                    null width 8
+                    text _("Skipping. Tap to stop") size 36 font gui.text_font color "#fbf3dc" yalign 0.5
 
 
 ## This transform is used to blink the arrows one after another.
@@ -1745,7 +1776,8 @@ style skip_triangle:
     ## We have to use a font that has the BLACK RIGHT-POINTING SMALL TRIANGLE
     ## glyph in it.
     font "DejaVuSans.ttf"
-    color "#990000" 
+    color "#fbf3dc"
+    size 36
 
 
 ## Notify screen ###############################################################
