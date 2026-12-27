@@ -189,6 +189,11 @@ label weekend_saturday:
     scene bg cafeleft with fade
     play music "<from 1 to 79.5>spring.mp3" loop if_changed
     naomi sleepy "It's Saturday."
+    # Said once, on the first Saturday after she knows one of these places.
+    # Not on the day of the show, when the theatre is open.
+    if (unlock_imp_th or unlock_off_bldg) and not flag("weekend_closed_seen") and not musician_show_today():
+        $ set_flag("weekend_closed_seen")
+        naomi thinking "(No rehearsals at the theatre today, and the offices are closed.)"
     if musician_show_today():
         naomi thinking "The cello performance is this afternoon."
     if merchant_event == True:

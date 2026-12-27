@@ -324,7 +324,9 @@ default pot = []   # what Naomi has put in the pot so far
 # ============================================
 # CHARACTERS
 # ============================================
-default unlocked_chars = ["musician", "doctor"]
+# Doctor's route not ready yet, so he never visits the cafe and the hospital stays closed.
+# To reopen: default unlocked_chars = ["musician", "doctor"]
+default unlocked_chars = ["musician"]
 
 default item_to_character = {
     "Pudding": "musician",
