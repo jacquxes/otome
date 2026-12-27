@@ -286,6 +286,10 @@ init python:
         change_cafe_health(CAFE_BAD_NEWS)
         store.cafe_health = min(cafe_health, CAFE_SETBACK_MAX)
 
+    def cafe_boom():
+        # Hideo stays the cellist: his fans come back and every seat fills
+        store.cafe_health = max(cafe_health, CAFE_FULL)
+
     def update_cafe_customers():
         # Called each morning and before each shift, so the number
         # of customers never changes in the middle of a scene
@@ -297,9 +301,10 @@ init python:
             store.cafe_customers = 3
 
     def fans_at_cafe():
-        # Pudding brings Hideo's fans, from musician_3 until the missed cafe night
+        # Pudding brings Hideo's fans, from musician_3 until the missed cafe night.
+        # They come back if he stays the cellist (musician_9b)
         return ("Pudding" in cafe_menu and encounters["musician"] >= 4
-            and not flag("musician_cafe_night_seen"))
+            and (not flag("musician_cafe_night_seen") or flag("musician_stays_cellist")))
 
 
 # ============================================
@@ -375,6 +380,7 @@ default cafe_encounter_triggers = {
         4: {"item": "Pudding", "condition": None},
         6: {"item": "Pudding", "condition": None},
         9: {"item": "Pudding", "condition": musician_9_condition},
+        10: {"item": "Pudding", "condition": musician_answer_given},
         11: {"item": "Pudding", "condition": musician_11_condition},
     },
     "doctor": {
@@ -504,7 +510,7 @@ init python:
 
     def musician_casual_paused():
         show_window = (flag("musician_show_seen") or musician_show_today()) and encounters["musician"] < 10
-        return show_window or musician_tower_today()
+        return show_window or musician_tower_today() or musician_answer_given()
 
     def musician_8_condition():
         # Leaves time for the show, the cafe night and the rest of the route
@@ -521,9 +527,22 @@ init python:
     def musician_9_blocked():
         encounters["musician"] += 1
 
-    def musician_9_branch():
+    def musician_last_chance_today():
+        # Naomi hasn't gone to the theatre since musician_9: Kirako passes on a message.
+        # Only asked on weekday mornings, because the theatre is closed on weekends
+        if encounters["musician"] != 10 or flag("musician_last_chance"):
+            return False
         days_since_9 = story_flags.get("musician_9_day", -9999) - totaldays
-        return "musician_9a" if days_since_9 <= 2 else "musician_9b"
+        last_theatre_day = dayofweeknumber == 5 and totaldays <= 3
+        return days_since_9 >= 3 or (last_theatre_day and days_since_9 >= 1)
+
+    def musician_answer_given():
+        # The day after Kirako's message, he has said yes to the orchestra
+        return (encounters["musician"] == 10 and flag("musician_last_chance")
+            and totaldays < story_flags.get("musician_last_chance_day", -9999))
+
+    def musician_9_branch():
+        return "musician_9b" if musician_answer_given() else "musician_9a"
 
     def musician_11_condition():
         return totaldays >= 3

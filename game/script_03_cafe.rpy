@@ -421,14 +421,23 @@ label casual_musician:
         show musician shy2
         musician "...I'll be at the theatre then."
         naomi happy "See you there!"
-    if encounters["musician"] == 11:
+    if encounters["musician"] >= 11 and flag("musician_stays_cellist"):
+        fan "Hideo-sama! Over here!"
+        show musician happy
+        musician "..."
+        naomi thinking "(He smiles at every one of them.)"
+        if encounters["musician"] == 12 and musician_event == 3:
+            show musician shy
+            musician "Don't forget about this Sunday."
+            naomi blush "I won't."
+    elif encounters["musician"] == 11:
         naomi happy "How's the song coming along?"
         show musician thinking
         musician "...It's coming along."
         naomi happy "Coming along, huh."
         show musician happy
         musician "I'll keep working at it."
-    if encounters["musician"] == 12:
+    elif encounters["musician"] == 12:
         naomi happy "How's the song coming along?"
         show musician thinking
         musician "...Could use some inspiration."

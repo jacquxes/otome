@@ -128,6 +128,10 @@ label next_morning:
             naomi thinking "We need to get ready for Hideo's performance tonight."
             naomi happy "It'll be a full house, I'm sure."
             jump musician_12
+        # He's already said yes to the orchestra, but hasn't been able to tell her
+        if encounters["musician"] == 10 and not merchant_ending:
+            call musician_9b_last_day
+            jump musician_12
         if merchant_ending == True:
             naomi thinking "(Yujiro will be at the office.)"
             jump office_bldg
@@ -154,6 +158,21 @@ label next_morning:
         return
     if musician_cafe_night_today():
         naomi happy "It's Wednesday. The cafe night's tonight!"
+    # Hideo's last chance: after today he says yes to the orchestra
+    if musician_last_chance_today():
+        $ set_flag("musician_last_chance")
+        $ story_flags["musician_last_chance_day"] = totaldays
+        show table_left zorder 2.0:
+            xalign 1.0 yalign 1.0 zoom 0.5
+        show kirako happy with moveinright
+        kirako "Hideo came by last night, dear. You'd gone up to bed."
+        naomi surprised "Did he say anything?"
+        show kirako pout
+        kirako "He asked if you'd be at the theatre today."
+        kirako "He's giving them his answer this afternoon."
+        hide kirako with moveoutright
+        hide table_left with dissolve
+        naomi thinking "(He's still waiting for me.)"
     menu:
         naomi sleepy "It's morning. What shall I do today?"        
         "Try new recipe" if kitchen_open():

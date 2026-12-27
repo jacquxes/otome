@@ -1585,7 +1585,8 @@ label musician_9:
     naomi thinking "Do you want me there?"
     show musician shy2
     musician "...Yes."
-    # musician_9a needs a theatre visit within two days, or it's musician_9b
+    # Three days later Kirako passes on a message (musician_last_chance_today).
+    # A theatre visit by the end of that day is musician_9a, after it musician_9b
     musician "Soon. Before I say yes to them instead."
     naomi happy "Then I'll be at the theatre."
     hide pudding with dissolve
@@ -1599,8 +1600,12 @@ label musician_9:
 label musician_9a:
     show musician shy2:
         xalign 0.5
-    musician "...You came."
-    naomi relieved "I said I would, didn't I?"
+    if flag("musician_last_chance"):
+        musician "...I thought you weren't coming."
+        naomi troubled "I'm late. I'm sorry."
+    else:
+        musician "...You came."
+        naomi relieved "I said I would, didn't I?"
     show musician shy
     musician "He's waiting for me."
 
@@ -1724,12 +1729,71 @@ label musician_9a:
         jump cafe_afternoon
     jump cafe_evening
 
+# ============================================
+# HE STAYS THE CELLIST
+# ============================================
+# Naomi didn't come, even after Kirako's message, so he said yes.
+# Flag: musician_stays_cellist. The route goes on to the concert, and with
+# 6 points or more to a relationship ending, but never the real-world ending.
+
+# At the theatre
 label musician_9b:
-    ticketer "Your cellist friend is back rehearsing with the orchestra."
-    naomi troubled "He is?"
-    naomi troubled "(Didn't he want to play the shamisen instead?)"
-    naomi relieved "(I guess he changed his mind then.)"
+    ticketer "Haven't you heard? Hideo's joined the orchestra for good."
+    naomi surprised "He said yes?"
+    show musician shy2 with dissolve:
+        xalign 0.5
+    musician "...You came."
+    naomi troubled "I'm late, aren't I?"
+    call musician_9b_talk
     $ encounters["musician"] += 1
+    return
+
+# At the cafe, if she never went back to the theatre
+label musician_10:
+    show cafetableright zorder 3.0
+    show musician shy2 with dissolve:
+        xalign 0.5
+    musician "...Naomi."
+    naomi troubled "I didn't come, did I?"
+    call musician_9b_talk
+    return
+
+# On the last morning, if she hasn't seen him since
+label musician_9b_last_day:
+    show musician shy2 with dissolve:
+        xalign 0.5
+    musician "...Naomi."
+    naomi troubled "I didn't come, did I?"
+    call musician_9b_talk
+    $ encounters["musician"] += 1
+    return
+
+label musician_9b_talk:
+    $ set_flag("musician_stays_cellist")
+    $ write_note("musician", "Didn't go to the theatre in time. Hideo said yes to the orchestra.")
+    show musician shy
+    musician "They needed an answer. I said yes."
+    naomi thinking "Are you happy?"
+    show musician happy
+    musician "...Yeah. They are."
+    naomi troubled "(That's not what I asked.)"
+    show musician shy
+    if totaldays == 0:
+        musician "I can play at the cafe. Tonight."
+    else:
+        musician "I can play at the cafe. On the last night of the month."
+    naomi surprised "You'd come back?"
+    show musician troubled
+    musician "I owe you a night."
+    naomi thinking "Will you play the shamisen?"
+    show musician shy2
+    musician "They'll want the cello."
+    show musician shy
+    musician "It'll help, won't it?"
+    naomi troubled "..."
+    naomi relieved "It will. Thank you, Hideo."
+    $ cafe_boom()
+    hide musician with dissolve
     return
 
 label musician_11:    
@@ -1737,6 +1801,20 @@ label musician_11:
         xalign 0.5
     show cafetableright zorder 3.0
     with dissolve
+    if flag("musician_stays_cellist"):
+        naomi happy "How's the orchestra?"
+        show musician shy
+        musician "...Loud."
+        naomi smirk "And you?"
+        show musician shy2
+        musician "..."
+        show musician shy
+        musician "Are you free this Sunday evening?"
+        naomi surprised "This Sunday?"
+        musician "There's somewhere I want to go."
+        show musician happy
+        musician "It's quiet there."
+        jump musician_11_date
     naomi happy "How's the song coming along?"
     show musician thinking
     musician "Not progressing."
@@ -1755,6 +1833,7 @@ label musician_11:
     musician "There's somewhere I want to go." 
     show musician happy
     musician "For a different perspective."
+label musician_11_date:
     musician "Will you come with me?"
     naomi happy "Sure, I'd love to."
     musician "I'll pick you up at the cafe."
@@ -1841,6 +1920,8 @@ label musician_tower:
     naomi relieved "From here, it feels like the city stretches out endlessly."
     window hide
     pause
+    if flag("musician_stays_cellist"):
+        jump musician_tower_cellist
     musician "I feel free up here."
     show musician happy:
         easein 0.5 xalign 0.5
@@ -1965,9 +2046,50 @@ label musician_tower:
     $ musician_event = False
     call screen bedroom
 
+# He stays the cellist: the shamisen stays on his back, so there's
+# no cutscene, no dizzy spell and no dream
+label musician_tower_cellist:
+    show musician happy:
+        easein 0.5 xalign 0.5
+    musician "Nobody knows me up here."
+    naomi happy "I do."
+    musician "...Yeah. You do."
+    naomi thinking "You still carry it."
+    show musician shy2
+    musician "...It's out of tune."
+    window hide
+    pause
+    if relationship_points["musician"] >= 6:
+        show musician shy
+        musician "I like it here."
+        show musician shy2
+        musician "With you."
+        naomi blush "...Me too."
+    show musician shy
+    musician "It's getting dark."
+    musician "Let's head back."
+    # Back home
+    hide bg ryounkaku
+    hide musician
+    show bg bedroom
+    with fade
+    show cat neutral with moveinbottom
+    cat "Meow."
+    naomi relieved "Hey there, I'm back home."
+    naomi thinking "He carries it everywhere. But he doesn't play it."
+    show cat eyeroll
+    cat "Meow."
+    hide cat with moveoutbottom
+    naomi troubled "(I almost asked him to.)"
+    $ musician_ending = True
+    $ musician_event = False
+    call screen bedroom
+
 label musician_12:
     $ set_flag("musician_cafe_show_seen")
     $ story_flags["musician_cafe_show_day"] = totaldays
+    if flag("musician_stays_cellist"):
+        jump musician_12_cellist
     scene bg caferight_full
     show musician shy2:
         xalign 0.85 zoom 0.6 yalign 0.6
@@ -2013,11 +2135,120 @@ label musician_12:
     naomi relieved "You wrote that yourself, didn't you."
     show musician shy
     musician "..."
-    if relationship_points["musician"] >= 4:
+    # Close enough for the real-world ending (6 of 9 points)
+    if relationship_points["musician"] >= 6:
         jump musician_ending_irl
     else:
         jump musician_ending
     return
+
+# ============================================
+# THE CONCERT, IF HE STAYS THE CELLIST
+# ============================================
+label musician_12_cellist:
+    stop music fadeout 3.0
+    scene bg caferight_full
+    show musician shy2:
+        xalign 0.85 zoom 0.6 yalign 0.6
+    show fans
+    show cafetableright zorder 2.0
+    with Fade(2.0,0.5,0.5)
+    fan "One pudding please!"
+    naomi happy "Coming right up!"
+    show kirako happy with dissolve
+    kirako "They're queueing down to the tram stop!"
+    naomi surprised "I'll need more pudding."
+    hide kirako with dissolve
+    fan "Shh! He's starting!"
+    play music "<from 246>cello.mp3" fadein 3
+    show musician troubled:
+        xalign 0.85 zoom 0.6 yalign 0.6
+    window hide
+    pause
+    naomi relieved "(He came.)"
+    naomi happy "(He's wonderful.)"
+    naomi troubled "(It isn't our song.)"
+    fan "Bravo! Hideo-sama!"
+    fan "Encore!"
+    naomi happy "Bravo, Hideo!"
+    show musician happy:
+        xalign 0.85 zoom 0.6 yalign 0.6
+    musician "Thank you for listening."
+    stop music fadeout 5.0
+
+    # After closing
+    scene bg caferight_empty
+    show cafetableright zorder 3.0
+    show musician shy:
+        xalign 0.5 zoom 1.0 yalign 0.5
+    with Fade(2.0,0.5,0.5)
+    if relationship_points["musician"] >= 6:
+        jump musician_ending_cellist
+    jump musician_ending_cellist_leaves
+
+# 6 points or more: they're together, but the song is never finished,
+# so nothing wakes her up
+label musician_ending_cellist:
+    naomi relieved "I saved you a pudding."
+    window hide
+    show pudding zorder 3.0:
+        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+        easein 1.0 ypos 0.7 zpos 0
+    pause
+    show musician happy
+    musician "..."
+    show musician shy
+    musician "I kept looking for you. While I was playing."
+    naomi blush "I was right here."
+    musician "Will you be?"
+    show musician shy2
+    musician "After tonight?"
+    naomi happy "Where else would I be?"
+    show musician happy
+    window hide
+    pause
+    naomi thinking "(He's tapping on the table.)"
+    naomi relieved "That's our song."
+    show musician shy2
+    musician "...It never got its ending."
+    naomi happy "We have time."
+    show musician happy
+    musician "...Yeah. We do."
+    naomi blush "..."
+    naomi troubled "(Why does it feel like I'm forgetting something?)"
+    jump musician_cellist_game_over
+
+# Fewer than 6 points
+label musician_ending_cellist_leaves:
+    musician "The orchestra's waiting for me."
+    naomi relieved "The usual, next time?"
+    show musician shy2
+    musician "...If I can."
+    hide musician with dissolve
+    show kirako happy with moveinleft:
+        xalign 0.5
+    kirako "We've never had a night like it!"
+    show kirako pout
+    kirako "I can't manage all this alone. Naomi dear, do stay with us!"
+    naomi happy "I'll be happy to."
+    show kirako happy
+    kirako "Lovely!"
+    hide kirako with moveoutleft
+    naomi relieved "(I found a job. And the cafe's full.)"
+    naomi troubled "(Why does it feel like I'm missing something important?)"
+    jump musician_cellist_game_over
+
+label musician_cellist_game_over:
+    $ day_display = False
+    show black1 zorder 10:
+        xalign 0.5 yalign 1.0 #full close
+    show black2 zorder 10:
+        xalign 0.5 yalign 0.0 #full close
+    show text "{color=#ffffff}Game over.{/color}" zorder 11:
+        xalign 0.5 yalign 0.5
+    with Fade(2.0,0.5,0.5)
+    pause
+    $ renpy.full_restart()
 
 label musician_ending_irl:
     naomi happy "Hideo?"
