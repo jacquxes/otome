@@ -94,11 +94,14 @@ init python:
 
     def try_recipe():
         # Returns the dish name if it unlocks, "not_yet" if the story isn't there,
-        # "known" if already unlocked, or None if nothing matches
+        # "known" if already unlocked, "sold" if the recipe was sold (recipe_sold),
+        # or None if nothing matches
         for dish, r in recipes.items():
             if sorted(pot) == sorted(r["ingredients"]):
                 if dish in unlocked_menu:
                     return "known"
+                if recipe_sold(dish):
+                    return "sold"
                 if not flag(r["needs"]):
                     return "not_yet"
                 unlocked_menu.append(dish)
@@ -109,7 +112,7 @@ init python:
 
     def ready_dishes():
         # Dishes the story has opened up but Naomi hasn't made yet
-        return [d for d, r in recipes.items() if flag(r["needs"]) and d not in unlocked_menu]
+        return [d for d, r in recipes.items() if flag(r["needs"]) and d not in unlocked_menu and not recipe_sold(d)]
 
     def kitchen_open():
         return len(ready_dishes()) > 0

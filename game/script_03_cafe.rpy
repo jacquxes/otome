@@ -181,8 +181,11 @@ label after_work_cafe:
     if fans_at_cafe() and not kirako_theatre_due and "musician" not in visiting_chars:
         call cafe_fans_visit
 
-    if flag("merchant_setback_seen") and not flag("merchant_tally_seen") and "Steak" in cafe_menu:
+    # Yujiro's route, after the offer: the tally (keep path) and hearing about Endo
+    if encounters["merchant"] == 10 and not flag("merchant_tally_seen") and "Steak" in cafe_menu and merchant_after_offer_day():
         call merchant_cafe_tally
+    if encounters["merchant"] >= 10 and not flag("merchant_endo_heard") and merchant_after_offer_day():
+        call merchant_cafe_endo
 
     if kirako_talk_due:
         # Opens with Kirako's interrupted "Thank you for your-"
@@ -437,7 +440,8 @@ label casual_musician:
         naomi happy "Coming along, huh."
         show musician happy
         musician "I'll keep working at it."
-    elif encounters["musician"] == 12:
+    # Only until the date: nothing to remind her of afterwards
+    elif encounters["musician"] == 12 and musician_event == 3:
         naomi happy "How's the song coming along?"
         show musician thinking
         musician "...Could use some inspiration."
@@ -568,14 +572,22 @@ label merchant_chat_office_hint:
     naomi surprised "(Is that why he's here?)"
     return
 
-# After his father's visit
+# After his father's visit (keep path), or after the recipe is sold
 label merchant_chat_after_visit:
-    merchant "The old man asked for your steak recipe."
-    naomi surprised "The president did?"
-    show merchant frown
-    merchant "For Ginza."
-    show merchant happy
-    merchant "I told him no."
+    if flag("merchant_sold_recipe"):
+        merchant "The dining hall in Ginza is serving your steak."
+        naomi relieved "Is it popular?"
+        show merchant frownside
+        merchant "Very."
+        show merchant resigned
+        merchant "...It's not the same."
+    else:
+        merchant "The old man asked how the café is doing."
+        naomi surprised "The president did?"
+        show merchant frown
+        merchant "He'll ask every week, until the three months are up."
+        show merchant happy
+        merchant "I told him to come and see."
     return
 
 # Before the dance
@@ -644,7 +656,10 @@ label merchant_chat_work:
     show merchant frown
     merchant "It's quieter here."
     customer "Two coffees, please!"
-    customer "And a steak!"
+    if flag("merchant_sold_recipe"):
+        customer "And a cake!"
+    else:
+        customer "And a steak!"
     naomi smirk "Is it?"
     show merchant thinkingside
     merchant "..."

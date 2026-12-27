@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 649: unmatched ')'
-    image merchant_cutscene_3 = "images/merchant/merchant_cutscene_3.png",3840,2160)
-                                                                                   ^
+File "game/script_04_merchant.rpy", line 1499: ATL statement contains two expressions in a row; is one of them a misspelled property? If not, separate them with pass.
+    xalign 0.8 ypos 2.1 zoom 1.1 zorder 2
+                                         ^
 
 Ren'Py Version: Ren'Py 8.5.0.25111603
-Thu Dec 24 18:08:37 2026
+Sun Dec 27 21:35:23 2026

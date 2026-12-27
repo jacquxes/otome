@@ -13,12 +13,20 @@ label imperial_theatre:
     else:
         if flag("musician_show_seen") and not flag("musician_cafe_night_seen"):
             # Between the show and the cafe night
+            # No cello: he's in the conductor's office
+            stop music fadeout 3.0
             show fans_less with dissolve
             if flag("musician_poster_cellist"):
-                fan "He's playing at the Cafe Diamond on Wednesday!"
+                if dayofweeknumber == 3:
+                    fan "He's playing at the Cafe Diamond tonight!"
+                else:
+                    fan "He's playing at the Cafe Diamond on Wednesday!"
                 naomi happy "(They're all coming!)"
             else:
-                fan "There's music at the Cafe Diamond on Wednesday, isn't there?"
+                if dayofweeknumber == 3:
+                    fan "There's music at the Cafe Diamond tonight, isn't there?"
+                else:
+                    fan "There's music at the Cafe Diamond on Wednesday, isn't there?"
                 naomi happy "Yes! Come and listen!"
             fan "I haven't seen Hideo-sama today, though."
             fan "He's been in the conductor's office all morning."
@@ -35,7 +43,11 @@ label imperial_theatre:
                 show musician shy2
                 musician "...It's nothing."
                 show musician shy
-                musician "Naomi. About Wednesday."
+                if dayofweeknumber == 3:
+                    $ set_flag("musician_said_tonight")
+                    musician "Naomi. About tonight."
+                else:
+                    musician "Naomi. About Wednesday."
                 naomi happy "Everyone's coming! Kirako's polished every spoon in the cafe."
                 show musician shy2
                 musician "..."
@@ -58,6 +70,8 @@ label imperial_theatre:
             else:
                 $ set_flag("musician_missing_seen")
                 fan "Where's Hideo-sama? They've started without him!"
+                if flag("musician_poster_cellist"):
+                    fan "He never came on Wednesday, either."
                 hide fans_less with dissolve
                 # Up the stairs, as in musician_5
                 show bg imperial theatre:
@@ -65,7 +79,7 @@ label imperial_theatre:
                 pause 2.0
                 naomi troubled "(No song today.)"
                 show stranger with dissolve:
-                    xalign 0.5 ypos 0.05 zoom 0.85
+                    xalign 0.5 ypos 0.05 zoom 1.0
                 stranger "Are you lost, miss?"
                 naomi surprised "Oh! I'm sorry. I'm a friend of Hideo's."
                 stranger "Ah. You must be from the cafe he talks about."
@@ -93,24 +107,40 @@ label imperial_theatre:
                 hide fans_less with dissolve
                 naomi thinking "(I might have better luck catching him at the cafe.)"
             if 3 < encounters["musician"] <= 4:
+                # No cello: he's just left
+                stop music fadeout 3.0
                 show fans_less
-                fan "Someone said she saw Hideo leave the building."
-                naomi thinking "(I missed him. He might come by the cafe for pudding.)"
-                naomi happy "Hideo's favourite pudding, come get yours!"
-                fan "Is this from the rumoured cafe?"
-                naomi happy "Yes, the Cafe Diamond in Asakusa!"
-                naomi happy "This is his favourite pudding."
-                fan "I'll have one pudding, please!"
-                naomi thinking "(The pudding is popular, and Hideo even more so!)"
-                fan "Oh, the same flavor as Hideo-sama!"
-                fan "I'll have a pudding too, please!"
-                naomi troubled "I'm sorry, we are out of pudding."
-                naomi happy "But there's more at the cafe, in Asakusa!"
+                fan "We just missed Hideo-sama! He's already left."
+                naomi thinking "(So did I. He might come by the cafe for pudding.)"
+                fan "Do you have any more of that pudding?"
+                naomi happy "There's plenty at the cafe, in Asakusa!"
                 fan "Maybe Hideo-sama will be there. Let's go!"
+                hide fans_less with dissolve
                 naomi relieved "(Kirako will be glad.)"
             if 4 < encounters["musician"] <= 10:
                 call song_session
-            if encounters["musician"] > 10:
+            if encounters["musician"] > 10 and not flag("musician_stays_cellist"):
+                # He's left the orchestra (musician_9a). The cello is the new cellist
+                show fans_less
+                if flag("musician_shamisen_told"):
+                    fan "The shamisen... When was that, again?"
+                    naomi happy "In [totaldays] days!"
+                    hide fans_less with dissolve
+                    naomi relieved "(She wrote it down.)"
+                else:
+                    $ set_flag("musician_shamisen_told")
+                    fan "The new cellist's good."
+                    fan "He isn't Hideo-sama, though."
+                    naomi troubled "(They miss him.)"
+                    fan "...What's he doing now?"
+                    naomi relieved "He's playing at the Cafe Diamond, on the last night of the month."
+                    fan "The cello?"
+                    naomi happy "The shamisen."
+                    fan "...The shamisen?"
+                    hide fans_less with dissolve
+                    naomi thinking "(Maybe one of them will come.)"
+            elif encounters["musician"] > 10:
+                # He stays the cellist (musician_9b)
                 show fans_less
                 naomi happy "Pudding from the Cafe Diamond! It's Hideo's favorite pudding."
                 fan "Did you hear? Hideo-sama will be playing at the Cafe Diamond."
@@ -203,7 +233,7 @@ label song_session_spoon:
 
 label song_session_called:
     # play music "shamisen.mp3"
-    naomi relieved "(There's the song. He's nearly got it.)"
+    naomi relieved "(There's the song.)"
     show musician thinking with dissolve:
         xalign 0.5
     musician "And then it goes..."
@@ -211,7 +241,7 @@ label song_session_called:
     show musician shy2
     naomi troubled "(He stopped straight away.)"
     musician "I should go."
-    naomi troubled "You were nearly there."
+    naomi troubled "You hadn't finished."
     show musician shy
     musician "...I know."
     return
@@ -1440,14 +1470,14 @@ label musician_cafe_night:
     if flag("musician_poster_cellist"):
         naomi troubled "(I should take the poster down.)"
         naomi surprised "(There's something tucked under it. A napkin?)"
-        naomi pain "(It's our song.)"
+        naomi troubled "(It's our song.)"
         if flag("musician_high_note"):
             naomi troubled "(He's crossed out the ending.)"
         else:
             naomi troubled "(The last line's still empty.)"
-        naomi pain "(He came as far as the door.)"
+        naomi thinking "(He came as far as the door.)"
         naomi troubled "('If it helps.')"
-        naomi pain "(...He never said he wanted to.)"
+        naomi thinking "(...He never said he wanted to.)"
     else:
         # He'd said yes to the conductor for the same night
         show stranger zorder 1 with dissolve:
@@ -1459,14 +1489,16 @@ label musician_cafe_night:
         hide stranger with dissolve
         naomi pain "(Hideo.)"
         if flag("musician_before_night_seen"):
-            naomi thinking "('About Wednesday.')"
+            if flag("musician_said_tonight"):
+                naomi thinking "('About tonight.')"
+            else:
+                naomi thinking "('About Wednesday.')"
             naomi troubled "(He was trying to tell me.)"
         else:
             naomi troubled "(He could have told me.)"
         naomi thinking "(He couldn't say no to them.)"
         naomi troubled "(...He couldn't say no to me, either.)"
     hide pudding with dissolve
-    naomi troubled "(He didn't even get his pudding.)"
     $ set_flag("musician_cafe_night_seen")
     $ cafe_setback()
     return
@@ -1611,13 +1643,18 @@ label musician_9a:
         naomi relieved "I said I would, didn't I?"
     show musician shy
     musician "He's waiting for me."
+    hide musician with dissolve
+    stop music fadeout 3.0
 
+    # Up the stairs, as in musician_5
+    show bg imperial theatre:
+        xalign 0.0 yalign 0.0 zoom 2.0
     # The conductor
+    show stranger:
+        xpos 0.2 ypos 0.05 zoom 1.0
     show musician shy:
         xalign 0.2
-    show stranger:
-        xalign 0.8 ypos 0.05 zoom 0.85
-    with dissolve
+    with Fade(1.0,1.0,1.0)
     if not flag("musician_missing_seen"):
         naomi thinking "(So this is the conductor.)"
     conductor "Half a year ago, you could barely hold the bow."
@@ -1655,19 +1692,28 @@ label musician_9a:
     show musician shy
     musician "I know."
     conductor "Then I'm sorry to lose you, Hideo."
-    hide stranger with dissolve
 
-    # What it costs him
-    show fans_less zorder 2 with dissolve
+    # Back down to the fans: what it costs him
+    hide stranger
+    hide musician
+    show bg imperial theatre:
+        xalign 0.5 yalign 0.5 zoom 1.0
+    show fans_less
+    show fans
+    show musician shy:
+        xalign 0.5
+    with Fade(1.0,1.0,1.0)
     fan "Is it true? You're leaving?"
     fan "No more cello?"
     show musician shy2
     musician "...I'm sorry."
     fan "But we came all this way..."
+    hide fans with dissolve
+    pause 2.0
     hide fans_less with dissolve
     naomi troubled "(They're leaving.)"
     show musician shy:
-        xalign 0.5
+        xalign 0.5 zoom 1.0
     musician "My hands won't stop shaking."
     naomi relieved "You said no."
     show musician happy
@@ -1676,6 +1722,7 @@ label musician_9a:
     # Back at the cafe
     $ encounters["musician"] += 1
     $ set_flag("pre_musician_event_2")
+    play music "<from 1 to 79.5>spring.mp3" fadein 3 loop
     scene bg caferight
     show cafetableright zorder 3.0
     show musician shy:
@@ -1849,7 +1896,7 @@ label musician_11_date:
     hide musician with dissolve
     $ musician_event = 3
     $ mark_calendar("hideo_date", next_date(7))
-    $ encounters["musician"] += 1
+    # check_cafe_visits has already raised the count (to 12)
     return
 
 label musician_tower:

@@ -57,6 +57,8 @@ label kitchen:
         naomi thinking "It's good... but it's not what the café needs."
     elif result == "known":
         naomi "We already serve this."
+    elif result == "sold":
+        naomi troubled "(This recipe belongs to Fujiya now.)"
     elif result:
         show kitchen_bowl at bowl_spot
         call expression "cooking_" + result.lower()

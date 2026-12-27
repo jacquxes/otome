@@ -267,6 +267,7 @@ define CAFE_SHIFT = 3           # Naomi works a shift
 define CAFE_NEW_DISH = 10       # a new dish goes on the menu
 define CAFE_GOOD_NEWS = 10      # the story brings in customers
 define CAFE_BAD_NEWS = -20      # the story drives customers away
+define CAFE_COPIED = -10        # Fujiya copies the steak (Yujiro's keep path)
 define CAFE_SETBACK_MAX = 25    # most the health can be after the missed cafe night
 
 init -10 python:
@@ -591,16 +592,26 @@ init python:
 
 default merchant_task_bag = []
 default merchant_chat_bag = []
-default merchant_setback = None
+default merchant_offer_asked = False   # merchant_8: asked why he looked like that
+
+# Naomi's share of the 3,000 yen for the steak recipe (sell path).
+# The rest goes to the café. See claude/prices-review.md
+define MERCHANT_RECIPE_SHARE = 200
 
 # Condition functions for merchant encounters
 init python:
 
     def next_merchant_task():
-        if not merchant_task_bag:
-            merchant_task_bag.extend(merchant_office_tasks)
-            renpy.random.shuffle(merchant_task_bag)
-        return merchant_task_bag.pop()
+        # After the recipe is sold, the café isn't moving in, so its tasks are skipped
+        sold = flag("merchant_sold_recipe")
+        while True:
+            if not merchant_task_bag:
+                merchant_task_bag.extend([t for t in merchant_office_tasks
+                    if not (sold and t in merchant_cafe_tasks)])
+                renpy.random.shuffle(merchant_task_bag)
+            task = merchant_task_bag.pop()
+            if not (sold and task in merchant_cafe_tasks):
+                return task
 
     # Yujiro's casual cafe chats, shuffled so they don't repeat until all are seen
     def next_merchant_chat():
@@ -622,18 +633,31 @@ init python:
         return story_flags.get("merchant_6_day", -9999) - totaldays >= 1
 
     def merchant_casual_paused():
-        # From the setback until the president's visit in merchant_10
+        # From the president tasting the steak (merchant_8) until the offer (merchant_9),
+        # and on the keep path until his visit (merchant_10)
         return encounters["merchant"] in (9, 10)
 
     def merchant_9_condition():
-        # After the tally, on a later day
-        if not flag("merchant_tally_seen"):
-            return False
-        return story_flags.get("merchant_tally_day", -9999) - totaldays >= 1
+        # The offer: a later day than the president tasting the steak (merchant_8)
+        return story_flags.get("merchant_8_day", -9999) - totaldays >= 1
+
+    def merchant_after_offer_day():
+        # A later day than the offer (merchant_9)
+        return story_flags.get("merchant_9_day", -9999) - totaldays >= 1
 
     def merchant_10_condition():
-        # The president visits on a later day than merchant_9
-        return story_flags.get("merchant_9_day", -9999) - totaldays >= 1
+        # Keep path only: after Naomi's tally, on a later day than merchant_9
+        if flag("merchant_sold_recipe") or not flag("merchant_tally_seen"):
+            return False
+        return merchant_after_offer_day()
+
+    def merchant_11_condition():
+        # Naomi has heard about Endo at the café
+        return flag("merchant_endo_heard")
+
+    def recipe_sold(dish):
+        # Dishes that belong to someone else now (Yujiro's sell path)
+        return dish == "Steak" and flag("merchant_sold_recipe")
 
     merchant_encounter_table = {
         3: {"label": "merchant_3"},
@@ -641,7 +665,7 @@ init python:
         6: {"condition": merchant_6_condition, "label": "merchant_6"},
         7: {"condition": merchant_7_condition, "label": "merchant_7"},
         8: {"label": "merchant_8"},
-        11: {"label": "merchant_11"},
+        11: {"condition": merchant_11_condition, "label": "merchant_11"},
     }
 
     def get_merchant_action():
@@ -659,6 +683,14 @@ init python:
         "office_task_prices",
         "office_task_hours",
         "office_task_roof",
+    ]
+
+    # Tasks about the café moving into the store (skipped on the sell path)
+    merchant_cafe_tasks = [
+        "office_task_floor",
+        "office_task_tableware",
+        "office_task_prices",
+        "office_task_hours",
     ]
 
 # ============================================

@@ -13,7 +13,7 @@ default new_places = []
 
 # Which map each place is on, so the right sign gets the tag
 define GINZA_PLACES = ["dept", "theatre", "office", "hospital"]
-define ASAKUSA_PLACES = ["shrine"]
+define ASAKUSA_PLACES = ["shrine", "cafe"]
 
 init python:
 
@@ -30,9 +30,20 @@ init python:
                 new_places.append(key)
         renpy.show_screen("place_notice", ["Asakusa Shrine", "Department Store, Ginza"])
 
+    def announce_recipe():
+        # Call when the story opens "Try new recipe", after the dish's flag is set
+        renpy.show_screen("place_notice", ["Cafe Diamond, Asakusa"], title="New recipe to try")
+
+    def has_tag(key):
+        # The cafe is tagged while "Try new recipe" is open, so its tag stays
+        # until the dish is made. Other places are tagged until they're visited.
+        if key == "cafe":
+            return kitchen_open()
+        return key in new_places
+
     def any_new(places):
         # True if any place in the list still has its tag
-        return any(key in new_places for key in places)
+        return any(has_tag(key) for key in places)
 
     def visit_place(key):
         # Remove the tag. Call at the start of the place's label.
@@ -50,7 +61,8 @@ transform notice_slide:
         linear 0.4 alpha 0.0
 
 # names is a list, so one card can announce several places.
-screen place_notice(names):
+# title replaces the usual first line, e.g. for a new recipe.
+screen place_notice(names, title=None):
     zorder 3
 
     frame at notice_slide:
@@ -64,7 +76,7 @@ screen place_notice(names):
         vbox:
             xpos 107 yalign 0.5
             spacing 4
-            text (_("New place on your map") if len(names) == 1 else _("New places on your map")) size 26 font gui.text_font color "#3b2a1a"
+            text (title or (_("New place on your map") if len(names) == 1 else _("New places on your map"))) size 26 font gui.text_font color "#3b2a1a"
             for name in names:
                 text name size 28 font gui.text_font color "#990000"
 
@@ -80,7 +92,7 @@ transform new_bounce:
         pause 0.3
 
 screen new_tag(key, x, y, size=90):
-    if key in new_places:
+    if has_tag(key):
         add im.Scale("gui/map/new_tag.png", size, size) at new_bounce:
             xpos x ypos y
 
@@ -293,6 +305,7 @@ screen asakusa_large():
 
             # "New" tags
             use new_tag("shrine", 3060, 300, 180)
+            use new_tag("cafe", 1950, 1744, 180)
 
     if jp_lang == True:
         image im.Scale("gui/map/asakusa_frame_jp.png", 1920, 1080)
@@ -347,6 +360,7 @@ screen asakusa_small():
 
     # "New" tags
     use new_tag("shrine", 1530, 150)
+    use new_tag("cafe", 975, 872)
 
     # Button to navigate to Ginza map
     use map_sign("ginza", "To\nGinza", "ginza_small", 0.0, 59, pulse=(not ginza_visited or any_new(GINZA_PLACES)), new=any_new(GINZA_PLACES))

@@ -27,7 +27,7 @@ screen merchant_sign(x=1290, y=250):
 ##   $ write_memory("What came back to her.")         -> a line on her own page
 ##
 ## Her own page is about the real world. She doesn't know that yet, so its lines
-## only wonder. Its photo is what she sees when she wakes, and it gets clearer.
+## only wonder. Its photo is the cat from the opening, and it gets clearer.
 
 default notebook = {"musician": [], "merchant": []}
 default notebook_memories = []
@@ -78,9 +78,9 @@ init python:
     def open_notebook():
         turn_to_page(notebook_page)
 
-    # How blurred her photo is. It never gets fully clear.
+    # How blurred her photo is. It's fully clear after 10 memories.
     def notebook_blur():
-        return max(6, 30 - 3 * len(notebook_memories))
+        return max(0, 30 - 3 * len(notebook_memories))
 
     def notebook_marks(char):
         return len([n for n in notebook[char] if n[1]])
@@ -142,7 +142,7 @@ screen notebook():
                 xpos 15 ypos 15 xysize (400, 400)
                 at transform:
                     crop (0, 0, 400, 400)
-                add Transform("bg irl", crop=(0, 0, 1080, 1080), xysize=(400, 400)):
+                add Transform("bg opening 1", crop=(545, 110, 880, 880), xysize=(400, 400)):
                     at transform:
                         blur notebook_blur()
         else:

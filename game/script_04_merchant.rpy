@@ -236,26 +236,18 @@ label merchant_office_unavailable:
         staff "Oh, miss. Good morning."
         staff "I'm afraid the director isn't seeing anyone today."
         naomi troubled "Is he alright?"
-        staff "He's been working on the cost reports day and night."
-        if merchant_setback == "stepped_in":
-            staff "Thank you for speaking up for me the other day."
-            staff "But please don't be too hard on him. He's under a lot of pressure."
-            naomi troubled "(I only made things worse...)"
+        staff "He's been in with the president every day this week."
+        staff "Whatever it is, he hasn't said a word about it."
+        if merchant_offer_asked:
+            naomi troubled "(The offer...)"
         else:
-            staff "He apologised to me, the day after."
-            naomi surprised "He apologised?"
-            staff "He's been different, since you started coming here."
-            naomi relieved "(Yujiro...)"
+            naomi troubled "(The president liked the steak. So why...)"
     else:
         staff "I'm sorry, miss. The director still isn't available to meet."
         naomi troubled "I see..."
 
-    if not flag("merchant_tally_seen"):
-        naomi thinking "(Cost reports... If I could show him the café is worth keeping...)"
-        naomi thinking "(I should count how many people come in for the steak.)"
-    else:
-        naomi thinking "(I'll have to wait for him to come by the café.)"
-        naomi thinking "(If the steak's on the menu, he might.)"
+    naomi thinking "(He said he'd come by the café.)"
+    naomi thinking "(If the steak's on the menu, he might.)"
     hide staff with dissolve
     return
 
@@ -730,6 +722,7 @@ label merchant_3:
     merchant "Good."
     hide merchant with dissolve
     naomi troubled "A dish for both foreign and local guests."
+    $ announce_recipe()
     naomi thinking "I'll need to borrow the kitchen back at the cafe."
     return
 
@@ -1326,6 +1319,11 @@ label merchant_7:
         naomi troubled "Next time, let me help."
         show merchant thinkingside
         merchant "...Hm."
+        show merchant thinking
+        merchant "Then help with this."
+        merchant "The president wants to taste the steak himself."
+        merchant "Bring one the next time you come."
+        naomi happy "Leave it to me!"
         $ guy_display = False
         window hide
         hide merchant
@@ -1433,6 +1431,13 @@ label merchant_7:
         merchant "It can wait."
         merchant "Your rest comes first."
         naomi surprised "(Rest before work? Him?)"
+        show merchant thinking
+        merchant "One more thing."
+        merchant "The president wants to taste the steak himself."
+        merchant "Bring one the next time you come."
+        naomi surprised "Your father? Tasting my steak?"
+        show merchant frownside
+        merchant "...Don't burn it."
         naomi happy "Alright. I'll see you soon."
         show merchant frownside
         merchant "Hm."
@@ -1449,118 +1454,100 @@ label merchant_7:
         naomi blush "(I can still smell the cedarwood...)"
         return
 
-# Setback: the president wants costs cut
+# The president tastes the steak
 label merchant_8:
     $ encounters["merchant"] += 1
-    show merchant scowlside:
+    $ story_flags["merchant_8_day"] = totaldays
+    show merchant thinking:
         xalign 0.65 yalign 0.23 zoom 0.3
-    show staff cry:
-        xalign 0.75 yalign 0.28 zoom 0.3
     show office_table:
         xalign 0.8 yalign 1.0 zoom 0.5
-    merchant "Wrong. All of it."
-    staff "I'm sorry, sir. I checked the figures twice..."
-    show merchant scowlfront:
+    naomi happy "Good morning!"
+    show merchant frown:
         xalign 0.65 yalign 0.23 zoom 0.3
-    merchant "Then check them a third time!"
-    naomi surprised "(Yujiro...?)"
-    naomi troubled "(I haven't seen him like this since that day at the store.)"
+    merchant "You brought it?"
+    show bg office:
+        linear 2.0 xalign 0.8 yalign 0.0 zoom 2.0
+    show office_table:
+        linear 2.0 xalign 0.8 ypos 2.1 zoom 1.1
+    show merchant frown:
+        linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
+    $ guy_display = True
+    naomi happy "One steak, as ordered."
+    show merchant thinking
+    merchant "...Still warm."
+    show merchant frownside
+    merchant "Wait here."
+    $ guy_display = False
+    hide merchant
+    with dissolve
+    naomi thinking "(I hope he likes it...)"
+    window hide
+    show time:
+        xalign 0.5 yalign 0.5
+        ease 1.0 rotate 45
+        ease 1.0 rotate -45
+        ease 1.0 rotate 0
+    pause 3.0
+    hide time
+    naomi troubled "(It's been a while.)"
+
+    # He comes back
+    show merchant frown:
+        xalign 0.5 yalign 0.5 zoom 1.0
+    show office_table zorder 2:
+        xalign 0.8 ypos 2.1 zoom 1.1
+    with dissolve
+    $ guy_display = True
+    naomi happy "Well? What did he say?"
+    merchant "..."
+    show merchant thinkingside
+    merchant "He finished it."
+    naomi surprised "All of it?"
+    merchant "...All of it."
+    show merchant resigned
+    merchant "He said it was very good."
+    merchant "...Very good."
+    naomi thinking "(He's not looking at me.)"
 
     menu:
-        naomi troubled "(What should I do?)"
-        "Step in":
-            $ merchant_setback = "stepped_in"
-            $ write_note("merchant", "Yujiro was shouting at his staff again. Told him to stop, in front of her.")
-            naomi angry "Yujiro, stop!"
-            show bg office:
-                linear 2.0 xalign 0.8 yalign 0.0 zoom 1.3
-            show office_table:
-                linear 2.0 xalign 0.8 ypos 1.3 zoom 0.7
-            show merchant surprised:
-                linear 2.0 xalign 0.55 yalign 0.15 zoom 0.5
-            show staff cry:
-                linear 2.0 xalign 0.75 yalign 0.25 zoom 0.5
+        naomi thinking "(What should I say?)"
+        "That's wonderful!":
+            $ merchant_offer_asked = False
+            $ write_note("merchant", "Took a steak to the president. He finished all of it. Told Yujiro that was wonderful.")
+            naomi happy "That's wonderful! Then the café is safe?"
+            show merchant surprised
             merchant "..."
-            show staff happy:
-                xalign 0.75 yalign 0.25 zoom 0.5
-            staff "Miss, it's alright..."
-            naomi angry "It's not alright. You don't have to shout at her."
-            show merchant scowlfront:
-                xalign 0.55 yalign 0.15 zoom 0.5
-            merchant "This doesn't concern you."
-            show merchant frownside:
-                xalign 0.55 yalign 0.15 zoom 0.5
-            merchant "You may go."
-            show staff cry:
-                xalign 0.75 yalign 0.25 zoom 0.5
-            staff "Y-yes, sir."
-            show staff cry:
-                xzoom -1.0
-                linear 1.0 xalign 1.0
-                easeout 2.0 xpos 1.4 ypos 0.4 zoom 1.0
-            naomi pain "(He's never spoken to me like that...)"
-            show bg office:
-                linear 2.0 xalign 0.8 yalign 0.0 zoom 2.0
-            show office_table:
-                linear 2.0 xalign 0.8 ypos 2.1 zoom 1.1
-            show merchant frown:
-                linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
-        "Wait":
-            $ merchant_setback = "private"
-            $ add_point("merchant")
-            $ write_note("merchant", "Yujiro was shouting at his staff again. Waited until she'd left to tell him it was too much.", True)
-            naomi troubled "(Not now. Not in front of her.)"
-            show merchant resigned:
-                xalign 0.65 yalign 0.23 zoom 0.3
-            merchant "...Redo it by tomorrow."
-            staff "Yes, sir."
-            show staff cry:
-                xzoom -1.0
-                linear 0.75 xalign 0.85
-                easeout 2.0 xpos 1.3 ypos 0.2 zoom 1.0
-            naomi troubled "Yujiro."
-            show bg office:
-                linear 2.0 xalign 0.8 yalign 0.0 zoom 2.0
-            show office_table:
-                linear 2.0 xalign 0.8 ypos 2.1 zoom 1.1
-            show merchant frown:
-                linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
-            merchant "..."
-            naomi thinking "I didn't want to say this in front of her."
-            naomi troubled "But that was too much."
             show merchant resigned
+            merchant "...I'll come by the café. Soon."
+            naomi happy "I'll save you a steak!"
+            show merchant frownside
             merchant "..."
+            naomi thinking "(He didn't smile.)"
+        "Is there something else?":
+            $ merchant_offer_asked = True
+            $ add_point("merchant")
+            $ write_note("merchant", "Took a steak to the president. He finished all of it. Asked Yujiro why he looked like that.", True)
+            naomi troubled "Is there something else?"
+            show merchant surprised
             show screen merchant_sign
-            merchant "I know."
-    $ guy_display = True
-    naomi troubled "What happened?"
-    show merchant frownside
-    merchant "The president's architect looked at the plans."
-    merchant "The roof can't hold the rides."
-    show merchant resigned
-    merchant "And the station will cost twice what we planned."
-    naomi surprised "Twice?!"
-    show merchant frown
-    merchant "The president wants costs cut."
-    merchant "Starting with the café."
-    naomi surprised "..."
-    show merchant scowlside
-    merchant "Nothing has been decided."
-    show merchant frownside
-    merchant "Leave it to me."
-    naomi troubled "Let me help. I know the neighbourhood, I could-"
-    show merchant scowlfront
-    merchant "I said leave it to me."
-    naomi troubled "..."
+            merchant "..."
+            show merchant resigned
+            merchant "He made an offer."
+            naomi surprised "An offer?"
+            show merchant frownside
+            merchant "...Not here."
+            merchant "It's about your café. You should hear it there."
+            merchant "I'll come by. Soon."
+            naomi troubled "(What kind of offer...?)"
 
-    if merchant_setback == "stepped_in":
-        show merchant frownside
-        merchant "You've said enough for today."
-        naomi troubled "..."
-    else:
-        show merchant resigned
-        merchant "...I'm sorry. Not now."
-        naomi troubled "Alright."
+    # The roof
+    show merchant frown
+    merchant "One more thing."
+    merchant "His architect looked at the roof. It can't hold the rides."
+    naomi surprised "Not even the Ferris wheel?"
+    show merchant resigned
+    merchant "...One thing at a time."
 
     $ guy_display = False
     window hide
@@ -1569,20 +1556,26 @@ label merchant_8:
     show bg office:
         xalign 0.8 yalign 0.0 zoom 1.0
     with fade
-    naomi troubled "(Leave it to him...)"
-    naomi angry "(No. The café is my business too.)"
-    naomi thinking "(The steak... I need to show how many people come for it.)"
+    naomi troubled "(The president liked it. So why...)"
     $ set_flag("merchant_setback_seen")
     return
 
-# Café beat after merchant_8: Naomi gathers proof
+# Café beat, keep path only: Naomi counts the steak customers
 label merchant_cafe_tally:
     naomi thinking "(Another steak... that's twelve today.)"
-    naomi thinking "(If I can show the president how many people come for it...)"
-    customer "I came back for the steak again."
-    customer "Me too. I brought my whole office this time."
+    customer "I tried the new steak at Fujiya's dining hall in Ginza."
+    customer "And?"
+    customer "It wasn't this one. So I came back."
     naomi happy "(Thirteen. Fourteen...)"
+    naomi troubled "(Some of the regulars haven't come back, though.)"
+    naomi angry "(If the president could see these numbers...)"
+    $ change_cafe_health(CAFE_COPIED)
+    $ set_flag("merchant_tally_seen")
+    $ story_flags["merchant_tally_day"] = totaldays
+    return
 
+# Café beat after the offer, both paths: Naomi hears about Endo
+label merchant_cafe_endo:
     customer "By the way, did you hear? Endo is back in Tokyo."
     customer "Endo? The man who builds the fairground machines?"
     customer "His wooden horses move all by themselves. Light as anything, too."
@@ -1590,19 +1583,20 @@ label merchant_cafe_tally:
     customer "I always spot him at the Imperial Hotel's Saturday dance when he's in town."
     naomi thinking "(The roof that can't hold the rides...)"
     naomi angry "(If anyone could build rides for that roof, it's him.)"
-
-    $ set_flag("merchant_tally_seen")
-    $ story_flags["merchant_tally_day"] = totaldays
+    $ set_flag("merchant_endo_heard")
     return
 
-# Café: he comes back, still at odds with the president
+# Café: the president's offer for the steak recipe (the key choice)
 label merchant_9:
     $ story_flags["merchant_9_day"] = totaldays
     show cafetableright zorder 3.0
     $ guy_display = True
     show merchant frownside with dissolve:
         xalign 0.5
-    naomi surprised "(Yujiro!)"
+    if merchant_offer_asked:
+        naomi troubled "(Yujiro. He's come to tell me.)"
+    else:
+        naomi happy "(Yujiro!)"
     merchant "The steak."
     naomi relieved "...Coming right up."
     window hide
@@ -1610,80 +1604,145 @@ label merchant_9:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
     pause
-    show merchant frownside
-    merchant "..."
-
-    # Callback to merchant_8
-    if merchant_setback == "stepped_in":
-        show merchant frown
-        merchant "You were right to stop me that day."
-        naomi troubled "I shouldn't have said it in front of her."
-        show merchant frownside
-        merchant "...Perhaps. But you weren't wrong."
-    else:
-        show merchant frown
-        merchant "That day, you waited until she'd left to tell me off."
-        show merchant resigned
-        merchant "Thank you."
-        show merchant frownside
-        merchant "Just so you know, I apologised after."
-    naomi relieved "..."
-
     show merchant resigned
     merchant "..."
     naomi troubled "(He's not eating.)"
-    naomi thinking "How did it go with the president?"
-    show merchant frown
-    merchant "He wants another Ginza."
-    show merchant frownside
-    merchant "Ginza has no cafe."
-    naomi troubled "..."
+    if merchant_offer_asked:
+        naomi thinking "The offer. What is it?"
+    else:
+        naomi thinking "Is something wrong?"
+        show merchant frownside
+        merchant "The day I came back from the president."
+        merchant "I couldn't say it while you were smiling."
+        naomi surprised "Say what?"
 
-    # The tally
-    naomi thinking "Wait here."
-    window hide
-    show paperstack zorder 4.0 with moveinbottom:
-        xalign 0.8 yalign 1.0 zoom 0.5
-    pause
-    show merchant surprised
-    merchant "What's this?"
-    naomi happy "Every steak we've sold."
-    show merchant thinking
-    merchant "You counted them?"
-    naomi smirk "Like how you stood at your entrance for an afternoon."
-    show merchant thinkingside
-    merchant "..."
+    # The offer
     show merchant frown
-    merchant "I told you to leave it to me."
+    merchant "The president wants to buy the recipe."
+    naomi surprised "Buy it?"
+    show merchant frownside
+    merchant "Three thousand yen."
+    naomi surprised "Three thousand...?!"
+    naomi thinking "(That's more than most people earn in years.)"
+    show merchant frown
+    merchant "Fujiya would serve it in the dining halls. Here and in Ginza."
+    naomi troubled "And the café?"
+    show merchant resigned
+    merchant "...There would be no need for one in the store."
+    naomi pain "(So that's the catch.)"
+    show merchant frownside
+    merchant "And he wants you to stay on the project."
+    merchant "As Fujiya's adviser for Asakusa."
+    naomi surprised "Me?"
+    show merchant thinkingside
+    merchant "The station was your idea. He remembers."
+    show merchant frown
+    merchant "If you sell, the president approves the whole project."
+    merchant "If you don't, he'll reconsider whether I should be leading it."
+
+    # Kirako hears it
+    show merchant frown:
+        zoom 1.0
+        linear 0.5 xalign 0.8 zoom 1.0
+    show kirako happy with moveinleft:
+        xalign 0.2
+    kirako "Did I hear three thousand yen?"
+    naomi surprised "Kirako!"
+    show kirako wink:
+        xalign 0.2
+    kirako "Dear, that's more than I've saved in ten years."
+    naomi troubled "But we wouldn't move into the new store."
+    show kirako pout:
+        xalign 0.2
+    kirako "We never needed a store, dear. We needed to stay open."
+    show kirako wink:
+        xalign 0.2
+    kirako "And you'd still get to work with your director every day."
+    naomi blush "He's not MY director!"
+    show kirako pout:
+        xalign 0.2
+    kirako "...But it's your recipe. I won't decide for you."
+    hide kirako with moveoutleft
+    show merchant frown:
+        linear 0.5 xalign 0.5
+
+    naomi troubled "What do you think I should do?"
+    show merchant frownside
+    merchant "It's a fair price."
+    merchant "It's your decision."
+
+    naomi thinking "(If I sell, the café is safe. And I'd still work with Yujiro.)"
+    naomi troubled "(...For Fujiya.)"
+    naomi thinking "(If I refuse, there's no money. Just a chance, and his father against it.)"
+    naomi troubled "(But the deal we had.)"
+    naomi pain "(He says it's my decision... but he hasn't said what he wants.)"
 
     menu:
-        naomi troubled "(He did say that...)"
-        "I wanted to help":
-            $ write_note("merchant", "Showed Yujiro every steak we've sold. Told him I just wanted to help.")
-            naomi troubled "I just wanted to help."
-            show merchant resigned
-            merchant "...I know."
-        "It's my cafe too":
-            $ add_point("merchant")
-            $ write_note("merchant", "Showed Yujiro every steak we've sold. Told him it's my cafe too.", True)
-            naomi angry "It's my cafe too."
+        naomi thinking "(What should I do?)"
+        "Sell the recipe":
+            $ set_flag("merchant_sold_recipe")
+            $ write_note("merchant", "The president offered 3,000 yen for the steak recipe, and a place on the project. Sold it, so Yujiro's project can go ahead.")
+            naomi relieved "It's a good offer. I'll take it."
+            naomi relieved "Your project matters too."
             show merchant surprised
             merchant "..."
             show merchant resigned
+            merchant "...I'll tell the president."
+            naomi troubled "(He doesn't look relieved at all.)"
+        "Keep our deal":
+            $ add_point("merchant")
+            $ write_note("merchant", "The president offered 3,000 yen for the steak recipe. Told Yujiro we made a deal, as partners, and kept it.", True)
+            naomi angry "We made a deal."
+            naomi troubled "Is selling what you want? Or what your father wants?"
+            show merchant surprised
             show screen merchant_sign
-            merchant "...It is."
+            merchant "..."
+            show merchant resigned
+            merchant "...I gave you my word."
+            naomi relieved "Then keep it."
+            naomi relieved "And I'll keep mine."
+            show merchant frown
+            merchant "...I'll tell him."
 
-    # Why numbers aren't enough
-    naomi happy "So show him the numbers!"
-    show merchant frown
-    merchant "I've shown him numbers all week."
-    merchant "He thinks people are the same everywhere."
-    naomi smirk "So did you."
-    show merchant thinkingside
-    merchant "..."
-    merchant "Until I came here."
-    hide paperstack with dissolve
-    naomi thinking "Has he ever been here?"
+    if flag("merchant_sold_recipe"):
+        show merchant frownside
+        merchant "The money will come through the office."
+        $ guy_display = False
+        window hide
+        hide merchant
+        hide steak
+        with dissolve
+        naomi troubled "(He didn't touch his steak.)"
+        show kirako happy with moveinleft:
+            xalign 0.5
+        kirako "Wonderful! I'll start on the repairs tomorrow."
+        kirako "A new sign, new curtains..."
+        kirako "And this is yours, dear. It was your recipe."
+        $ money += MERCHANT_RECIPE_SHARE
+        naomi surprised "[MERCHANT_RECIPE_SHARE] yen?!"
+        show kirako pout
+        kirako "..."
+        kirako "Then why did you two look so glum?"
+        naomi troubled "...Did we?"
+        show kirako happy
+        kirako "Never mind, dear. It's a good deal."
+        hide kirako with moveoutleft
+        naomi troubled "(It is a good deal.)"
+        naomi pain "(So why doesn't it feel like one?)"
+        # The steak belongs to Fujiya now. Today's menu is left as it is.
+        python:
+            if "Steak" in unlocked_menu:
+                unlocked_menu.remove("Steak")
+            all_menu["Steak"] = False
+        # merchant_10 (the president's visit) is for the keep path only, so skip it
+        $ encounters["merchant"] += 1
+        return
+
+    # Keep path
+    show merchant frownside
+    merchant "He won't take it well. He'll have his cooks copy it."
+    naomi smirk "Let them try."
+    naomi thinking "Has he ever been here? The president?"
     show merchant surprised
     merchant "The old man? In Asakusa?"
 
@@ -1716,12 +1775,6 @@ label merchant_9:
         merchant "...I'll ask him."
         naomi happy "I'll save him a seat."
 
-    # Sets up Endo for merchant_11
-    naomi thinking "Oh, and about the roof. I heard-"
-    show merchant frownside
-    merchant "One thing at a time."
-    naomi relieved "One thing at a time, then."
-
     # He finally eats
     show merchant thinking
     merchant "..."
@@ -1735,9 +1788,16 @@ label merchant_9:
     hide merchant
     hide steak
     with dissolve
-    naomi relieved "(Good, he finished his steak.)"
-    naomi thinking "(The president...)"
-    naomi angry "(I'd better be ready.)"
+    show kirako pout with dissolve:
+        xalign 0.5
+    kirako "No money. And the president against him."
+    show kirako wink
+    kirako "Dear, I hope he's worth it."
+    naomi blush "It's not about him!"
+    show kirako happy
+    kirako "Of course it isn't."
+    hide kirako with dissolve
+    naomi angry "(If the president won't take Yujiro's word for it, he can take the café's.)"
     return
 
 # Café: the president visits
@@ -1812,9 +1872,13 @@ label merchant_10:
     show merchant surprised
     merchant "..."
     naomi surprised "And the café, sir?"
+    father "My cooks made this steak in Ginza. From the taste alone."
+    father "It wasn't this."
+    father "..."
     father "People don't climb four floors on an empty stomach."
-    naomi happy "(That's a yes!)"
-    father "The steak. Keep it on the menu."
+    father "Three months. If the café doesn't pay for itself by then, it goes."
+    naomi happy "(That's a yes. For now.)"
+    $ set_flag("merchant_father_approved")
     hide steak
     hide stranger
     with dissolve
@@ -1838,7 +1902,7 @@ label merchant_10:
     $ guy_display = False
     window hide
     hide merchant with dissolve
-    naomi relieved "(The café is staying.)"
+    naomi relieved "(Three months to prove it. We'll make it.)"
     return
 
 # Office: Endo and the dance invite
@@ -1848,11 +1912,15 @@ label merchant_11:
         xalign 0.65 yalign 0.23 zoom 0.3
     show office_table:
         xalign 0.8 yalign 1.0 zoom 0.5
-    with dissolve
     naomi happy "Good morning!"
-    show merchant happy:
-        xalign 0.65 yalign 0.23 zoom 0.3
-    merchant "You came."
+    if flag("merchant_sold_recipe"):
+        show merchant frown:
+            xalign 0.65 yalign 0.23 zoom 0.3
+        merchant "Miss Naomi. Good morning."
+    else:
+        show merchant happy:
+            xalign 0.65 yalign 0.23 zoom 0.3
+        merchant "You came."
     show bg office:
         linear 2.0 xalign 0.8 yalign 0.0 zoom 2.0
     show office_table:
@@ -1860,13 +1928,33 @@ label merchant_11:
     show merchant frown:
         linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
     $ guy_display = True
-    merchant "The café is settled. The roof isn't."
+    if flag("merchant_sold_recipe"):
+        menu:
+            naomi troubled "(Miss Naomi...?)"
+            "Go along with it":
+                $ write_note("merchant", "Yujiro called me Miss Naomi, Fujiya's adviser. Called him Director back.")
+                naomi relieved "Good morning, Director."
+                show merchant frownside
+                merchant "..."
+            "Just Naomi will do":
+                $ add_point("merchant")
+                $ write_note("merchant", "Yujiro called me Miss Naomi, Fujiya's adviser. Told him just Naomi will do.", True)
+                naomi smirk "Just Naomi will do."
+                show merchant surprised
+                show screen merchant_sign
+                merchant "..."
+                show merchant resigned
+                merchant "...Naomi, then."
+        show merchant frown
+        merchant "The recipe is settled. The roof isn't."
+    else:
+        merchant "The café is settled. The roof isn't."
     show merchant frownside
-    merchant "What did you want to tell me about?"
-    naomi surprised "You remembered?"
+    merchant "You look like you have something to tell me."
+    naomi happy "About the roof!"
     show merchant frown
     merchant "I said one thing at a time."
-    merchant "This is the next thing."
+    merchant "...This is the next thing."
 
     # Endo
     naomi thinking "There's a man called Endo. He builds fairground machines."
@@ -2071,6 +2159,9 @@ label merchant_dance:
     show merchant resigned_suit:
         zoom 1.1
     merchant "...My apologies."
+    if flag("merchant_sold_recipe"):
+        merchant "Miss Naomi is Fujiya's adviser."
+        endo "Is she, now."
     endo "Send me the plans for the roof. No more letters."
     endo "She explains it better than you do."
     hide stranger with moveoutright
@@ -2159,7 +2250,7 @@ label merchant_dance:
         merchant "Is this... okay?"
         naomi blush "...Yes."
         merchant "Good."
-        if get_stage("merchant") >= 2:
+        if get_stage("merchant") >= 2 and not flag("merchant_sold_recipe"):
             merchant "From now on, stay by my side."
             hide merchant_cutscene_2
             $ persistent.merchant_cutscene_2_unlocked = True
@@ -2259,7 +2350,7 @@ label merchant_dance:
         show table_left:
             xalign 1.0 yalign 1.0 zoom 0.5
         with fade
-        if get_stage("merchant") >= 2:
+        if get_stage("merchant") >= 2 and not flag("merchant_sold_recipe"):
             naomi troubled "(He hasn't said a word since we left.)"
             naomi blush "(He hasn't let go of my hand, either.)"
             naomi relieved "I'm alright now. Really."
@@ -2398,10 +2489,17 @@ label merchant_12:
     naomi smirk "He'll want a turn."
     show merchant resigned
     merchant "He'll say he's inspecting it."
-    show merchant frown
-    merchant "The café is in the plans, too. Fourth floor."
-    merchant "Under its own name. Your owner was very clear."
-    naomi happy "(We did it. Cafe Diamond is saved.)"
+    if flag("merchant_sold_recipe"):
+        show merchant frownside
+        merchant "The dining hall on the fourth floor will serve your steak."
+        naomi relieved "...That's good."
+        naomi troubled "(The café is safe. Kirako's painting a new sign.)"
+        naomi pain "(So why does the fourth floor feel empty?)"
+    else:
+        show merchant frown
+        merchant "The café is in the plans, too. Fourth floor."
+        merchant "Under its own name. Your owner was very clear."
+        naomi happy "(Three months to prove it. We'll make it.)"
 
     # Something doesn't fit
     naomi relieved "(Watching it turn, I can still see my mother. Too scared to look down.)"
@@ -2412,16 +2510,20 @@ label merchant_12:
     naomi troubled "It's nothing."
     hide model_wheel with dissolve
     $ guy_display = False
-    $ set_flag("merchant_will_ask")
 
-    if flag("merchant_will_ask"):
+    # Real-world ending: kept the deal (key choice) and 6 points or more
+    if not flag("merchant_sold_recipe") and get_stage("merchant") >= 4:
         show merchant frownside
         merchant "..."
         show merchant frown
-        merchant "I said I'd ask again."
+        if flag("merchant_will_ask"):
+            merchant "I said I'd ask again."
+        else:
+            merchant "There's something I want to ask you."
         naomi blush "..."
         jump merchant_final_irl
     else:
+        # TODO: an ordinary ending for under 6 points (see claude/route-endings.md)
         show merchant frown
         merchant "There's one more thing."
         jump merchant_final_not
@@ -2709,16 +2811,25 @@ label merchant_final_irl:
 
 label merchant_final_not:
     show merchant frownside
-    merchant "The contract. For the café."
+    if flag("merchant_sold_recipe"):
+        merchant "Your contract. As Fujiya's adviser."
+    else:
+        merchant "The contract. For the café."
     window hide
     show paperstack zorder 4.0:
         xpos 0.4 ypos 0.5 zpos 0 zoom 0.5
         easein 1.0 xpos 0.4 ypos 0.55 zpos 800
     pause
-    naomi happy "I'll take it to Kirako!"
-    show merchant frown
-    merchant "Read it first."
-    naomi thinking "Fourth floor. Name, Cafe Diamond..."
+    if flag("merchant_sold_recipe"):
+        naomi happy "I'll sign it now!"
+        show merchant frown
+        merchant "Read it first."
+        naomi thinking "Adviser, Asakusa store. Fujiya Department Store..."
+    else:
+        naomi happy "I'll take it to Kirako!"
+        show merchant frown
+        merchant "Read it first."
+        naomi thinking "Fourth floor. Name, Cafe Diamond..."
     naomi thinking "Term..."
     naomi surprised "'For as long as Naomi stays'?"
     show merchant frownside
@@ -2745,7 +2856,10 @@ label merchant_final_not:
     hide merchant with moveoutright
 
     naomi blush "(A contract. That's so like him.)"
-    naomi happy "(Cafe Diamond is saved. And I have Yujiro.)"
+    if flag("merchant_sold_recipe"):
+        naomi happy "(The café is safe. And I have Yujiro.)"
+    else:
+        naomi happy "(Cafe Diamond is saved. And I have Yujiro.)"
     naomi happy "I'm so happy, I feel like I'm dreaming!"
     naomi thinking "..."
     naomi thinking "(That wheel... Where have I seen one before?)"
