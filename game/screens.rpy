@@ -299,7 +299,7 @@ screen name_tag(label, x, y, key, pulse=True):
 
 screen bedroom():
 
-    image im.Scale("images/bg bedroom.png", 1920, 1080)
+    add "bg bedroom"
     
     imagebutton:
         xpos 1119 ypos 262
@@ -323,6 +323,13 @@ screen bedroom():
         use name_tag(_("Notebook"), 1710, 435, "notebook", pulse=False)
         if notebook_unread:
             use new_mark(1722, 515)
+
+    # The calendar on the wall. She crosses off the day when she goes to bed.
+    button:
+        area (1645, 255, 115, 125)
+        background None
+        action [Function(mark_explored, "calendar"), Show("calendar")]
+    use name_tag(_("Calendar"), 1702, 235, "calendar", pulse=False)
 
     use name_tag(_("Dresser"), 1370, 640, "dresser")
     use name_tag(_("Bed: end the day"), 560, 860, "bed", pulse=False)

@@ -403,12 +403,13 @@ init python:
     def add_point(char):
         relationship_points[char] = min(relationship_points[char] + 1, 15)
 
+    # Each route gives 9 points at most. If that changes, change these too.
     def get_stage(char):
         pts = relationship_points[char]
-        if pts >= 13: return 5
-        if pts >= 10: return 4
-        if pts >= 6:  return 3
-        if pts >= 3:  return 2
+        if pts >= 8:  return 5   # nearly every good choice
+        if pts >= 6:  return 4   # close
+        if pts >= 4:  return 3   # friends
+        if pts >= 3:  return 2   # comfortable with her
         if pts >= 1:  return 1
         return 0
 
@@ -720,7 +721,8 @@ image bg caferight = ConditionSwitch(
     "cafe_customers >= 5", "bg caferight_busy",
     "True", "bg caferight_base")
 image bg dept = im.Scale("images/bg dept.png", 1920, 1080)
-image bg bedroom = im.Scale("images/bg bedroom.png",1920,1080)
+# The bedroom, with the calendar on the wall (see screens_calendar.rpy)
+image bg bedroom = Composite((1920,1080), (0,0), im.Scale("images/bg bedroom.png",1920,1080), (1660,275), "calendar_wall")
 image bg office = im.Scale("images/bg office.png",1920,1080)
 image bg hospital = im.Scale("images/bg hospital.png",1920,1080)
 image bg imperial theatre = im.Scale("images/bg imperial theatre.png",1920,1080)

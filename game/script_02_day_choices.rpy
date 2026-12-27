@@ -307,6 +307,11 @@ label re_evening_time:
         zoom 0.5 xpos 1119 ypos 262 matrixcolor BrightnessMatrix(0.2)
     kirako "You can use the dresser to change or put on makeup."
     hide bedroom_dresser
+    show calendar_wall zorder 2.0:
+        xpos 1660 ypos 275 matrixcolor BrightnessMatrix(0.2)
+    kirako "And a calendar. I've circled the last day of your stay."
+    naomi thinking "(Four weeks...)"
+    hide calendar_wall
     show bedroom_bed zorder 2.0:
         zoom 0.5 xalign 0.0 yalign 1.0 matrixcolor BrightnessMatrix(0.2)
     kirako "Just hop into bed when you're ready to end the day!"
@@ -372,6 +377,8 @@ label end_day:
     menu:
         "End the day":
             naomi sleepy "It's been a long day. I'll head to bed now."
+            window hide
+            call screen calendar_night with dissolve
             if merchant_dream == True and get_stage("merchant") >= 2:
                 $ day_display = False
                 define fadehold = Fade (1.0,1.0,2.0)
