@@ -70,7 +70,7 @@ label hospital:
     show paperstack:
         xpos 0.3 ypos 0.55 zpos 800
         easein 1.0 xpos 0.4 ypos 0.7 zpos 0 zoom 0.5
-    $ salary = renpy.random.randint(10, 20)
+    $ salary = renpy.random.randint(5, 10)
     $ money += salary
     show nurse relieved
     nurse "Here's [salary] yen for today's work."
@@ -563,6 +563,7 @@ label doctor_7:
     doctor "I'll meet you there then."
     naomi happy "Sure!"
     $ doctor_event = True
+    $ mark_calendar("movie", next_date(7))
     return
 
 label hospital_ending:

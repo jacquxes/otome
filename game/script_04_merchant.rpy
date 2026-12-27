@@ -168,7 +168,7 @@ label office_task_prices:
         return
     $ set_flag("office_task_prices_seen")
     merchant "The price list."
-    naomi surprised "Twenty sen for a coffee?!"
+    naomi surprised "That much for a coffee?!"
     show merchant frownside
     merchant "That's what we charge in Ginza."
     naomi troubled "Nobody in Asakusa will pay that."
@@ -1896,6 +1896,7 @@ label merchant_11:
     naomi blush "(He won't look at me.)"
     naomi relieved "Alright. I'll go with you."
     $ merchant_event = True
+    $ mark_calendar("dance", next_date(6))
     show merchant happy
     merchant "Good."
     show merchant frownside

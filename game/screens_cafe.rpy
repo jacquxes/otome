@@ -12,12 +12,12 @@ default served_plates = {}              # seat -> dish, for customers already se
 default order_shown = {}                # seat -> name of the order text on screen
 default cafe_game_done = False
 
-define TIP_MIN = 3          # smallest tip for serving the right dish
-define TIP_MAX = 5          # biggest tip for serving the right dish
-define TIP_PENALTY = 3      # tip lost for taking a dish to the wrong customer
-define TIP_FANS_FIRST = 10  # extra tips the first time Hideo's fans find the cafe
-define TIP_FANS_MIN = 3     # extra tips on later days when his fans are in
-define TIP_FANS_MAX = 5
+define TIP_MIN = 2          # smallest tip for serving the right dish
+define TIP_MAX = 3          # biggest tip for serving the right dish
+define TIP_PENALTY = 2      # tip lost for taking a dish to the wrong customer
+define TIP_FANS_FIRST = 6   # extra tips the first time Hideo's fans find the cafe
+define TIP_FANS_MIN = 2     # extra tips on later days when his fans are in
+define TIP_FANS_MAX = 3
 
 # Customers order in groups, in the same order the customer images are added:
 # seats 0-2 are always there, 3-4 when it's busy, 5-6 for a full house

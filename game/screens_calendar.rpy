@@ -6,9 +6,37 @@
 ## squares move, change calendar_spot.
 ##
 ## It hangs on the bedroom wall as part of "bg bedroom" (in script.rpy).
+##
+## Events: when Naomi agrees to something, put it on the calendar.
+##
+##   $ mark_calendar("dance", next_date(6))   -> this Saturday (1 = Mon, 7 = Sun)
+##   $ mark_calendar("cafe_concert", 29)      -> the 29th
+##
+## New kind of event: add it to calendar_kinds.
 
 # The last day she has crossed off. 0 = none yet
 default calendar_crossed = 0
+
+# The events she knows about, and their dates
+default calendar_events = {}
+
+# True when there is an event the player hasn't seen on the calendar
+default calendar_new = False
+
+# Each kind of event: whose mark it gets, and what it's called under the calendar
+define calendar_kinds = {
+    "cello_show": ("musician", _("the cello show")),
+    "cafe_night": ("musician", _("the cafe night")),
+    "hideo_date": ("musician", _("an evening with Hideo")),
+    "cafe_concert": ("musician", _("Hideo's night at the cafe")),
+    "dance": ("merchant", _("the dance with Yujiro")),
+    "movie": ("doctor", _("the movie with Shiro")),
+}
+
+# The same marks as in her notebook. Shiro's ticket is a stand-in.
+image calendar_mark musician = Transform("musician_note", zoom=0.27)
+image calendar_mark merchant = Transform("merchant_seal", zoom=0.27)
+image calendar_mark doctor = Transform("gui/calendar_ticket.png", zoom=0.26)
 
 init -1 python:
 
@@ -24,9 +52,33 @@ init -1 python:
     def calendar_spot(day):
         return (37 + 130 * ((day - 1) % 7), 250 + 140 * ((day - 1) // 7))
 
-    # The page with its crosses
+    # The next Saturday (6), Sunday (7)... Today counts too.
+    # first = the earliest date it can be
+    def next_date(weekday, first=1):
+        day = max(calendar_today(), first)
+        while (day - 1) % 7 + 1 != weekday:
+            day += 1
+        return day
+
+    def mark_calendar(event, day):
+        store.calendar_events[event] = day
+        if day > calendar_today():
+            store.calendar_new = True
+
+    # The events on a day
+    def calendar_on(day):
+        return [e for e in calendar_events if calendar_events[e] == day]
+
+    # The page with its events and crosses
     def calendar_page(st, at):
         parts = [(0, 0), "gui/calendar_page.png"]
+        for day in sorted(set(calendar_events.values())):
+            x, y = calendar_spot(day)
+            parts += [(x + 2, y + 2), Solid("#f0b02038", xysize=(127, 137))]
+            # A second event on the same day goes on the left
+            for i, event in enumerate(calendar_on(day)[:2]):
+                mark = "calendar_mark " + calendar_kinds[event][0]
+                parts += [(x + 68 - 64 * i, y + 78), mark]
         for day in range(1, calendar_done() + 1):
             parts += [calendar_spot(day), "gui/calendar_cross_1.png"]
             parts += [calendar_spot(day), "gui/calendar_cross_2.png"]
@@ -39,6 +91,20 @@ init -1 python:
         if left == 1:
             return _("1 day left")
         return _("[left] days left").replace("[left]", str(left))
+
+    # The next event, counted the same way as the days left
+    def calendar_next_event():
+        coming = [day for day in calendar_events.values() if day > calendar_today()]
+        if not coming:
+            return ""
+        day = min(coming)
+        what = __(" and ").join([__(calendar_kinds[e][1]) for e in calendar_on(day)])
+        wait = day - calendar_done() - 1
+        if wait <= 0:
+            return __("Tomorrow: ") + what
+        if wait == 1:
+            return __("1 day to ") + what
+        return str(wait) + __(" days to ") + what
 
 image calendar_page = DynamicDisplayable(calendar_page)
 
@@ -63,8 +129,11 @@ screen calendar_large():
         transclude
 
     text calendar_days_left():
-        xalign 0.5 ypos 940
-        size 60 font gui.text_font color "#fbf3dc"
+        xalign 0.5 ypos 915
+        size 56 font gui.text_font color "#fbf3dc"
+    text calendar_next_event():
+        xalign 0.5 ypos 985
+        size 42 font gui.text_font color "#f0c060"
 
 # In the bedroom: tap the calendar on the wall to look at it, tap again to close
 screen calendar():
@@ -84,7 +153,7 @@ screen calendar_night():
     default today = calendar_today()
     default marked = False
 
-    on "show" action Play("sound", "calendar_mark.mp3")
+    on "show" action [Play("sound", "calendar_mark.mp3"), SetVariable("calendar_new", False)]
 
     use calendar_large:
         if not marked:

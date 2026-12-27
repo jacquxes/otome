@@ -328,8 +328,11 @@ screen bedroom():
     button:
         area (1645, 255, 115, 125)
         background None
-        action [Function(mark_explored, "calendar"), Show("calendar")]
+        action [Function(mark_explored, "calendar"), SetVariable("calendar_new", False), Show("calendar")]
     use name_tag(_("Calendar"), 1702, 235, "calendar", pulse=False)
+    # A "!" bounces on it when there is a new event
+    if calendar_new:
+        use new_mark(1744, 285, 44)
 
     use name_tag(_("Dresser"), 1370, 640, "dresser")
     use name_tag(_("Bed: end the day"), 560, 860, "bed", pulse=False)

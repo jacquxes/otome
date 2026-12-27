@@ -92,10 +92,10 @@ label shrine:
     show omikuji_0:
         linear 3.0 xalign 0.11 yalign 0.66 zoom 0.8
     if encounters["fighter"] == 0:
-        miko "Would you like to draw your fortune for 5 yen?"
+        miko "Would you like to draw your fortune for 2 yen?"
         menu:
-            "Yes (5 yen)" if money >=5:
-                $ money -= 5
+            "Yes (2 yen)" if money >=2:
+                $ money -= 2
                 $ encounters["fighter"] += 1
                 naomi happy "I'll give it a go."
                 show omikuji_0:
@@ -139,8 +139,8 @@ label shrine:
                 naomi happy "I would like to buy a charm."
                 call screen asakusa_shrine
                 pause
-            "Draw fortune (5 yen)" if money >=5:
-                $ money -= 5
+            "Draw fortune (2 yen)" if money >=2:
+                $ money -= 2
                 naomi happy "I would like to draw my fortune."
                 show omikuji_0:
                     xalign 0.5 yalign 0.5 zoom 1.5
@@ -429,14 +429,14 @@ label omamori_strength:
     show miko happy:
         xalign 0.9
     menu:
-        miko_bubble "A charm that will increase your strength, for 15 yen."
-        "Buy." if money >= 15:
+        miko_bubble "A charm that will increase your strength, for 5 yen."
+        "Buy." if money >= 5:
             show omamori_strength:
                 zpos 0 zoom 1.0
                 easein 1.0 xalign 0.5 yalign 0.6 zpos 900
             pause
             hide omamori_strength with moveoutbottom
-            $ money -= 15
+            $ money -= 5
             $ inventory.update({"omamori_strength":["A charm that will increase strength."]})
             $ o_strength -= 1
             call screen asakusa_shrine
@@ -447,14 +447,14 @@ label omamori_money:
     show miko happy:
         xalign 0.9
     menu:
-        miko_bubble "A charm that will increase your luck for wealth, for 15 yen."
-        "Buy." if money >= 15:
+        miko_bubble "A charm that will increase your luck for wealth, for 5 yen."
+        "Buy." if money >= 5:
             show omamori_money:
                 zpos 0 zoom 1.0
                 easein 1.0 xalign 0.5 yalign 0.6 zpos 900
             pause
             hide omamori_money with moveoutbottom
-            $ money -= 15
+            $ money -= 5
             $ inventory.update({"omamori_money":["A charm that will increase luck for wealth."]})
             $ o_money -= 1
             call screen asakusa_shrine
@@ -465,14 +465,14 @@ label omamori_love:
     show miko happy:
         xalign 0.9
     menu:
-        miko_bubble "A charm that will increase your luck in love, for 15 yen."
-        "Buy." if money >= 15:
+        miko_bubble "A charm that will increase your luck in love, for 5 yen."
+        "Buy." if money >= 5:
             show omamori_love:
                 zpos 0 zoom 1.0
                 easein 1.0 xalign 0.5 yalign 0.6 zpos 900
             pause
             hide omamori_love with moveoutbottom
-            $ money -= 15
+            $ money -= 5
             $ inventory.update({"omamori_love":["A charm that will increase luck in love."]})
             $ o_love -= 1
             call screen asakusa_shrine
@@ -483,14 +483,14 @@ label omamori_charisma:
     show miko happy:
         xalign 0.9
     menu:
-        miko_bubble "A charm that will increase your charisma, for 15 yen."
-        "Buy." if money >= 15:
+        miko_bubble "A charm that will increase your charisma, for 5 yen."
+        "Buy." if money >= 5:
             show omamori_charisma:
                 zpos 0 zoom 1.0
                 easein 1.0 xalign 0.5 yalign 0.6 zpos 900
             pause
             hide omamori_charisma with moveoutbottom
-            $ money -= 15
+            $ money -= 5
             $ inventory.update({"omamori_charisma":["A charm that will increase charisma."]})
             $ o_charisma -= 1
             call screen asakusa_shrine
@@ -501,14 +501,14 @@ label omamori_intelligence:
     show miko happy:
         xalign 0.9
     menu:
-        miko_bubble "A charm that will increase your intelligence, for 15 yen."
-        "Buy." if money >= 15:
+        miko_bubble "A charm that will increase your intelligence, for 5 yen."
+        "Buy." if money >= 5:
             show omamori_intelligence:
                 zpos 0 zoom 1.0
                 easein 1.0 xalign 0.5 yalign 0.6 zpos 900
             pause
             hide omamori_intelligence with moveoutbottom
-            $ money -= 15
+            $ money -= 5
             $ inventory.update({"omamori_intelligence":["A charm that will increase intelligence."]})
             $ o_intelligence -= 1
             call screen asakusa_shrine
@@ -519,14 +519,14 @@ label omamori_job:
     show miko happy:
         xalign 0.9
     menu:
-        miko_bubble "A charm that will increase your job performance, for 15 yen."
-        "Buy." if money >= 15:
+        miko_bubble "A charm that will increase your job performance, for 5 yen."
+        "Buy." if money >= 5:
             show omamori_job:
                 zpos 0 zoom 1.0
                 easein 1.0 xalign 0.5 yalign 0.6 zpos 900
             pause
             hide omamori_job with moveoutbottom
-            $ money -= 15
+            $ money -= 5
             $ inventory.update({"omamori_job":["A charm that will increase job performance."]})
             $ o_job -= 1
             call screen asakusa_shrine

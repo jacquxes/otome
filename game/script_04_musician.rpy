@@ -86,7 +86,7 @@ label imperial_theatre:
             if encounters["musician"] <= 2:
                 show fans_less
                 naomi thinking "(Hideo's fans are staking out for him again.)"
-                fan "I heard the tickets for Saturday's performance are all sold out."
+                fan "I heard the tickets for the next performance are all sold out."
                 fan "As expected of Hideo-sama."
                 fan "I can't wait to hear his cello solo."
                 naomi thinking "(They only ever talk about the cello.)"
@@ -388,7 +388,7 @@ label musician_1:
     show bg imperial theatre:
         linear 2.0 xalign 1.0 yalign 0.5 zoom 2.0
     pause
-    customer "Front row tickets for the Saturday afternoon performance."
+    customer "Front row tickets for the next performance."
     ticketer "I only have seats at the back."
     naomi thinking "(This performance seems quite popular.)"
     customer "But I won't be able to see the handsome cellist."
@@ -397,11 +397,11 @@ label musician_1:
     naomi thinking "(Handsome cellist? I should check this out.)"
     ticketer "Next please."
     naomi troubled "Uh..."
-    ticketer "Saturday afternoon performance?"
+    ticketer "For the next performance?"
     menu:
-        ticketer "There are only a few seats at the last row, one ticket will be 10 yen."
-        "I'll take it" if money >= 10:
-            $ money -= 10
+        ticketer "There are only a few seats at the last row, one ticket will be 5 yen."
+        "I'll take it" if money >= 5:
+            $ money -= 5
             naomi happy "I'll take it."
             ticketer "Here you go then."
             window hide
@@ -534,7 +534,7 @@ label musician_3:
             with dissolve
             # Sets kirako_theatre_seen, so it won't play again after a shift
             call kirako_theatre_talk
-            $ tips = renpy.random.randint(20, 25)
+            $ tips = renpy.random.randint(12, 15)
             $ money += tips
             kirako "Here you go, [tips] yen in tips today."
             naomi surprised "(That's more than I usually get!)"
@@ -1049,6 +1049,9 @@ label musician_8:
     naomi happy "I'll be cheering you on from behind!"
     naomi happy "And then Wednesday's our turn."
     $ musician_event = 1
+    # The show is on the 13th at the earliest, and the cafe night comes after it
+    $ mark_calendar("cello_show", next_date(6, 13))
+    $ mark_calendar("cafe_night", next_date(3, calendar_events["cello_show"]))
     show musician happy
     musician "Thanks. I'll do my best."
     naomi smirk "Take the pudding. You'll want it later."
@@ -1707,6 +1710,7 @@ label musician_9a:
     show musician shy
     musician "Give me until the end of the month. The song still needs its ending."
     naomi relieved "[totaldays] days, then."
+    $ mark_calendar("cafe_concert", 29)
     hide musician
     hide pudding
     with dissolve
@@ -1782,6 +1786,7 @@ label musician_9b_talk:
         musician "I can play at the cafe. Tonight."
     else:
         musician "I can play at the cafe. On the last night of the month."
+        $ mark_calendar("cafe_concert", 29)
     naomi surprised "You'd come back?"
     show musician troubled
     musician "I owe you a night."
@@ -1843,6 +1848,7 @@ label musician_11_date:
     $ guy_display = False
     hide musician with dissolve
     $ musician_event = 3
+    $ mark_calendar("hideo_date", next_date(7))
     $ encounters["musician"] += 1
     return
 
