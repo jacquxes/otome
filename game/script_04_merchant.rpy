@@ -5,7 +5,8 @@ label office_bldg:
     scene bg office:
         xalign 0.8 yalign 0.0
 
-    if merchant_ending == True:
+    # The wheel is delivered on her last day. merchant_12 ends the game.
+    if merchant_ending == True and totaldays == 0:
         jump merchant_12
     if totaldays == 0:
         jump office_ending
@@ -17,6 +18,10 @@ label office_bldg:
         call merchant_office_default
 
     $ timeslot -= 1
+
+    # On weekends, back to the weekend menu that called this
+    if dayofweeknumber > 5:
+        return
 
     if timeslot == 1:
         naomi thinking "(Where should I go next?)"
@@ -39,8 +44,12 @@ label merchant_office_default:
 
     $ guy_display = True
     call merchant_task_intro
-    $ office_task = next_merchant_task()
-    call expression office_task
+    if merchant_ending and not flag("merchant_delivery_told"):
+        # First visit after the dance
+        call office_delivery
+    else:
+        $ office_task = next_merchant_task()
+        call expression office_task
     call merchant_task_end
     $ guy_display = False
     hide office_table
@@ -103,8 +112,8 @@ label merchant_task_end:
     else:
         window hide
         show coffee zorder 3.0:
-            xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
-            easein 1.0 ypos 0.7 zpos 0
+            xalign 0.5 ypos 0.7 zpos 0 zoom 0.5
+            easein 1.0 ypos 0.7 zpos 400
         pause
         naomi surprised "Coffee? For me?"
         show merchant frownside
@@ -196,6 +205,22 @@ label office_task_hours:
     merchant "...The café stays open later, then."
     return
 
+# After the dance: he asks her to be there when the wheel arrives (merchant_12)
+label office_delivery:
+    $ set_flag("merchant_delivery_told")
+    $ mark_calendar("yujiro_visit", 29)
+    merchant "Endo has seen the plans."
+    naomi happy "And?"
+    show merchant thinking
+    merchant "He's sending something. It arrives on the twenty-ninth."
+    naomi troubled "That's my last day."
+    show merchant frownside
+    merchant "I know."
+    show merchant frown
+    merchant "Come by the office. I want you to be here for it."
+    naomi blush "...I'll be here."
+    return
+
 label office_task_roof:
     if flag("merchant_setback_seen") and not flag("merchant_endo_met"):
         merchant "The roof is on hold."
@@ -203,7 +228,7 @@ label office_task_roof:
         merchant "...Don't ask."
         return
     if flag("merchant_setback_seen") and flag("merchant_endo_met"):
-        merchant "The roof can wait until Saturday."
+        merchant "The roof can wait until the twenty-ninth."
         show merchant resigned
         merchant "...So can I."
         return
@@ -1583,6 +1608,7 @@ label merchant_cafe_endo:
     customer "I always spot him at the Imperial Hotel's Saturday dance when he's in town."
     naomi thinking "(The roof that can't hold the rides...)"
     naomi angry "(If anyone could build rides for that roof, it's him.)"
+    naomi happy "(I have to tell Yujiro!)"
     $ set_flag("merchant_endo_heard")
     return
 
@@ -1972,9 +1998,14 @@ label merchant_11:
 
     # The invite
     show merchant thinkingside
-    merchant "Saturday."
-    show merchant frown
-    merchant "Are you free this Saturday?"
+    if dayofweeknumber == 6:
+        merchant "Saturday. That's today."
+        show merchant frown
+        merchant "Are you free tonight?"
+    else:
+        merchant "Saturday."
+        show merchant frown
+        merchant "Are you free this Saturday?"
     naomi surprised "Me?"
     show merchant frownside
     merchant "It's the rule of the dance hall. You have to bring a partner."
@@ -2005,6 +2036,8 @@ label merchant_11:
     naomi blush "(It's just work. It's just work.)"
     if "dress_flapper" in wardrobe_dress:
         naomi happy "(I have just the dress for it.)"
+    elif dayofweeknumber == 6 and timeslot == 1:
+        naomi troubled "(And I have nothing to wear to a dance...)"
     else:
         naomi troubled "(I should look for a dress at the department store.)"
     return

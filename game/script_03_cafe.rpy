@@ -442,14 +442,12 @@ label casual_musician:
         musician "I'll keep working at it."
     # Only until the date: nothing to remind her of afterwards
     elif encounters["musician"] == 12 and musician_event == 3:
-        naomi happy "How's the song coming along?"
-        show musician thinking
-        musician "...Could use some inspiration."
-        show musician troubled
-        musician "Don't forget about this Sunday."
-        naomi blush "I won't."
-        show musician happy
-        musician "Good."
+        naomi happy "How's the song?"
+        show musician shy2
+        musician "...Still no ending."
+        show musician shy
+        musician "Sunday, though."
+        naomi blush "Sunday."
     hide musician
     hide pudding
     hide fans_less
@@ -611,8 +609,22 @@ label merchant_chat_after_dance:
     else:
         show merchant thinkingside
         merchant "...Something like that."
+    if flag("merchant_delivery_told"):
+        show merchant frownside
+        merchant "The twenty-ninth. Don't forget."
+        naomi relieved "I won't."
+        return
+    # He asks her to be there when the wheel arrives (merchant_12)
+    $ set_flag("merchant_delivery_told")
+    $ mark_calendar("yujiro_visit", 29)
+    show merchant thinking
+    merchant "Endo is sending something. It arrives on the twenty-ninth."
+    naomi troubled "That's my last day."
     show merchant frownside
-    merchant "Come by the office. There's something I want to show you."
+    merchant "I know."
+    show merchant frown
+    merchant "Come by the office. I want you to be there for it."
+    naomi blush "...I'll be there."
     return
 
 # --- Yujiro's casual chats: shuffled (see next_merchant_chat) ---

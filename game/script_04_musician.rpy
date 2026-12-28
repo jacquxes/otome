@@ -153,6 +153,11 @@ label imperial_theatre:
 
     $ timeslot -= 1
 
+    # On weekends, back to the weekend menu that called this
+    if dayofweeknumber > 5:
+        stop music fadeout 3
+        return
+
     ## Check if morning or afternoon
     if timeslot == 1:
         naomi thinking "(Where should I go next?)"
@@ -573,6 +578,9 @@ label musician_3:
             $ renpy.pop_call()
             # Deduct timeslot and check if morning or afternoon
             $ timeslot -= 1
+            # On weekends, back to the weekend menu
+            if dayofweeknumber > 5:
+                return
             if timeslot >= 1:
                 jump cafe_afternoon
             jump cafe_evening
@@ -669,6 +677,7 @@ label musician_4:
     show musician surprised
     musician "I haven't finished this one."
     naomi smirk "Then you'll have to stay a little longer."
+    naomi blush "(Why did I say that?)"
     show musician happy
     musician "...Alright."
     hide musician
@@ -767,14 +776,13 @@ label musician_5:
     musician "That part you hummed."
     naomi thinking "Yes?"
     musician "...Don't forget it."
+    naomi blush "(As if I could.)"
     hide musician with dissolve
     show bg imperial theatre:
         linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
     pause 2.0
     play music "<from 246>cello.mp3"
     naomi troubled "(How did I know that song?)"
-    naomi thinking "..."
-    naomi angry "(And how do I get him to play at the cafe?)"
     return
 
 # label musician_5:
@@ -836,6 +844,8 @@ label musician_6:
     musician "It fits. But I don't know where it goes next."
     naomi happy "Show me."
     naomi thinking "(He taps it out on the table.)"
+    naomi blush "(Such slender fingers...)"
+    naomi surprised "(The song, Naomi. Listen to the song.)"
     naomi thinking "(It climbs, and climbs... then it just stops.)"
     menu:
         naomi thinking "(What should come next?)"
@@ -947,6 +957,7 @@ label musician_7:
     show musician thinking
     musician "But every ending sounds wrong."
     naomi happy "Play me the last one."
+    naomi blush "(It's just the two of us up here.)"
     window hide
     pause
     naomi thinking "(It just fades away.)"
@@ -1054,6 +1065,7 @@ label musician_8:
     musician "Umm..."
     show musician shy
     musician "Will you come this Saturday?"
+    naomi blush "(He's asking me himself.)"
     if "ticket_back_new" in inventory:
         naomi happy "Of course! I've already got a seat in the back."
         show musician surprised
@@ -1226,6 +1238,7 @@ label musician_show:
         hide text with dissolve
     else:
         naomi troubled "(From back here, he looks like everyone else's Hideo.)"
+        naomi blush "(...I don't like that.)"
         hide black1
         hide black2
     show bg imperial theatre
@@ -1525,6 +1538,7 @@ label musician_9:
         show musician shy2
         musician "..."
     naomi thinking "(I had so much to say to him.)"
+    naomi troubled "(I missed him.)"
     naomi troubled "..."
     show musician shy
     musician "About Wednesday."
@@ -1715,9 +1729,14 @@ label musician_9a:
     show musician shy:
         xalign 0.5 zoom 1.0
     musician "My hands won't stop shaking."
+    naomi relieved "Here."
+    show musician surprised
+    musician "..."
+    naomi blush "(His fingertips are so rough. All those hours of playing.)"
     naomi relieved "You said no."
     show musician happy
     musician "...I said no."
+    naomi blush "(I'm still holding his hand.)"
 
     # Back at the cafe
     $ encounters["musician"] += 1
@@ -1756,7 +1775,10 @@ label musician_9a:
     naomi troubled "...I think so."
     show musician shy
     musician "Give me until the end of the month. The song still needs its ending."
-    naomi relieved "[totaldays] days, then."
+    if totaldays == 1:
+        naomi relieved "Tomorrow, then."
+    else:
+        naomi relieved "[totaldays] days, then."
     $ mark_calendar("cafe_concert", 29)
     hide musician
     hide pudding
@@ -1776,6 +1798,9 @@ label musician_9a:
     $ renpy.pop_call()
     # Deduct timeslot and check if morning or afternoon
     $ timeslot -= 1
+    # On weekends, back to the weekend menu
+    if dayofweeknumber > 5:
+        return
     if timeslot >= 1:
         jump cafe_afternoon
     jump cafe_evening
@@ -1860,30 +1885,73 @@ label musician_11:
         show musician shy2
         musician "..."
         show musician shy
-        musician "Are you free this Sunday evening?"
-        naomi surprised "This Sunday?"
+        if dayofweeknumber == 7:
+            musician "Are you free this evening?"
+            naomi surprised "This evening?"
+        else:
+            musician "Are you free this Sunday evening?"
+            naomi surprised "This Sunday?"
         musician "There's somewhere I want to go."
         show musician happy
         musician "It's quiet there."
         jump musician_11_date
-    naomi happy "How's the song coming along?"
-    show musician thinking
-    musician "Not progressing."
-    naomi surprised "Eh?"
-    show musician troubled
-    musician "There's a part I can't seem to get right."
-    naomi troubled "Hmm..."
-    naomi thinking "Maybe you need a change of pace?"
-    naomi happy "Get a different perspective."
-    show musician thinking
-    musician "A different perspective..."
-    show musician shy2
-    musician "Are you free this Sunday evening?"
-    naomi surprised "Uh... I guess?"
-    show musician shy
-    musician "There's somewhere I want to go." 
+    # He's left the orchestra: no pressure to perform any more
+    naomi happy "The usual?"
     show musician happy
-    musician "For a different perspective."
+    musician "The usual."
+    window hide
+    show pudding zorder 3.0:
+        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+        easein 1.0 ypos 0.7 zpos 0
+    pause
+    naomi relieved "(He's taking his time with it today.)"
+    naomi thinking "No rehearsal to run to?"
+    musician "No rehearsal."
+    show musician shy
+    musician "I played all morning. Just to play."
+    naomi relieved "How was it?"
+    show musician shy2
+    musician "...I got it wrong. A lot."
+    show musician happy
+    musician "It was nice."
+    naomi relieved "(I've never seen him this relaxed.)"
+    naomi happy "And our song?"
+    show musician shy
+    if flag("musician_high_note"):
+        musician "I took out the high note."
+        naomi thinking "What's there now?"
+        show musician shy2
+        musician "...Nothing yet."
+    else:
+        musician "I've tried eleven endings."
+        naomi thinking "And?"
+        show musician shy2
+        musician "...They all sound like someone else's."
+    # The tower, from before he was the cellist
+    show musician thinking
+    musician "There's a place I used to go. Before the cello."
+    naomi thinking "A place?"
+    show musician shy
+    musician "High up. You can see the whole city."
+    musician "I always came down with a new song."
+    show musician shy2
+    if dayofweeknumber == 7:
+        musician "I was going to go this evening."
+    else:
+        musician "I was going to go this Sunday evening."
+    show musician shy
+    musician "...Would you like to come?"
+    naomi happy "I'd love to."
+    show musician happy
+    musician "When you're there, hum that part again for me."
+    hide musician
+    hide pudding
+    with dissolve
+    naomi surprised "(Wait.)"
+    naomi blush "(Was that a date?)"
+    jump musician_11_end
+
+# He stays the cellist
 label musician_11_date:
     musician "Will you come with me?"
     naomi happy "Sure, I'd love to."
@@ -1891,8 +1959,10 @@ label musician_11_date:
     naomi blush "(It sounds like he's asking me out on a date!)"
     naomi blush "Alright."
     musician "See you then."
-    $ guy_display = False
     hide musician with dissolve
+
+label musician_11_end:
+    $ guy_display = False
     $ musician_event = 3
     $ mark_calendar("hideo_date", next_date(7))
     # check_cafe_visits has already raised the count (to 12)

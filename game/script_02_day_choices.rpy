@@ -124,6 +124,21 @@ label next_morning:
         cat "Meow."
         hide cat with moveoutbottom
     if totaldays == 0:
+        # Both routes reached the end. She only chooses if she has 6 points or more
+        # (stage 4) with both. If it's only Yujiro, she goes to him.
+        if encounters["musician"] > 10 and merchant_ending and get_stage("merchant") >= 4:
+            if get_stage("musician") >= 4:
+                menu:
+                    naomi thinking "(It's my last day here. Who do I want to spend it with?)"
+                    "Hideo, at the cafe tonight":
+                        pass
+                    "Yujiro, at his office":
+                        stop music fadeout 3
+                        jump office_bldg
+            else:
+                naomi thinking "(Yujiro's waiting for me at the office.)"
+                stop music fadeout 3
+                jump office_bldg
         if encounters["musician"] > 10:
             naomi thinking "We need to get ready for Hideo's performance tonight."
             naomi happy "It'll be a full house, I'm sure."
@@ -190,8 +205,9 @@ label weekend_saturday:
     play music "<from 1 to 79.5>spring.mp3" loop if_changed
     naomi sleepy "It's Saturday."
     # Said once, on the first Saturday after she knows one of these places.
-    # Not on the day of the show, when the theatre is open.
-    if (unlock_imp_th or unlock_off_bldg) and not flag("weekend_closed_seen") and not musician_show_today():
+    # Not on the day of the show, or when she can visit one of them today.
+    if ((unlock_imp_th or unlock_off_bldg) and not flag("weekend_closed_seen") and not musician_show_today()
+            and not weekend_theatre_due() and not weekend_office_due()):
         $ set_flag("weekend_closed_seen")
         naomi thinking "(No rehearsals at the theatre today, and the offices are closed.)"
     if musician_show_today():
@@ -204,6 +220,12 @@ label weekend_saturday:
             naomi troubled "I don't have anything appropriate to wear." 
     menu:
         naomi thinking "What should I do this morning?"
+        "Visit the Imperial Theatre" if weekend_theatre_due():
+            stop music fadeout 3.0
+            call imperial_theatre
+        "Visit Yujiro's office" if weekend_office_due():
+            stop music fadeout 3.0
+            call office_bldg
         "Try new recipe" if kitchen_open():
             call kitchen_start
         "Visit department store":
@@ -217,8 +239,15 @@ label weekend_saturday:
     scene bg cafeleft with fade
     if musician_show_today():
         jump musician_show
+    play music "<from 1 to 79.5>spring.mp3" loop if_changed
     menu:
         naomi thinking "What should I do this afternoon?"
+        "Visit the Imperial Theatre" if weekend_theatre_due():
+            stop music fadeout 3.0
+            call imperial_theatre
+        "Visit Yujiro's office" if weekend_office_due():
+            stop music fadeout 3.0
+            call office_bldg
         "Try new recipe" if kitchen_open():
             call kitchen_start
         "Visit department store":
@@ -295,6 +324,12 @@ label weekend_sunday:
             naomi troubled "I should wear a nicer kimono... In case it's a date."
     menu:
         naomi thinking "Where should I go this morning?"
+        "Visit the Imperial Theatre" if weekend_theatre_due():
+            stop music fadeout 3.0
+            call imperial_theatre
+        "Visit Yujiro's office" if weekend_office_due():
+            stop music fadeout 3.0
+            call office_bldg
         "Try new recipe" if kitchen_open():
             call kitchen_start
         "Visit department store":
@@ -307,8 +342,15 @@ label weekend_sunday:
     if doctor_event == True:
         jump doctor_movie
     else:
+        play music "<from 1 to 79.5>spring.mp3" loop if_changed
         menu:
             naomi thinking "What should I do this afternoon?"
+            "Visit the Imperial Theatre" if weekend_theatre_due():
+                stop music fadeout 3.0
+                call imperial_theatre
+            "Visit Yujiro's office" if weekend_office_due():
+                stop music fadeout 3.0
+                call office_bldg
             "Try new recipe" if kitchen_open():
                 call kitchen_start
             "Visit department store":

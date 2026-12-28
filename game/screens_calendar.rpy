@@ -30,6 +30,7 @@ define calendar_kinds = {
     "hideo_date": ("musician", _("an evening with Hideo")),
     "cafe_concert": ("musician", _("Hideo's night at the cafe")),
     "dance": ("merchant", _("the dance with Yujiro")),
+    "yujiro_visit": ("merchant", _("a visit to Yujiro")),
     "movie": ("doctor", _("the movie with Shiro")),
 }
 

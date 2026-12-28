@@ -548,7 +548,8 @@ init python:
         return "musician_9b" if musician_answer_given() else "musician_9a"
 
     def musician_11_condition():
-        return totaldays >= 3
+        # Up to the last Sunday: the date can be that same evening
+        return totaldays >= 1
 
     def musician_tower_today():
         return dayofweeknumber == 7 and musician_event == 3
@@ -677,6 +678,25 @@ init python:
             return entry["label"]
         return None
     
+    # Weekends: the theatre and the office are only a choice when a story scene
+    # is waiting there (see weekend_saturday and weekend_sunday)
+    def weekend_theatre_due():
+        if not unlock_imp_th:
+            return False
+        # Not musician_8 on a Saturday: he invites her to "this Saturday"
+        if encounters["musician"] == 8 and dayofweeknumber == 6:
+            return False
+        return get_musician_action() is not None
+
+    def weekend_office_due():
+        # After the dance, his next scene (merchant_12) waits for the 29th
+        if not unlock_off_bldg or merchant_ending:
+            return False
+        # merchant_11 invites her to a Saturday dance: too late on the last Sunday
+        if encounters["merchant"] == 11 and totaldays == 1:
+            return False
+        return get_merchant_action() is not None
+
     merchant_office_tasks = [
         "office_task_floor",
         "office_task_tableware",
