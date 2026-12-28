@@ -1,6 +1,6 @@
 ## Calendar ####################################################################
 ## Naomi's month on one page. Every night she crosses off the day.
-## The 29th is circled in red: her last day (when totaldays reaches 0).
+## The 31st is circled in red: her last day, LAST_DAY (when totaldays reaches 0).
 ##
 ## The page is a picture (gui/calendar_page.png), so it can be redrawn. If the
 ## squares move, change calendar_spot.
@@ -10,7 +10,7 @@
 ## Events: when Naomi agrees to something, put it on the calendar.
 ##
 ##   $ mark_calendar("dance", next_date(6))   -> this Saturday (1 = Mon, 7 = Sun)
-##   $ mark_calendar("cafe_concert", 29)      -> the 29th
+##   $ mark_calendar("cafe_concert", LAST_DAY) -> her last day
 ##
 ## New kind of event: add it to calendar_kinds.
 
@@ -41,9 +41,9 @@ image calendar_mark doctor = Transform("gui/calendar_ticket.png", zoom=0.26)
 
 init -1 python:
 
-    # Today's date. The first day (totaldays = 28) is the 1st.
+    # Today's date. The first day (totaldays = 30) is the 1st.
     def calendar_today():
-        return 29 - totaldays
+        return LAST_DAY - totaldays
 
     # Days before today are always crossed off, even after a night away
     def calendar_done():
@@ -86,7 +86,7 @@ init -1 python:
         return Composite((1000, 1000), *parts), None
 
     def calendar_days_left():
-        left = 28 - calendar_done()
+        left = LAST_DAY - 1 - calendar_done()
         if left <= 0:
             return _("Tomorrow is the last day.")
         if left == 1:

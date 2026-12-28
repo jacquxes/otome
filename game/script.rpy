@@ -508,7 +508,7 @@ init python:
 
     def musician_show_today():
         # Never before musician_8, which raises the count to 9
-        return (dayofweeknumber == 6 and musician_event == 1 and totaldays <= 16
+        return (dayofweeknumber == 6 and musician_event == 1 and calendar_today() >= 13
             and encounters["musician"] >= 9)
 
     def musician_casual_paused():
@@ -516,8 +516,9 @@ init python:
         return show_window or musician_tower_today() or musician_answer_given()
 
     def musician_8_condition():
-        # Leaves time for the show, the cafe night and the rest of the route
-        return totaldays >= 10
+        # The last show is on Saturday the 20th, which leaves time for
+        # the cafe night and the rest of the route
+        return calendar_today() <= 19
 
     def musician_cafe_night_today():
         # The Wednesday evening after the show
@@ -536,7 +537,7 @@ init python:
         if encounters["musician"] != 10 or flag("musician_last_chance"):
             return False
         days_since_9 = story_flags.get("musician_9_day", -9999) - totaldays
-        last_theatre_day = dayofweeknumber == 5 and totaldays <= 3
+        last_theatre_day = totaldays == 1
         return days_since_9 >= 3 or (last_theatre_day and days_since_9 >= 1)
 
     def musician_answer_given():
@@ -549,7 +550,7 @@ init python:
 
     def musician_11_condition():
         # Up to the last Sunday: the date can be that same evening
-        return totaldays >= 1
+        return calendar_today() <= 28
 
     def musician_tower_today():
         return dayofweeknumber == 7 and musician_event == 3
@@ -653,8 +654,9 @@ init python:
         return merchant_after_offer_day()
 
     def merchant_11_condition():
-        # Naomi has heard about Endo at the café
-        return flag("merchant_endo_heard")
+        # Naomi has heard about Endo at the café.
+        # The last dance is on Saturday the 27th
+        return flag("merchant_endo_heard") and calendar_today() <= 27
 
     def recipe_sold(dish):
         # Dishes that belong to someone else now (Yujiro's sell path)
@@ -689,11 +691,8 @@ init python:
         return get_musician_action() is not None
 
     def weekend_office_due():
-        # After the dance, his next scene (merchant_12) waits for the 29th
+        # After the dance, his next scene (merchant_12) waits for her last day
         if not unlock_off_bldg or merchant_ending:
-            return False
-        # merchant_11 invites her to a Saturday dance: too late on the last Sunday
-        if encounters["merchant"] == 11 and totaldays == 1:
             return False
         return get_merchant_action() is not None
 
@@ -830,7 +829,10 @@ image fans_less = im.Scale("images/musician/fans_less.png",1920,1080)
 # Set the number of days in the game
 default dayofweek = "Monday"
 default dayofweeknumber = 1
-default totaldays = 28
+# Her last day is Wednesday the 31st (circled on gui/calendar_page.png).
+# totaldays counts down to it. calendar_today() gives today's date.
+define LAST_DAY = 31
+default totaldays = LAST_DAY - 1
 
 # Set day cycle
 default timeslot = 2

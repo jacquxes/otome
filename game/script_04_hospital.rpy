@@ -25,7 +25,7 @@ label hospital:
     if doctor_job == 6:
         call doctor_6
 
-    if doctor_job == 8 and totaldays > 3:
+    if doctor_job == 8 and totaldays > 5:
         call doctor_7
 
     show doctor happyside:
@@ -371,7 +371,7 @@ label doctor_4:
             naomi thinking "Being too direct might do more harm than good, if he's very sick."
         "Be honest":
             $ doctor_choice += 1
-            if totaldays > 8:
+            if totaldays > 10:
                 $ enable_doctor_event_1 = True
             naomi troubled "Just be honest with him."
             doctor "Won't that be too harsh?"

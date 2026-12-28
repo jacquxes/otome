@@ -611,14 +611,14 @@ label merchant_chat_after_dance:
         merchant "...Something like that."
     if flag("merchant_delivery_told"):
         show merchant frownside
-        merchant "The twenty-ninth. Don't forget."
+        merchant "The thirty-first. Don't forget."
         naomi relieved "I won't."
         return
     # He asks her to be there when the wheel arrives (merchant_12)
     $ set_flag("merchant_delivery_told")
-    $ mark_calendar("yujiro_visit", 29)
+    $ mark_calendar("yujiro_visit", LAST_DAY)
     show merchant thinking
-    merchant "Endo is sending something. It arrives on the twenty-ninth."
+    merchant "Endo is sending something. It arrives on the thirty-first."
     naomi troubled "That's my last day."
     show merchant frownside
     merchant "I know."

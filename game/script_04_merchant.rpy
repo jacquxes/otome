@@ -208,11 +208,11 @@ label office_task_hours:
 # After the dance: he asks her to be there when the wheel arrives (merchant_12)
 label office_delivery:
     $ set_flag("merchant_delivery_told")
-    $ mark_calendar("yujiro_visit", 29)
+    $ mark_calendar("yujiro_visit", LAST_DAY)
     merchant "Endo has seen the plans."
     naomi happy "And?"
     show merchant thinking
-    merchant "He's sending something. It arrives on the twenty-ninth."
+    merchant "He's sending something. It arrives on the thirty-first."
     naomi troubled "That's my last day."
     show merchant frownside
     merchant "I know."
@@ -228,7 +228,7 @@ label office_task_roof:
         merchant "...Don't ask."
         return
     if flag("merchant_setback_seen") and flag("merchant_endo_met"):
-        merchant "The roof can wait until the twenty-ninth."
+        merchant "The roof can wait until the thirty-first."
         show merchant resigned
         merchant "...So can I."
         return

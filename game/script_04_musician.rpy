@@ -124,7 +124,10 @@ label imperial_theatre:
                 show fans_less
                 if flag("musician_shamisen_told"):
                     fan "The shamisen... When was that, again?"
-                    naomi happy "In [totaldays] days!"
+                    if totaldays == 1:
+                        naomi happy "Tomorrow!"
+                    else:
+                        naomi happy "In [totaldays] days!"
                     hide fans_less with dissolve
                     naomi relieved "(She wrote it down.)"
                 else:
@@ -145,7 +148,10 @@ label imperial_theatre:
                 naomi happy "Pudding from the Cafe Diamond! It's Hideo's favorite pudding."
                 fan "Did you hear? Hideo-sama will be playing at the Cafe Diamond."
                 fan "Really? When?"
-                naomi happy "It'll be in [totaldays] days."
+                if totaldays == 1:
+                    naomi happy "Tomorrow!"
+                else:
+                    naomi happy "It'll be in [totaldays] days."
                 fan "Let's go and watch him play!"
                 fan "I can't wait!"
                 hide fans_less with dissolve
@@ -1779,7 +1785,7 @@ label musician_9a:
         naomi relieved "Tomorrow, then."
     else:
         naomi relieved "[totaldays] days, then."
-    $ mark_calendar("cafe_concert", 29)
+    $ mark_calendar("cafe_concert", LAST_DAY)
     hide musician
     hide pudding
     with dissolve
@@ -1858,7 +1864,7 @@ label musician_9b_talk:
         musician "I can play at the cafe. Tonight."
     else:
         musician "I can play at the cafe. On the last night of the month."
-        $ mark_calendar("cafe_concert", 29)
+        $ mark_calendar("cafe_concert", LAST_DAY)
     naomi surprised "You'd come back?"
     show musician troubled
     musician "I owe you a night."

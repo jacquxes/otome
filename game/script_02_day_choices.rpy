@@ -376,7 +376,7 @@ label re_evening_time:
     show calendar_wall zorder 2.0:
         xpos 1660 ypos 275 matrixcolor BrightnessMatrix(0.2)
     kirako "And a calendar. I've circled the last day of your stay."
-    naomi thinking "(Four weeks...)"
+    naomi thinking "(A whole month...)"
     hide calendar_wall
     show bedroom_bed zorder 2.0:
         zoom 0.5 xalign 0.0 yalign 1.0 matrixcolor BrightnessMatrix(0.2)
