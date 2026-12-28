@@ -1852,7 +1852,6 @@ label musician_11:
     show musician shy2:
         xalign 0.5
     show cafetableright zorder 3.0
-    with dissolve
     if flag("musician_stays_cellist"):
         naomi happy "How's the orchestra?"
         show musician shy
