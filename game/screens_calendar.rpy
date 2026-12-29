@@ -10,7 +10,7 @@
 ## Events: when Naomi agrees to something, put it on the calendar.
 ##
 ##   $ mark_calendar("dance", next_date(6))   -> this Saturday (1 = Mon, 7 = Sun)
-##   $ mark_calendar("cafe_concert", LAST_DAY) -> her last day
+##   $ mark_calendar("yujiro_visit", LAST_DAY) -> her last day
 ##
 ## New kind of event: add it to calendar_kinds.
 

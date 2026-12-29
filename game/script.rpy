@@ -520,6 +520,16 @@ init python:
         # the cafe night and the rest of the route
         return calendar_today() <= 19
 
+    def musician_8_branch():
+        # Too late for the show: he tells her about it instead
+        return "musician_8" if musician_8_condition() else "musician_8_late"
+
+    def musician_show_missed_today():
+        # The first weekday morning after a show she was never invited to.
+        # Kirako shows her the paper, so she knows to go to the theatre
+        return (encounters["musician"] == 8 and calendar_today() > 20
+            and not flag("musician_paper_seen"))
+
     def musician_cafe_night_today():
         # The Wednesday evening after the show
         return (dayofweeknumber == 3 and flag("musician_show_seen")
@@ -552,6 +562,28 @@ init python:
         # Up to the last Sunday: the date can be that same evening
         return calendar_today() <= 28
 
+    def musician_visit_today():
+        # If he hasn't asked her out yet (musician_11) by the evening of the last
+        # Sunday, the 28th. Also the 29th and 30th, if she only settled things then
+        return encounters["musician"] == 11 and 28 <= calendar_today() < LAST_DAY
+
+    def musician_concert_date():
+        # Hideo's night at the cafe is on the 30th. If he only gave the orchestra
+        # his answer on the 30th or 31st, it's too late for that: the 31st
+        if "musician_answer_day" not in story_flags:
+            return CONCERT_DAY
+        answered = LAST_DAY - story_flags["musician_answer_day"]
+        return CONCERT_DAY if answered < CONCERT_DAY else LAST_DAY
+
+    def musician_concert_days():
+        # Days until it. 0 = tonight
+        return musician_concert_date() - calendar_today()
+
+    def musician_concert_today():
+        # The evening of the 30th (musician_12), whoever she spends the last day with
+        return (encounters["musician"] > 10 and calendar_today() == CONCERT_DAY
+            and musician_concert_days() == 0 and not flag("musician_cafe_show_seen"))
+
     def musician_tower_today():
         return dayofweeknumber == 7 and musician_event == 3
 
@@ -560,7 +592,7 @@ init python:
         3: {"label": "musician_3"},
         5: {"label": "musician_5"},
         7: {"label": "musician_7"},
-        8: {"condition": musician_8_condition, "label": "musician_8"},
+        8: {"branch": musician_8_branch},
         10: {"branch": musician_9_branch},
     }
 
@@ -625,8 +657,9 @@ init python:
     
     def merchant_6_condition():
         # Overnight scene needs a weekday next morning, and skips the evening,
-        # so not on the day of Hideo's cafe night
-        return dayofweeknumber < 5 and totaldays > 1 and not musician_cafe_night_today()
+        # so not on the day of Hideo's cafe night, or when he's coming to ask her out
+        return (dayofweeknumber < 5 and totaldays > 1 and not musician_cafe_night_today()
+            and not musician_visit_today())
 
     def merchant_7_condition():
         # The meeting was the day after merchant_6
@@ -685,8 +718,9 @@ init python:
     def weekend_theatre_due():
         if not unlock_imp_th:
             return False
-        # Not musician_8 on a Saturday: he invites her to "this Saturday"
-        if encounters["musician"] == 8 and dayofweeknumber == 6:
+        # Not musician_8 on a Saturday: he invites her to "this Saturday".
+        # musician_8_late waits for a weekday, after Kirako has shown her the paper
+        if encounters["musician"] == 8 and (dayofweeknumber == 6 or not musician_8_condition()):
             return False
         return get_musician_action() is not None
 
@@ -832,6 +866,8 @@ default dayofweeknumber = 1
 # Her last day is Wednesday the 31st (circled on gui/calendar_page.png).
 # totaldays counts down to it. calendar_today() gives today's date.
 define LAST_DAY = 31
+# Hideo's concert at the cafe: the evening before
+define CONCERT_DAY = LAST_DAY - 1
 default totaldays = LAST_DAY - 1
 
 # Set day cycle

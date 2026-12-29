@@ -166,11 +166,6 @@ label after_work_cafe:
     # Recreate ending scene
     show cafe_plates
 
-    # Kirako's talk about the move closes this shift, so keep Yujiro
-    # away today; merchant_4 then plays on a later shift.
-    $ kirako_talk_due = flag("merchant_new_dish") and not flag("kirako_move_seen")
-    if kirako_talk_due:
-        $ visited_today["merchant"] = True
     $ kirako_theatre_due = encounters["musician"] >= 4 and not flag("kirako_theatre_seen")
     if kirako_theatre_due:
         $ visited_today["musician"] = True
@@ -187,10 +182,7 @@ label after_work_cafe:
     if encounters["merchant"] >= 10 and not flag("merchant_endo_heard") and merchant_after_offer_day():
         call merchant_cafe_endo
 
-    if kirako_talk_due:
-        # Opens with Kirako's interrupted "Thank you for your-"
-        call kirako_move_talk
-    elif kirako_theatre_due:
+    if kirako_theatre_due:
         # Only reached if Naomi stayed to listen in musician_3
         show cafetableright zorder 3.0
         hide kirako
@@ -228,15 +220,15 @@ label after_work_cafe:
             show kirako happy
             kirako "Well. More cake for us."
     # Kirako notices when it's busier than the last shift
-    # (her other talks already have plenty to say, so it waits for the next one)
-    if not kirako_talk_due and not kirako_theatre_due:
+    # (her theatre talk already has plenty to say, so it waits for the next one)
+    if not kirako_theatre_due:
         if cafe_customers > kirako_noticed:
             call expression "kirako_busier_" + str(cafe_customers)
         $ kirako_noticed = cafe_customers
 
     # Hideo's fans leave extra tips
     $ fan_tips = 0
-    if kirako_theatre_due and not kirako_talk_due:
+    if kirako_theatre_due:
         $ fan_tips = TIP_FANS_FIRST
     elif fans_at_cafe() and not kirako_theatre_due:
         $ fan_tips = renpy.random.randint(TIP_FANS_MIN, TIP_FANS_MAX)
@@ -270,7 +262,7 @@ label cafe_afternoon:
             jump asakusa_small
 
 label cafe_evening:
-    if musician_cafe_night_today():
+    if musician_cafe_night_today() or musician_concert_today():
         kirako "Go and freshen up, dear. It's nearly time!"
     else:
         kirako "Have a good rest, dear."
@@ -732,11 +724,9 @@ label kirako_theatre_talk:
     $ change_cafe_health(CAFE_GOOD_NEWS)
     return
 
-# Naomi tells Kirako about the move (after merchant_3)
+# Naomi tells Kirako about the move, right after Kirako tries the steak
+# (called from unlock_steak, with Kirako and the table already showing)
 label kirako_move_talk:
-    show cafetableright zorder 3.0
-    show kirako happy with dissolve
-    kirako "Thank you for your-"
     naomi thinking "(I should tell her about the move.)"
     show kirako pout
     kirako "What's the matter, my dear?"

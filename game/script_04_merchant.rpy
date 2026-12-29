@@ -2285,8 +2285,62 @@ label merchant_dance:
         merchant "Good."
         if get_stage("merchant") >= 2 and not flag("merchant_sold_recipe"):
             merchant "From now on, stay by my side."
-            hide merchant_cutscene_2
             $ persistent.merchant_cutscene_2_unlocked = True
+            window hide
+            $ day_display = False
+            stop music fadeout 2.0
+
+            # Flashback: the real Yujiro asks her the same thing, at the office where they
+            # work. His name, who he is to her, and her answer wait for merchant_final_irl
+            scene black with Pixellate(2.0, 5)
+            show text "{color=#ffffff}The same words. A different room.{/color}":
+                xalign 0.5 yalign 0.5
+            with dissolve
+            pause
+            show text "{color=#ffffff}A glowing screen. Two cups of coffee, gone cold.{/color}":
+                xalign 0.5 yalign 0.5
+            with dissolve
+            pause
+            show text "{color=#ffffff}City lights, far below. I know this view.{/color}":
+                xalign 0.5 yalign 0.5
+            with dissolve
+            pause
+            show text "{color=#ffffff}This is my desk. That one is his.{/color}":
+                xalign 0.5 yalign 0.5
+            with dissolve
+            pause
+            show text "{color=#ffffff}'You don't have to answer now.'{/color}":
+                xalign 0.7 yalign 0.4
+            with dissolve
+            pause
+            show text "{color=#ffffff}That voice. I hear it every day.{/color}":
+                xalign 0.5 yalign 0.8
+            with dissolve
+            pause
+            show text "{color=#ffffff}I turn to him. I can almost see his face.{/color}":
+                xalign 0.5 yalign 0.5
+            with dissolve
+            pause
+            show text "{color=#ffffff}I open my mouth to answer.{/color}":
+                xalign 0.5 yalign 0.8
+            with dissolve
+            pause
+            play sound "<from 4 to 7>ringing.mp3" fadeout 2
+            show text "{color=#ffffff}But all I can hear is ringing.{/color}":
+                xalign 0.5 yalign 0.5
+            with dissolve
+            pause
+            hide text with dissolve
+
+            # Back at the dance hall, framed the same as the glitch that follows
+            image merchant closeup:
+                "merchant happy_suit"
+                zoom 3.5 yalign 0.15 xalign 0.5
+            $ day_display = True
+            show bg dancehall 2:
+                zoom 1.3 xalign 0.5 yalign 0.0 blur 10.0 matrixcolor BrightnessMatrix(-0.1)
+            show merchant closeup
+            with Fade(0.5, 0.0, 1.0)
             # show bg dancehall 2:
             #     zoom 1.3 xalign 0.5 yalign 0.0 blur 10.0 matrixcolor BrightnessMatrix(-0.1)
             #     ease 3.0 xalign 0.0
@@ -2312,7 +2366,6 @@ label merchant_dance:
                 glitch("merchant happy_suit")
                 pause 0.1
                 "merchant happy_suit"
-            stop music
             play sound "<from 4 to 7>ringing.mp3" fadeout 2
             show merchant glitched2
             show bg dancehall 2 as bg_copy at atl_dizzy
@@ -2329,6 +2382,7 @@ label merchant_dance:
             #play music "<from 32>dance.mp3" fadein 1
             merchant "Are you alright?"
             naomi pain "I was dizzy for a moment..."
+            naomi troubled "(That desk... It was mine.)"
             show bg dancehall 2:
                 easeout 1.0 zoom 1.4 xalign 0.5 yalign 0.0 blur 10.0
             show merchant scowlfront_suit:
@@ -2343,7 +2397,6 @@ label merchant_dance:
             stop music fadeout 3
             hide merchant
             $ merchant_dream = True
-            $ write_memory("'From now on, stay by my side.' Something was ringing. Did I ever answer him?")
             $ set_flag("merchant_will_ask")
         else:
             hide merchant_cutscene_2
@@ -2430,7 +2483,7 @@ label merchant_dance:
     with fade
     show cat neutral with moveinbottom
     if naomi_dress == "dress_flapper":
-        if get_stage("merchant") >= 2:
+        if flag("merchant_will_ask"):
             cat "Meow."
             naomi troubled "I know, I'm back early. I had a dizzy spell."
             show cat eyeroll
@@ -2439,6 +2492,24 @@ label merchant_dance:
             show cat happy
             cat "Meow."
             naomi blush "...I didn't say I minded."
+            # The flashback during the dance
+            naomi troubled "But something strange happened."
+            show cat neutral
+            cat "..."
+            naomi thinking "I saw an office, high above the city. I worked there."
+            naomi thinking "Someone sat at the desk next to mine."
+            naomi blush "He asked me the same thing Yujiro did."
+            show cat happy
+            cat "Meow."
+            naomi troubled "No. I almost saw his face."
+            show cat neutral
+            cat "..."
+            naomi troubled "It didn't feel like a dream. It felt like remembering."
+            naomi pain "And I never answered him."
+            $ write_memory("'From now on, stay by my side.' Someone at the next desk said that to me. Did I ever answer him?")
+            show cat eyeroll
+            cat "Meow."
+            naomi blush "...Which one? Either of them."
         else:
             cat "Meow."
             naomi happy "What? I'm not smiling."
@@ -2446,7 +2517,6 @@ label merchant_dance:
             cat "Meow."
             naomi blush "...Maybe a little."
         hide cat with moveoutbottom
-        naomi pain "(As if I'd be able to sleep!)"
         naomi blush "(My heart is still racing...)"
     else:
         cat "Meow."
@@ -2555,11 +2625,14 @@ label merchant_12:
             merchant "There's something I want to ask you."
         naomi blush "..."
         jump merchant_final_irl
-    else:
-        # TODO: an ordinary ending for under 6 points (see claude/route-endings.md)
+    # Relationship ending: 6 points or more, but she sold the recipe
+    elif get_stage("merchant") >= 4:
         show merchant frown
         merchant "There's one more thing."
         jump merchant_final_not
+    # Ordinary ending: under 6 points, on both paths
+    else:
+        jump merchant_ending_ordinary
 
 label merchant_final_irl:
     show merchant resigned
@@ -2842,6 +2915,83 @@ label merchant_final_irl:
     pause
     $ renpy.full_restart()
 
+# Fewer than 6 points: he can't say it, and neither can she.
+# Everything from "Back at the café" can move into the last evening with Kirako
+# once that is written (see claude/route-endings.md)
+label merchant_ending_ordinary:
+    show merchant frownside
+    merchant "..."
+    if flag("merchant_will_ask"):
+        # He asked her at the dance, and said he'd ask again
+        show merchant frown
+        merchant "I said I'd ask again."
+        naomi blush "(Stay by my side...)"
+        show merchant thinkingside
+        merchant "..."
+        naomi troubled "(He's looking at the wheel, not at me.)"
+    show merchant thinkingside
+    merchant "There's an empty desk here."
+    naomi surprised "(It's right next to his.)"
+    naomi smirk "Is that an offer, Director?"
+    show merchant frownside
+    merchant "It's an observation."
+    naomi relieved "It's a nice desk."
+    show merchant frown
+    merchant "...It gets the morning light."
+    window hide
+    pause
+    naomi thinking "(He's waiting for me to say something.)"
+    naomi troubled "(And I'm waiting for him.)"
+    show merchant frownside
+    merchant "Your owner will be wondering where you are."
+    naomi relieved "...She will."
+    show merchant resigned
+    merchant "...Good work, Naomi."
+    naomi relieved "You too."
+    hide merchant with dissolve
+    naomi pain "(Why does that make me want to cry?)"
+
+    # Back at the café
+    stop music fadeout 3.0
+    hide office_table
+    scene bg caferight_empty
+    show cafetableright zorder 3.0
+    show kirako happy:
+        xalign 0.5
+    with Fade(2.0,0.5,0.5)
+    kirako "Well? Did it turn?"
+    naomi happy "All the way round."
+    show kirako pout
+    kirako "And the director? What did he say?"
+    naomi relieved "He said 'good work'."
+    kirako "Is that all?"
+    naomi troubled "It's a lot, from him."
+    kirako "..."
+    show kirako happy
+    if flag("merchant_sold_recipe"):
+        kirako "Well, I've a new sign to put up, and nobody to hold the ladder."
+    else:
+        kirako "Well, we've three months to impress that president."
+    kirako "Naomi dear, do stay with us!"
+    naomi happy "I'll be happy to."
+    show kirako wink
+    kirako "Lovely! I'll cut us some cake."
+    hide kirako with moveoutleft
+    naomi relieved "(The wheel turns. And I have a place to stay.)"
+    naomi thinking "(That empty desk, next to his...)"
+    naomi troubled "(Why does it feel like it was mine?)"
+    $ day_display = False
+    show black1 zorder 10:
+        xalign 0.5 yalign 1.0 #full close
+    show black2 zorder 10:
+        xalign 0.5 yalign 0.0 #full close
+    show text "{color=#ffffff}Game over.{/color}" zorder 11:
+        xalign 0.5 yalign 0.5
+    with Fade(2.0,0.5,0.5)
+    pause
+    $ renpy.full_restart()
+
+# 6 points or more, but she sold the recipe: together, and she never wakes up
 label merchant_final_not:
     show merchant frownside
     if flag("merchant_sold_recipe"):

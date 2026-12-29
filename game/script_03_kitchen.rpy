@@ -117,8 +117,9 @@ label unlock_steak:
     kirako "So? Who's it for?"
     naomi blush "F-for the customers!"
     kirako "Of course, dear."
-    hide kirako with moveoutleft
     hide steak with dissolve
+    call kirako_move_talk
+    hide kirako with moveoutleft
     naomi blush "..."
     naomi thinking "(Now I just need to put it on the menu.)"
     naomi smirk "(Let's see if he calls this 'the same'.)"

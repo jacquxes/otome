@@ -110,16 +110,10 @@ label next_morning:
         #naomi pain "Anyway..."
     if musician_dream == True:
         $ musician_dream = False
-        show cat eyeroll
-        naomi sleepy "Good morning."
-        naomi sleepy "I had a dream..."
         show cat neutral
-        cat "..."
-        naomi troubled "A song that I've forgotten."
-        naomi pain "Such a lonesome tune..."
-        $ write_memory("Dreamt of a song I've forgotten. When I woke up, I thought of Hideo.")
-        naomi thinking "(That music...)"
-        naomi blush "Hideo..."
+        naomi sleepy "I dreamt someone was playing. Right beside me."
+        $ write_memory("Dreamt someone was playing, right beside me. I didn't want it to stop.")
+        naomi blush "...It sounded like Hideo."
         show cat happy
         cat "Meow."
         hide cat with moveoutbottom
@@ -140,9 +134,13 @@ label next_morning:
                 stop music fadeout 3
                 jump office_bldg
         if encounters["musician"] > 10:
-            naomi thinking "We need to get ready for Hideo's performance tonight."
-            naomi happy "It'll be a full house, I'm sure."
-            jump musician_12
+            # His concert was last night (the 30th). It's only tonight if he stays
+            # the cellist and gave his answer too late for that
+            if flag("musician_stays_cellist") and not flag("musician_cafe_show_seen"):
+                naomi thinking "We need to get ready for Hideo's performance tonight."
+                naomi happy "It'll be a full house, I'm sure."
+                jump musician_12
+            jump musician_last_evening
         # He's already said yes to the orchestra, but hasn't been able to tell her
         if encounters["musician"] == 10 and not merchant_ending:
             call musician_9b_last_day
@@ -173,6 +171,27 @@ label next_morning:
         return
     if musician_cafe_night_today():
         naomi happy "It's Wednesday. The cafe night's tonight!"
+    if musician_concert_today():
+        naomi thinking "We need to get ready for Hideo's performance tonight."
+        if flag("musician_stays_cellist"):
+            naomi happy "It'll be a full house, I'm sure."
+        else:
+            naomi thinking "(I wonder how many will come.)"
+    # Hideo's show was on the 20th, and she never got as far as his invitation
+    if musician_show_missed_today():
+        $ set_flag("musician_paper_seen")
+        show table_left zorder 2.0:
+            xalign 1.0 yalign 1.0 zoom 0.5
+        show kirako happy with moveinright
+        kirako "I kept the paper for you, dear. That boy's in it."
+        naomi surprised "Hideo?"
+        kirako "'A triumph at the Imperial Theatre.' That was the twentieth."
+        show kirako pout
+        kirako "They've spelled his name wrong."
+        hide kirako with moveoutright
+        hide table_left with dissolve
+        naomi troubled "(I didn't even know it was that night.)"
+        naomi thinking "(I should go and see him at the theatre.)"
     # Hideo's last chance: after today he says yes to the orchestra
     if musician_last_chance_today():
         $ set_flag("musician_last_chance")
@@ -269,25 +288,13 @@ label weekend_sunday:
     scene bg cafeleft with fade
     if merchant_dream == True:
         $ merchant_dream = False
-        show cat eyeroll
-        naomi sleepy "I had a strange dream."
         show cat neutral
-        cat "Meow."
-        naomi troubled "It felt like I was waking up from a long sleep."
-        naomi thinking "Someone was calling my name..."
-        cat "Meow."
-        naomi thinking "I don't know who. But there was this scent. Cedarwood..."
+        naomi sleepy "I dreamt I was waking up. Someone was calling my name."
         $ write_memory("Dreamt I was waking from a long sleep. Someone was calling my name. That cedarwood again.")
-        naomi blush "Yujiro."
+        naomi blush "...It smelled of cedarwood."
         show cat happy
         cat "Meow."
-        naomi surprised "Ask him? And let him know I was dreaming about him?!"
-        naomi blush "That's too embarrassing!"
-        show cat neutral
-        cat "..."
-        naomi troubled "...You think it means something."
         hide cat with moveoutright
-        naomi pain "(No. I think it means something.)"
     # if merchant_dream == True:
     #     $ merchant_dream = False
     #     show cat eyeroll
@@ -322,6 +329,13 @@ label weekend_sunday:
             naomi blush "The kimono with the artistic pattern reminds me of Hideo... I could wear that."
         else:
             naomi troubled "I should wear a nicer kimono... In case it's a date."
+            naomi thinking "The department store might have one with a bold, artistic print."
+    elif musician_visit_today():
+        # He hasn't asked her yet: he comes this evening (musician_11_visit)
+        naomi thinking "(I wonder what Hideo's doing today.)"
+        if "dress_modern" not in wardrobe_dress:
+            naomi thinking "(Maybe I'll look at kimonos at the department store. Something bold and artistic.)"
+            naomi blush "(...Not for any reason.)"
     menu:
         naomi thinking "Where should I go this morning?"
         "Visit the Imperial Theatre" if weekend_theatre_due():
@@ -360,6 +374,8 @@ label weekend_sunday:
             "Work a shift":
                 call work_cafe_shift
     scene bg cafeleft with fade
+    if musician_visit_today():
+        call musician_11_visit
     if musician_event == 3:
         jump musician_tower
     naomi sleepy "It's been a long day. I'll head to bed."
@@ -436,6 +452,12 @@ label evening_time:
     else:    
         if musician_cafe_night_today():
             call musician_cafe_night
+        if musician_concert_today():
+            call musician_12
+        if musician_visit_today():
+            scene bg cafeleft with fade
+            call musician_11_visit
+            jump musician_tower
         scene bg bedroom with dissolve
         call screen bedroom
 
@@ -523,8 +545,8 @@ label end_day:
                     xalign 0.5 yalign 1.0
                 show black2:
                     xalign 0.5 yalign 0.0
-                # show text "{color=#ffffff}'Naomi... Naomi...'{/color}":
-                #     xalign 0.5 yalign 0.8
+                show text "{color=#ffffff}Someone's playing... close by.{/color}":
+                    xalign 0.5 yalign 0.8
                 with fadehold
                 pause
                 scene bg irl:
@@ -542,7 +564,7 @@ label end_day:
                     easein 3.5 yalign -0.3 #part open
                     pause 0.5
                     easein 2.5 yalign 0.0 #full close
-                show text "{color=#ffffff}This music... where have I heard it?{/color}":
+                show text "{color=#ffffff}Don't stop...{/color}":
                     xalign 0.5 yalign 0.8
                 pause
                 $ day_display = True
