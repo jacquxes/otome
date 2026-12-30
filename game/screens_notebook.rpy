@@ -357,7 +357,7 @@ define notebook_people = {
             _("He waits for me to come by."),
             _("He tells me what he won't tell anyone else."),
         ],
-        "answer": _("My senior. His desk is next to mine."),
+        "answer": _("My senior at work. His desk is next to mine."),
         "answer_short": _("My senior at work."),
     },
 }
