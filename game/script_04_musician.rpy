@@ -2812,7 +2812,7 @@ label musician_ending_cellist_stay:
     show kirako happy
     kirako "Lovely!"
     hide kirako with moveoutleft
-    naomi relieved "(I found a job. And the cafe's full.)"
+    naomi relieved "(I have a place to call home. And the cafe's full.)"
     naomi troubled "(Why does it feel like I'm missing something important?)"
     jump musician_cellist_game_over
 
