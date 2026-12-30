@@ -2766,7 +2766,7 @@ label merchant_final_irl:
         xalign 0.7 yalign 0.3
     with dissolve
     pause
-    show text "{color=#ffffff}My senior. He never said more than he had to.{/color}" zorder 3:
+    show text "{color=#ffffff}My senior at work. He never said more than he had to.{/color}" zorder 3:
         xalign 0.5 yalign 0.8
     with dissolve
     pause
