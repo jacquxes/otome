@@ -93,7 +93,9 @@ init python:
     # "What I have so far": her last memory of each person
     def notebook_rows(awake=None):
         rows = []
-        if clue_found("memory", 2):
+        if clue_found("memory", 4):
+            rows.append(("Kirako", notebook_clues["memory"][3][1]))
+        elif clue_found("memory", 2):
             rows.append(("Kirako", notebook_clues["memory"][1][1]))
         for char in ("musician", "merchant"):
             found = clues_found(char)
@@ -326,6 +328,9 @@ define notebook_clues = {
         ("", "", "I woke up in the cafe."),
         ("", _("She looks familiar."), "Kirako looks familiar."),
         ("", _("A Ferris wheel. She was too scared to look down."), "I rode a Ferris wheel"),
+        # Breakfast on the last day (last_day_breakfast), written with write_memory.
+        # She only sees it when the notebook opens at the end
+        ("", _("She said I don't have to chase anymore. Chase what?"), "Maachan ran out, and my heart"),
     ],
 }
 
