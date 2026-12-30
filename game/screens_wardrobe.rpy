@@ -364,6 +364,7 @@ default init_eyexpos = {}
 screen wardrobe():
     modal True
     zorder 5
+    on "show" action Function(mark_wardrobe_seen)
     image im.Scale("images/bg wardrobe.png",1920,1080)
     imagebutton:
         xpos 611 ypos 170

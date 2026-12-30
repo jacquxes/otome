@@ -1,6 +1,7 @@
 screen inventory():
 
     zorder 5
+    on "show" action Function(mark_bag_seen)
     dismiss action Hide("inventory")
 
     frame:

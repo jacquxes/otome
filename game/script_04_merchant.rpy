@@ -41,6 +41,11 @@ label merchant_office_default:
     if encounters["merchant"] == 10:
         call merchant_office_before_visit
         return
+    # He can still ask her to the dance (see merchant_11_condition)
+    if (encounters["merchant"] == 11 and not flag("merchant_endo_heard")
+            and not flag("merchant_roof_hint_seen") and calendar_today() <= 27):
+        call merchant_office_roof
+        return
 
     $ guy_display = True
     call merchant_task_intro
@@ -1706,6 +1711,8 @@ label merchant_9:
     naomi troubled "And the café?"
     show merchant resigned
     merchant "...There would be no need for one in the store."
+    show merchant frownside
+    merchant "And you'd have to take the steak off your menu."
     naomi pain "(So that's the catch.)"
     show merchant frownside
     merchant "And he wants you to stay on the project."
@@ -1784,11 +1791,12 @@ label merchant_9:
     if flag("merchant_sold_recipe"):
         show merchant frownside
         merchant "The money will come through the office."
+        show merchant frown
+        merchant "Come by when you can. There's still the roof."
         $ guy_display = False
         window hide
-        hide merchant
-        hide steak
-        with dissolve
+        # His steak stays on the table until the end of the scene
+        hide merchant with dissolve
         naomi troubled "(He didn't touch his steak.)"
         show kirako happy with moveinleft:
             xalign 0.5
@@ -1803,9 +1811,12 @@ label merchant_9:
         naomi troubled "...Did we?"
         show kirako happy
         kirako "Never mind, dear. It's a good deal."
-        hide kirako with moveoutleft
+        hide kirako with dissolve
         naomi troubled "(It is a good deal.)"
         naomi pain "(So why doesn't it feel like one?)"
+        naomi troubled "(That was the last steak we'll serve here. It's Fujiya's now.)"
+        window hide
+        hide steak with dissolve
         # The steak belongs to Fujiya now. Today's menu is left as it is.
         python:
             if "Steak" in unlocked_menu:
@@ -1982,15 +1993,38 @@ label merchant_10:
     naomi relieved "(Three months to prove it. We'll make it.)"
     return
 
-# Office: Endo and the dance invite
-label merchant_11:
-    $ encounters["merchant"] += 1
+# Office, before Naomi has heard about Endo at the café: the roof is next, and
+# she'll ask her customers. merchant_11 waits for merchant_cafe_endo
+label merchant_office_roof:
+    call merchant_roof_greeting
+    show merchant frownside
+    merchant "I've asked every builder who'll answer me."
+    show merchant resigned
+    merchant "They all say the rides are too heavy."
+    naomi thinking "(There must be someone who can do it.)"
+    naomi happy "I'll ask at the café. My customers know everyone."
+    show merchant frown
+    merchant "...Tell me what you hear."
+    $ set_flag("merchant_roof_hint_seen")
+    $ guy_display = False
+    window hide
+    hide merchant
+    hide office_table
+    show bg office:
+        xalign 0.8 yalign 0.0 zoom 1.0
+    with fade
+    naomi thinking "(I should work a shift, and listen to what the customers say.)"
+    return
+
+# The first office visit after merchant_10, or after the recipe is sold.
+# Played by merchant_office_roof or merchant_11, whichever comes first
+label merchant_roof_greeting:
     show merchant thinking:
         xalign 0.65 yalign 0.23 zoom 0.3
     show office_table:
         xalign 0.8 yalign 1.0 zoom 0.5
     naomi happy "Good morning!"
-    if flag("merchant_sold_recipe"):
+    if flag("merchant_sold_recipe") and not flag("merchant_roof_hint_seen"):
         show merchant frown:
             xalign 0.65 yalign 0.23 zoom 0.3
         merchant "Miss Naomi. Good morning."
@@ -2005,6 +2039,8 @@ label merchant_11:
     show merchant frown:
         linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
     $ guy_display = True
+    if flag("merchant_roof_hint_seen"):
+        return
     if flag("merchant_sold_recipe"):
         menu:
             naomi troubled "(Miss Naomi...?)"
@@ -2026,12 +2062,19 @@ label merchant_11:
         merchant "The recipe is settled. The roof isn't."
     else:
         merchant "The café is settled. The roof isn't."
+    return
+
+# Office: Endo and the dance invite
+label merchant_11:
+    $ encounters["merchant"] += 1
+    call merchant_roof_greeting
     show merchant frownside
     merchant "You look like you have something to tell me."
     naomi happy "About the roof!"
-    show merchant frown
-    merchant "I said one thing at a time."
-    merchant "...This is the next thing."
+    if not flag("merchant_roof_hint_seen"):
+        show merchant frown
+        merchant "I said one thing at a time."
+        merchant "...This is the next thing."
 
     # Endo
     naomi thinking "There's a man called Endo. He builds fairground machines."
@@ -2096,7 +2139,10 @@ label merchant_11:
 label merchant_dance:
 
     # Pickup at cafe
-    scene bg cafeleft with dissolve
+    scene bg cafeleft
+    show table_left zorder 2.0:
+        xalign 1.0 yalign 1.0 zoom 0.5
+    with dissolve
     show kirako happy with moveinright
     kirako "Yujiro's here for your date."
     naomi blush "It's not a date!"
@@ -2122,6 +2168,7 @@ label merchant_dance:
         "Meet Yujiro":
             naomi happy "I'm ready."
 
+    hide table_left
     show bg caferight
     show cafetableright zorder 3.0
     show merchant frownside_suit:
@@ -2458,7 +2505,9 @@ label merchant_dance:
             show bg dancehall 2:
                 ease 3.0 xalign 1.0 yalign 0.0
                 ease 3.0 xalign 0.5 yalign 0.0
+            # As close as he was before the picture
             show merchant happy_suit:
+                zoom 3.5 xalign 0.5 yalign 0.15 matrixcolor BrightnessMatrix(-0.05)
                 pause 3.0
                 xzoom -1.0
             naomi blush "(If only this moment could last forever!)"
@@ -2593,7 +2642,7 @@ label merchant_12:
     image model_wheel = "images/merchant/ferris_wheel.png"
     show model_wheel zorder 3.0 with dissolve:
         xanchor 0.5 yanchor 0.5 xpos 0.25 ypos 0.65
-    naomi happy "Good morning!"
+    naomi happy "I'm here!"
     show merchant surprised:
         xalign 0.65 yalign 0.23 zoom 0.3
     merchant "Naomi. Come here. Quickly."
@@ -2668,6 +2717,10 @@ label merchant_12:
     hide model_wheel with dissolve
     $ guy_display = False
 
+    # She's spending the evening with Hideo: only a goodbye
+    if story_flags.get("last_evening") == "musician":
+        jump merchant_goodbye
+
     # Real-world ending: kept the deal (key choice) and 6 points or more
     if not flag("merchant_sold_recipe") and get_stage("merchant") >= 4:
         show merchant frownside
@@ -2687,6 +2740,33 @@ label merchant_12:
     # Ordinary ending: under 6 points, on both paths
     else:
         jump merchant_ending_ordinary
+
+# The afternoon of her last day, if she's spending the evening with Hideo.
+# Called through merchant_12 from last_day_goodbyes, so it returns there
+label merchant_goodbye:
+    show merchant frownside
+    if get_stage("merchant") >= 4:
+        merchant "You have somewhere to be."
+        naomi surprised "How did you know?"
+        show merchant thinkingside
+        merchant "You've looked at the clock four times."
+        naomi troubled "You counted?"
+        show merchant resigned
+        merchant "...Go. You'll be late."
+    else:
+        show merchant thinkingside
+        merchant "There's an empty desk here."
+        naomi smirk "Is that an offer, Director?"
+        show merchant frownside
+        merchant "It's an observation."
+    show merchant resigned
+    merchant "...Good work, Naomi."
+    naomi relieved "You too."
+    hide merchant
+    hide office_table
+    with dissolve
+    naomi pain "(Why does that make me want to cry?)"
+    return
 
 label merchant_final_irl:
     show merchant resigned

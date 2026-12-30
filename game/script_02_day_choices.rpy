@@ -118,21 +118,13 @@ label next_morning:
         hide cat with moveoutbottom
     if totaldays == 0:
         call last_day_breakfast
-        # Both routes reached the end. She only chooses if she has 6 points or more
-        # (stage 4) with both. If it's only Yujiro, she goes to him.
-        if encounters["musician"] > 10 and merchant_ending and get_stage("merchant") >= 4:
-            if get_stage("musician") >= 4:
-                menu:
-                    naomi thinking "(It's my last day here. Who do I want to spend it with?)"
-                    "Hideo, at the cafe tonight":
-                        pass
-                    "Yujiro, at his office":
-                        stop music fadeout 3
-                        jump office_bldg
-            else:
-                naomi thinking "(Yujiro's waiting for me at the office.)"
-                stop music fadeout 3
-                jump office_bldg
+        # The goodbyes decide who she spends the evening with. She only chooses
+        # if she has 6 points or more (stage 4) with both
+        call last_day_goodbyes
+        if story_flags["last_evening"] == "merchant":
+            naomi thinking "(Yujiro's waiting for me at the office.)"
+            stop music fadeout 3
+            jump office_bldg
         if encounters["musician"] > 10:
             # His concert was last night (the 30th). It's only tonight if he stays
             # the cellist and gave his answer too late for that
@@ -145,32 +137,8 @@ label next_morning:
         if encounters["musician"] == 10 and not merchant_ending:
             call musician_9b_last_day
             jump musician_12
-        if merchant_ending == True:
-            naomi thinking "(Yujiro will be at the office.)"
-            jump office_bldg
-        show kirako pout with moveinright        
-        show table_left:
-            xalign 1.0 yalign 1.0 zoom 0.5
-        kirako "Oh Naomi, how time flies!" 
-        kirako "I can't believe it's been a month already."
-        naomi relieved "It feels like yesterday that I arrived."
-        show kirako happy
-        kirako "You're always welcome here, remember that."
-        naomi happy "Thank you, I'll be back!"
-        naomi thinking "(I wonder what happened to Maachan....)"
-        stop music fadeout 3
-        $ day_display = False
-        show black1:
-            xalign 0.5 yalign 1.0 #full close
-        show black2:
-            xalign 0.5 yalign 0.0 #full close
-        with Fade(2.0,0.5,0.5)
-        call notebook_ending()
-        show text "{color=#ffffff}Game over.{/color}":
-            xalign 0.5 yalign 0.5
-        with Fade(2.0,0.5,0.5)
-        pause
-        return
+        # She finished neither story: the Kirako endings (script_06_kirako.rpy)
+        jump kirako_last_evening
     if musician_cafe_night_today():
         naomi happy "It's Wednesday. The cafe night's tonight!"
     if musician_concert_today():
@@ -223,7 +191,7 @@ label next_morning:
 # THE LAST DAY, WEDNESDAY THE 31ST
 # ============================================
 # Called first thing from next_morning. The cafe's closed: breakfast with Kirako.
-# TODO: the afternoon goodbyes go after this
+# The afternoon is last_day_goodbyes
 label last_day_breakfast:
     scene bg caferight_empty
     show cafetableright zorder 3.0
@@ -296,6 +264,7 @@ label last_day_breakfast:
 
     # Maachan slips out, like the day of the accident
     show kirako pout:
+        zoom 1.0
         linear 0.5 xalign 0.3
     show cat neutral zorder 4.0 with moveinbottom
     cat "Meow."
@@ -323,6 +292,199 @@ label last_day_breakfast:
 
     # next_morning carries on in its usual spot
     scene bg cafeleft with fade
+    return
+
+# After breakfast: the goodbyes. Who she spends the evening with is decided
+# first, because he doesn't come by to say goodbye. next_morning reads
+# story_flags["last_evening"]: "musician", "merchant" or None
+label last_day_goodbyes:
+    $ timeslot = 1
+    scene bg caferight_empty
+    show cafetableright zorder 3.0
+    show kirako happy
+    with Fade(1.0,0.5,1.0)
+    customer "The sign says closed."
+    naomi happy "It is. Come in."
+    show bg caferight_base with dissolve
+    customer "We brought you a cake."
+    show kirako pout
+    kirako "You brought cake to a cafe?"
+    show kirako happy
+    kirako "...What kind?"
+
+    python:
+        hideo_done = encounters["musician"] > 10
+        hideo_close = hideo_done and get_stage("musician") >= 4
+        yujiro_close = merchant_ending and get_stage("merchant") >= 4
+        if yujiro_close and not hideo_close:
+            story_flags["last_evening"] = "merchant"
+        elif hideo_done:
+            story_flags["last_evening"] = "musician"
+        elif merchant_ending:
+            story_flags["last_evening"] = "merchant"
+        else:
+            story_flags["last_evening"] = None
+
+    # 6 points or more with both: she chooses
+    if hideo_close and yujiro_close:
+        scene bg caferight_empty
+        show cafetableright zorder 3.0
+        show kirako happy
+        with fade
+        kirako "And where will you be tonight, dear?"
+        menu:
+            naomi thinking "(It's my last day here. Who do I want to spend it with?)"
+            "Hideo, at the cafe tonight":
+                $ story_flags["last_evening"] = "musician"
+            "Yujiro, at his office":
+                $ story_flags["last_evening"] = "merchant"
+
+    # Hideo, if she isn't seeing him tonight. If the count is 10 and she never
+    # got to the dance, he comes by himself later (musician_9b_last_day)
+    if (encounters["musician"] >= 1 and story_flags["last_evening"] != "musician"
+            and not (encounters["musician"] == 10 and not merchant_ending)):
+        call last_day_goodbye_musician
+
+    # Yujiro, if she isn't seeing him tonight
+    if merchant_ending and story_flags["last_evening"] != "merchant":
+        # His wheel, then merchant_goodbye
+        naomi thinking "(Yujiro asked me to be there when it arrives.)"
+        $ visit_place("office")
+        scene bg office:
+            xalign 0.8 yalign 0.0
+        with fade
+        call merchant_12
+    elif encounters["merchant"] >= 3 and not merchant_ending:
+        call last_day_goodbye_merchant
+
+    # Evening. next_morning carries on in its usual spot
+    $ timeslot = 0
+    scene bg cafeleft with fade
+    if story_flags["last_evening"]:
+        naomi troubled "(Maachan still isn't back.)"
+    return
+
+label last_day_goodbye_musician:
+    scene bg caferight_empty
+    show cafetableright zorder 3.0
+    with fade
+
+    # His story isn't finished
+    if encounters["musician"] <= 10:
+        show musician shy with dissolve:
+            xalign 0.5
+        musician "Kirako said it's your last day."
+        naomi happy "One last pudding?"
+        window hide
+        show expression "images/cafe/Pudding.png" as goodbye_pudding zorder 3.0:
+            xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+            easein 1.0 ypos 0.7 zpos 0
+        pause
+        show musician shy2
+        musician "...It won't be the same."
+        # What he said when they met (musician_0)
+        naomi smirk "The pudding's the same either way."
+        show musician shy
+        musician "I didn't mean the pudding."
+        naomi blush "..."
+        hide musician
+        hide goodbye_pudding
+        with dissolve
+        return
+
+    if flag("musician_stays_cellist"):
+        # Under 6 points: he left with the orchestra last night
+        if get_stage("musician") < 4 and flag("musician_cafe_show_seen"):
+            show fans_less with dissolve
+            fan "Hideo-sama asked me to give you this."
+            window hide
+            show ticket_front_new zorder 4:
+                xalign 0.6 yalign 0.6 zpos 0 zoom 0.5
+                easein 1.0 xalign 0.5 yalign 0.7 zpos 400 zoom 1.0
+            pause
+            naomi thinking "(A concert ticket. There are notes on the back, in pencil.)"
+            naomi troubled "(It's our song. It stops halfway.)"
+            hide ticket_front_new
+            hide fans_less
+            with dissolve
+            return
+        show musician shy with dissolve:
+            xalign 0.5
+        naomi relieved "I saved you a pudding."
+        window hide
+        show expression "images/cafe/Pudding.png" as goodbye_pudding zorder 3.0:
+            xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+            easein 1.0 ypos 0.7 zpos 0
+        pause
+        show musician happy
+        naomi thinking "(He's tapping on the table. It's our song.)"
+        show musician shy2
+        musician "...I still don't know how it ends."
+        naomi troubled "(Neither do I.)"
+        hide musician
+        hide goodbye_pudding
+        with dissolve
+        return
+
+    show musician shy with dissolve:
+        xalign 0.5
+    # Under 6 points
+    if get_stage("musician") < 4:
+        musician "There's a tea house in Ueno. They've asked me to play there."
+        naomi surprised "The shamisen?"
+        show musician shy2
+        musician "...Every week. It only has nine chairs."
+        naomi relieved "That's plenty."
+        show musician happy
+        musician "...Yeah. It is."
+        hide musician with dissolve
+        return
+
+    # 6 points or more, but she's going to Yujiro. On the 30th he said he'd
+    # saved something for her (musician_12_goodnight): it's the seat
+    if flag("musician_cafe_show_seen"):
+        naomi surprised "Hideo? You said this evening."
+    else:
+        naomi surprised "Hideo?"
+    musician "Kirako said you were heading out tonight."
+    naomi troubled "..."
+    show musician happy
+    musician "It's alright."
+    show musician shy2
+    musician "I saved you a seat. Do you have time for one song?"
+    naomi relieved "I have time."
+    # TODO: the shamisen recording
+    window hide
+    pause
+    naomi thinking "(Why does this feel like after school?)"
+    show musician happy
+    musician "Go on. You'll be late."
+    hide musician with dissolve
+    return
+
+# Yujiro's story isn't finished
+label last_day_goodbye_merchant:
+    scene bg caferight_empty
+    show cafetableright zorder 3.0
+    with fade
+    show merchant frownside with dissolve:
+        xalign 0.5
+    merchant "A coffee."
+    window hide
+    show expression "images/cafe/Coffee.png" as goodbye_coffee zorder 3.0:
+        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+        easein 1.0 ypos 0.7 zpos 0
+    pause
+    naomi smirk "Business nearby?"
+    show merchant thinkingside
+    merchant "...I'll have to find another café."
+    naomi relieved "There are plenty on this street."
+    show merchant frown
+    merchant "They all taste the same."
+    naomi blush "..."
+    hide merchant
+    hide goodbye_coffee
+    with dissolve
     return
 
 ## shorten weekend if no event, if dream provide end location as an option

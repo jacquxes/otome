@@ -490,20 +490,14 @@ label casual_musician_after_tower:
         $ set_flag("musician_thirtieth_asked")
         if relationship_points["musician"] >= 6:
             show musician thinking
-            if musician_concert_days() == 0:
-                musician "Where will you be? Tonight."
-            else:
-                musician "Where will you be? On the thirtieth."
+            musician "Where will you be? On the thirtieth."
             naomi smirk "Carrying pudding, probably."
             show musician shy
             musician "...Somewhere I can see you?"
             naomi blush "..."
         else:
             show musician shy
-            if musician_concert_days() == 0:
-                musician "Will you be there? Tonight."
-            else:
-                musician "Will you be there? On the thirtieth."
+            musician "Will you be there? On the thirtieth."
             naomi smirk "I work here, Hideo."
             show musician happy
             musician "...Good."
@@ -647,7 +641,10 @@ label merchant_chat_after_visit:
 
 # Before the dance
 label merchant_chat_before_dance:
-    merchant "Saturday."
+    if dayofweeknumber == 6:
+        merchant "Tonight."
+    else:
+        merchant "Saturday."
     naomi happy "I haven't forgotten."
     show merchant frown
     merchant "I didn't come to remind you."

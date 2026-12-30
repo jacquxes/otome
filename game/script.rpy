@@ -513,7 +513,10 @@ init python:
 
     def musician_casual_paused():
         show_window = (flag("musician_show_seen") or musician_show_today()) and encounters["musician"] < 10
-        return show_window or musician_tower_today() or musician_answer_given()
+        # From the day Kirako passes on his message (he's at the theatre, giving
+        # his answer), and on the day of his concert at the cafe
+        answer_window = encounters["musician"] == 10 and flag("musician_last_chance")
+        return show_window or musician_tower_today() or answer_window or musician_concert_today()
 
     def musician_8_condition():
         # The last show is on Saturday the 20th, which leaves time for

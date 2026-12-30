@@ -1,0 +1,320 @@
+## The Kirako endings ##########################################################
+## For players who finished neither Hideo's nor Yujiro's story. Jumped to from
+## next_morning, after last_day_goodbyes.
+##
+##   3 points or more with two people -> kirako_ending_irl    (she wakes up)
+##   if not, the cafe is doing well   -> kirako_ending_stay   (she stays)
+##   if not                           -> kirako_ending_home   (she goes home)
+
+define station_master = Character("Station Master", color="#000000")
+
+init python:
+
+    def kirako_enough_points():
+        return len([c for c in relationship_points if relationship_points[c] >= 3]) >= 2
+
+    # 5 customers or more, or Yujiro's story has made the cafe safe
+    def kirako_cafe_well():
+        return (cafe_health >= CAFE_BUSY or flag("merchant_sold_recipe")
+            or flag("merchant_father_approved"))
+
+label kirako_last_evening:
+    stop music fadeout 3.0
+    scene bg caferight_empty
+    show cafetableright zorder 3.0
+    show kirako happy
+    with Fade(2.0,0.5,0.5)
+    kirako "Sit with me, dear. These sums won't do themselves."
+    naomi troubled "Maachan still isn't back."
+    kirako "Maachan knows the way home."
+    show kirako pout
+    kirako "Now. Rent. Flour. Eggs..."
+    window hide
+    pause
+    if kirako_cafe_well():
+        kirako "That can't be right. I'll count it again."
+        naomi troubled "Is it bad?"
+        show kirako happy
+        kirako "...We're staying open, Naomi."
+        naomi happy "..."
+    else:
+        kirako "..."
+        show kirako happy
+        kirako "Well! We had some lovely cake, didn't we?"
+        naomi troubled "Kirako... I'm sorry."
+        kirako "Whatever for? It was a lovely month."
+    if kirako_enough_points():
+        jump kirako_ending_irl
+    if kirako_cafe_well():
+        jump kirako_ending_stay
+    jump kirako_ending_home
+
+# ============================================
+# 1. SHE WAKES UP
+# ============================================
+label kirako_ending_irl:
+    show kirako happy:
+        zoom 1.0
+        linear 0.5 xalign 0.2
+    show cat neutral zorder 4.0 with moveinright
+    cat "Meow."
+    naomi surprised "Maachan!"
+    naomi pain "(My feet want to run.)"
+    window hide
+    pause
+    # The opening, turned around: she stops chasing, and the cat comes to her
+    naomi relieved "...I'm not going to chase you."
+    naomi thinking "(I hold out my hand. And I wait.)"
+    window hide
+    show cat happy zorder 4.0:
+        zoom 1.0
+        ease 1.5 xalign 0.6
+    pause 2.0
+    cat "Meow."
+    naomi happy "There you are."
+    # kirako glitched2 is in last_day_breakfast
+    show kirako glitched2:
+        zoom 1.0 xalign 0.2
+    kirako "There you are, Naomi."
+
+    # Waking sequence (same shape as musician_ending_irl)
+    $ day_display = False
+    window hide
+    scene black with Pixellate(2.0,5)
+    show text "{color=#ffffff}'Naomi dear, could you take Maachan to the vet for me?'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    show text "{color=#ffffff}The lady next door. She always had cake.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    # As at breakfast (last_day_breakfast)
+    show text "{color=#ffffff}'Cake for breakfast? Who's going to stop us?'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    show text "{color=#ffffff}I only let go for a second.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    # The opening
+    show text "{color=#ffffff}My shoes pound against the road.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}Then there was nothing.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}What was her name?{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}'I'm Kirako!'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    hide text with dissolve
+
+    # Hospital scene
+    show bg irl
+    show black1 zorder 2:
+        xalign 0.5 yalign 1.0 #full close
+        easein 3.5 yalign 1.3 #part open
+        pause 0.5
+        easeout 2.5 yalign 3.5 #full open
+    show black2 zorder 2:
+        xalign 0.5 yalign 0.0 #full close
+        easein 3.5 yalign -0.3 #part open
+        pause 0.5
+        easeout 2.5 yalign -2.5 #full open
+    show kirako pout zorder 1:
+        zoom 2.0 yalign 0.0 xalign 0.1
+    show expression Text("Kirako...", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.5 yalign 0.8
+    pause
+    hide black1
+    hide black2
+    hide text
+    show kirako happy zorder 1:
+        zoom 2.0 yalign 0.0 xalign 0.1
+    show expression Text("'Naomi! Bless me, you're awake!'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show expression Text("Where...am I?", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.9 yalign 0.8
+    pause
+    show kirako pout zorder 1:
+        zoom 2.0 yalign 0.0 xalign 0.1
+    show expression Text("'The hospital, dear. You've been out for two days.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show expression Text("Maachan...?", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.9 yalign 0.8
+    pause
+    show kirako wink zorder 1:
+        zoom 2.0 yalign 0.0 xalign 0.1
+    show expression Text("'Shh. Don't tell the nurses.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    hide text
+    show cat happy zorder 1:
+        xalign 0.85
+    with moveinbottom
+    show expression Text("'Meow.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.5 yalign 0.8
+    pause
+    hide cat with moveoutbottom
+    show kirako pout zorder 1:
+        zoom 2.0 yalign 0.0 xalign 0.1
+    show expression Text("'The vet brought you both in.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show expression Text("'I should never have asked you to go.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show expression Text("I'd do it again.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.9 yalign 0.8
+    pause
+    show expression Text("I had a dream about you. You had a cafe.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show expression Text("'...I've always wanted one.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show kirako happy zorder 1:
+        zoom 2.0 yalign 0.0 xalign 0.1
+    show expression Text("'Was it any good?'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show expression Text("The cake was.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.9 yalign 0.8
+    pause
+    show kirako wink zorder 1:
+        zoom 2.0 yalign 0.0 xalign 0.1
+    show expression Text("'Rest, dear. I'll go get the doctor.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    scene black with Dissolve(2.0)
+
+    # A few months later
+    # TODO: a final picture, like the other real-world endings have
+    play music "<from 1 to 79.5>spring.mp3" fadein 3 loop
+    show text "{color=#ffffff}A few months later, Kirako opened a small cafe.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    show text "{color=#ffffff}I help out on Sundays.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    # Hideo and Yujiro, as she knows them in real life
+    show text "{color=#ffffff}Someone I knew at school came in for pudding, with a shamisen on his back.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    show text "{color=#ffffff}My senior from work ordered a coffee. He said it tasted the same as everyone else's.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    show text "{color=#ffffff}He came back the next day.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    show text "{color=#ffffff}Maachan has the best chair.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    show text "{color=#ffffff}And this time, nobody had to run.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    hide text with dissolve
+    stop music fadeout 3
+    call notebook_ending(awake=True)
+    show text "{color=#ffffff}Thank you for playing!{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with Fade(2.0,0.5,0.5)
+    pause
+    $ renpy.full_restart()
+
+# ============================================
+# 2. SHE STAYS WITH THE CAFE
+# ============================================
+label kirako_ending_stay:
+    show kirako pout
+    kirako "Naomi dear, do stay with us!"
+    naomi happy "I'd love to."
+    show kirako happy
+    kirako "Then you'll need this. Next month's calendar."
+    naomi relieved "(Nothing's circled.)"
+    show kirako happy:
+        zoom 1.0
+        linear 0.5 xalign 0.2
+    show cat neutral zorder 4.0 with moveinright
+    cat "Meow."
+    naomi surprised "Maachan!"
+    show kirako wink:
+        zoom 1.0 xalign 0.2
+    kirako "What did I tell you? Maachan always comes back."
+    naomi relieved "(I've found a place to call home.)"
+    window hide
+    pause
+    naomi troubled "(So why do I feel like I'm still chasing something?)"
+    jump kirako_game_over
+
+# ============================================
+# 3. SHE GOES HOME
+# ============================================
+label kirako_ending_home:
+    kirako "Hana-chan will be so glad to have you back."
+    naomi relieved "I'll write to you."
+    show kirako wink
+    kirako "You'd better, dear."
+
+    # At the station. The zoom hides the white edge of the picture
+    scene bg station:
+        xalign 0.5 yalign 0.5 zoom 1.1
+    with Fade(2.0,0.5,0.5)
+    station_master "Where to, miss?"
+    naomi happy "Home, please."
+    station_master "And where's that?"
+    naomi troubled "..."
+    window hide
+    pause
+    naomi relieved "(It'll come to me on the way.)"
+    show cat neutral with moveinright
+    cat "Meow."
+    naomi surprised "(Maachan? All the way here?)"
+    window hide
+    pause
+    naomi troubled "(...Maachan isn't coming with me.)"
+    $ day_display = False
+    window hide
+    scene black with Dissolve(2.0)
+    show text "{color=#ffffff}The train pulls away. One by one, the lights go out.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    # The last line of the opening
+    show text "{color=#ffffff}Then there is nothing.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    hide text with dissolve
+    jump kirako_game_over
+
+label kirako_game_over:
+    $ day_display = False
+    show black1 zorder 10:
+        xalign 0.5 yalign 1.0 #full close
+    show black2 zorder 10:
+        xalign 0.5 yalign 0.0 #full close
+    with Fade(2.0,0.5,0.5)
+    call notebook_ending()
+    show text "{color=#ffffff}Game over.{/color}" zorder 11:
+        xalign 0.5 yalign 0.5
+    with Fade(2.0,0.5,0.5)
+    pause
+    $ renpy.full_restart()

@@ -93,7 +93,10 @@ init python:
     # "What I have so far": her last memory of each person
     def notebook_rows(awake=None):
         rows = []
-        if clue_found("memory", 4):
+        # The Kirako ending where she wakes up (kirako_ending_irl)
+        if awake == "kirako":
+            rows.append(("Kirako", _("My neighbour. It was her cat.")))
+        elif clue_found("memory", 4):
             rows.append(("Kirako", notebook_clues["memory"][3][1]))
         elif clue_found("memory", 2):
             rows.append(("Kirako", notebook_clues["memory"][1][1]))
@@ -305,6 +308,8 @@ init python:
         if tomorrow > 27:
             return ("office_late", "The last Saturday dance is over. Drop by Yujiro's office anyway.")
         if not flag("merchant_endo_heard"):
+            if flag("merchant_sold_recipe") and not flag("merchant_roof_hint_seen"):
+                return ("roof_next", "Yujiro's roof can't hold the rides. See him at his office, and listen to what the customers say at the cafe.")
             return ("hear_endo", "Yujiro's roof can't hold the rides. Work a shift, and listen to what the customers say.")
         return ("office_11", "Tell Yujiro about Mr Endo, at his office.")
 
@@ -387,11 +392,37 @@ define notebook_crop = {
     "merchant": (410, 110, 800, 800),
 }
 
+# The dishes he can have as his usual: name, picture, and the part of it with the dish
+define notebook_menu = {
+    "Pudding": (_("Pudding"), "images/cafe/Pudding.png", (279, 53, 708, 453)),
+    "Coffee": (_("Coffee"), "images/cafe/Coffee.png", (383, 144, 488, 310)),
+    "Steak": (_("Steak"), "images/cafe/Steak.png", (140, 138, 973, 422)),
+}
+
+init python:
+    # Naomi only writes down what he has already ordered
+    def notebook_dishes(page):
+        found = []
+        if page == "musician" and encounters["musician"] >= 1:
+            found.append("Pudding")
+        if page == "merchant":
+            if encounters["merchant"] >= 2:
+                found.append("Coffee")
+            # He tastes it in merchant_4. If she sells the recipe, it's off the menu
+            if encounters["merchant"] >= 5 and "Steak" in unlocked_menu:
+                found.append("Steak")
+        return [notebook_menu[dish] for dish in found]
+
 # How high each note sits on Hideo's line of music
 define notebook_tune = [30, 15, 45, 0, 30, 60, 15, 45, 0]
 
 # How crooked each of Yujiro's seals is
 define notebook_tilt = [-6, 4, -2, 7, -4, 3, -7, 2, 5]
+
+# The middle of each of his squares: five, then four. If his route gets more than
+# nine good choices in one playthrough, add a square here and a tilt above.
+define notebook_squares = [(88, 55), (204, 55), (320, 55), (436, 55), (552, 55),
+    (146, 171), (262, 171), (378, 171), (494, 171)]
 
 # The "!" for something new: the same tag and bounce as on the map
 # x, y = its middle
@@ -427,7 +458,7 @@ screen notebook_spread(page, after=False, answer=False, awake=None):
             size 40 font gui.text_font color "#3b2a1a" textalign 0.5
     else:
         fixed:
-            xpos 555 xanchor 0.5 ypos 215
+            xpos 430 xanchor 0.5 ypos 215
             xysize (380, 380)
             at transform:
                 rotate_pad False rotate -2
@@ -435,6 +466,7 @@ screen notebook_spread(page, after=False, answer=False, awake=None):
             add Solid("#fffdf6")
             add Solid("#cdb892") xpos 14 ypos 14 xysize (352, 352)
             add Transform(notebook_photo(page), crop=notebook_crop[page], xysize=(352, 352)) xpos 14 ypos 14
+        use notebook_order(page)
         text notebook_people[page]["now"][get_stage(page)]:
             xpos 555 xanchor 0.5 ypos 625 xmaximum 620
             size 34 font gui.text_font color "#3b2a1a" textalign 0.5
@@ -448,11 +480,16 @@ screen notebook_spread(page, after=False, answer=False, awake=None):
                 for i in range(marks):
                     add "musician_note" zoom 0.42 anchor (26, 71) xpos (45 + i * 68) ypos (90 - notebook_tune[i % 9])
         else:
-            # One seal for each good choice
+            # A square for each good choice there is (9), and his seal in the ones she made
             fixed:
                 xpos 235 ypos 725
-                for i in range(marks):
-                    add "merchant_seal" zoom 0.5 rotate notebook_tilt[i % 9] anchor (0.5, 0.5) xpos (64 + (i % 5) * 128 + (i // 5) * 64) ypos (55 + (i // 5) * 112)
+                for x, y in notebook_squares:
+                    add Solid("#3b2a1a88") anchor (0.5, 0.5) pos (x, y - 51) xysize (105, 3)
+                    add Solid("#3b2a1a88") anchor (0.5, 0.5) pos (x, y + 51) xysize (105, 3)
+                    add Solid("#3b2a1a88") anchor (0.5, 0.5) pos (x - 51, y) xysize (3, 99)
+                    add Solid("#3b2a1a88") anchor (0.5, 0.5) pos (x + 51, y) xysize (3, 99)
+                for i, (x, y) in enumerate(notebook_squares[:marks]):
+                    add "merchant_seal" zoom 0.45 rotate notebook_tilt[i] anchor (0.5, 0.5) pos (x, y)
 
     ## Right page
     if page == "memory":
@@ -535,6 +572,30 @@ screen notebook_spread(page, after=False, answer=False, awake=None):
                 xpos 1110 ypos 830 xmaximum 600
                 size 31 font gui.text_font color "#3b2a1a" line_spacing 2
 
+# What he usually has at the cafe, beside his photo. "?" until he has ordered it.
+screen notebook_order(page):
+    $ dishes = notebook_dishes(page)
+    vbox:
+        xpos 765 xanchor 0.5 ypos 228
+        text _("Usual order"):
+            xalign 0.5
+            size 38 font "Staatliches-Regular.ttf" color "#3b2a1a"
+        null height 12
+        if dishes:
+            for name, picture, crop in dishes:
+                add Transform(picture, crop=crop, xysize=(210, 135 if len(dishes) == 1 else 100), fit="contain") xalign 0.5
+                text name:
+                    xalign 0.5
+                    size 32 font gui.text_font color "#3b2a1a"
+                null height 10
+        else:
+            fixed:
+                xalign 0.5 xysize (170, 135)
+                add Solid("#3b2a1a16")
+                text "?":
+                    align (0.5, 0.5)
+                    size 40 font gui.text_font color "#3b2a1a66"
+
 screen notebook_heading(words, y):
     text words:
         xpos 1010 ypos y
@@ -553,6 +614,24 @@ screen notebook():
     zorder 5
 
     add Solid("#1a100acc")
+
+    ## Tap anywhere outside the book to close it, like the calendar
+    button:
+        xysize (1920, 1080)
+        background None
+        keyboard_focus False
+        action Hide("notebook")
+
+    ## ...but not the pages, or the gaps around the tabs
+    for spot in ((130, 60, 1660, 960), (1770, 130, 150, 90 * len(notebook_pages()) + 24)):
+        button:
+            area spot
+            background None
+            keyboard_focus False
+            hover_sound None
+            activate_sound None
+            action NullAction()
+
     use notebook_spread(notebook_page)
 
     ## Tabs, once there is more than one page
@@ -580,6 +659,7 @@ screen notebook():
 ##   call notebook_ending("musician", awake=True) -> the answer and the cat
 ##   call notebook_ending("musician")             -> what's still missing
 ##   call notebook_ending()                       -> only the "???" page
+##   call notebook_ending(awake=True)             -> the same, and she wakes up (Kirako)
 
 screen notebook_final(page, answer=False, awake=None):
     zorder 5
@@ -601,7 +681,7 @@ label notebook_ending(char=None, awake=False):
     with Dissolve(1.0)
     pause
     if awake:
-        show screen notebook_final("memory", awake=char)
+        show screen notebook_final("memory", awake=(char or "kirako"))
         pause
     hide screen notebook_final
     with Dissolve(1.5)

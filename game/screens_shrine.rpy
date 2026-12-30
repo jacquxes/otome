@@ -32,7 +32,8 @@ screen asakusa_shrine():
         xalign 0.11 yalign 0.66 zoom 0.8
 
     imagebutton:
-        xalign 0.0 yalign 0.15
+        # Beside the menu on the left, so the two never overlap (see screens.rpy)
+        xpos (140 if menu_on_left else 0) yalign 0.15
         idle im.FactorScale("images/back.png",0.5,0.5)
         hover im.MatrixColor(im.FactorScale("images/back.png",0.5,0.5),im.matrix.brightness(0.3))
         action Jump("shrine")

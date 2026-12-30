@@ -160,7 +160,6 @@ label imperial_theatre:
             elif encounters["musician"] > 10:
                 # He stays the cellist (musician_9b)
                 show fans_less
-                naomi happy "Pudding from the Cafe Diamond! It's Hideo's favorite pudding."
                 fan "Did you hear? Hideo-sama will be playing at the Cafe Diamond."
                 fan "Really? When?"
                 $ concert_days = musician_concert_days()
@@ -173,7 +172,7 @@ label imperial_theatre:
                 fan "Let's go and watch him play!"
                 fan "I can't wait!"
                 hide fans_less with dissolve
-                naomi thinking "(Sales were decent today.)"
+                naomi thinking "(We'll need more chairs.)"
 
     $ timeslot -= 1
 
@@ -206,11 +205,6 @@ label musician_stairs:
         xalign 0.5
     musician "...You came."
     naomi happy "I brought pudding."
-    window hide
-    show pudding zorder 3.0:
-        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
-        easein 1.0 ypos 0.7 zpos 0
-    pause
     show musician happy
     musician "..."
     show musician shy2
@@ -224,7 +218,6 @@ label musician_stairs:
     musician "I should go."
     hide musician with dissolve
     naomi troubled "(He didn't get to finish his pudding.)"
-    hide pudding with dissolve
     show bg imperial theatre:
         linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
     pause 2.0
@@ -2419,7 +2412,9 @@ label musician_tower:
 # He stays the cellist: the shamisen stays on his back, so there's
 # no cutscene, no dizzy spell and no dream
 label musician_tower_cellist:
+    # Without zoom 1.0 here he shrinks to half size
     show musician happy:
+        zoom 1.0
         easein 0.5 xalign 0.5
     musician "Nobody knows me up here."
     naomi happy "I do."

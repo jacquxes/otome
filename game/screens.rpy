@@ -112,7 +112,18 @@ screen say(who, what):
 
         # Skip button. It lines up with the start of the dialogue, away from the
         # right side of the screen where players tap to continue.
-        textbutton _("Skip") text_size 34 text_font gui.text_font text_selected_color "#990000" action Skip() xpos gui.dialogue_xpos yalign 1.0 yoffset -14
+        if bottom_buttons:
+            textbutton _("Skip") text_size 34 text_font gui.text_font text_selected_color "#990000" action Skip() xpos gui.dialogue_xpos yalign 1.0 yoffset -14
+        else:
+            # Back button: goes back one line. Its background is the dialogue
+            # box's own colour, filled in, so it's quiet but still easy to see.
+            button:
+                style "say_back_button"
+                alt _("Back")
+                add "gui/back_line.png" align (0.5, 0.5) alpha 0.75
+                # On the very first line it does nothing, rather than letting the tap
+                # through to the next line
+                action (Rollback() if renpy.can_rollback() else NullAction())
 
     ## If there's a side image, display it above the text. Do not display on the
     ## phone variant - there's no room.
@@ -123,6 +134,14 @@ screen say(who, what):
 ## Make the namebox available for styling through the Character object.
 init python:
     config.character_id_prefixes.append('namebox')
+
+style say_back_button is default:
+    xpos gui.dialogue_xpos
+    yalign 1.0 yoffset -34
+    xysize (96, 64)
+    padding (0, 0, 0, 0)
+    background Solid("#d7ceb9")
+    hover_background Solid("#e9e2d0")
 
 style window is default
 style say_label is default
@@ -409,7 +428,10 @@ screen DayDisplay():
         hbox:
             xalign 0.95 ypos 0.05
             text "¥[money]"
-        use menu_button
+        if menu_on_left:
+            use side_menu
+        else:
+            use menu_button
         # imagebutton:
         #     ypos 0.03 xpos 0.6
         #     idle im.Scale("images/menu/inventory.png",80,80)
@@ -467,10 +489,62 @@ init python:
 
 default day_display = True
 
+## TRIAL: the menu stacked on the left, above Naomi's head, always on screen.
+## To go back to the "<" button on the money bar, change True to False.
+define menu_on_left = True
+
+## The red "!" on Bag and Clothes. It shows when something has been added since the
+## player last opened that screen, and goes away when they open it.
+default bag_seen = []
+default wardrobe_seen = ["dress_waitress", "shoes_geta"]    # what Naomi starts with
+
+init python:
+    def wardrobe_items():
+        return (wardrobe_dress + wardrobe_shoes + list(wardrobe_hair) + wardrobe_accessories
+            + wardrobe_parasol + wardrobe_eye + wardrobe_cheek + wardrobe_lip)
+
+    def new_in_bag():
+        return any(item not in bag_seen for item in inventory)
+
+    def new_in_wardrobe():
+        return any(item not in wardrobe_seen for item in wardrobe_items())
+
+    def mark_bag_seen():
+        store.bag_seen = list(inventory)
+
+    def mark_wardrobe_seen():
+        store.wardrobe_seen = wardrobe_items()
+
+## The four items, shown by DayDisplay. They hide whenever the day display hides.
+screen side_menu():
+    vbox:
+        xpos 14 ypos 128
+        spacing 6
+        use side_menu_item("images/menu/inventory.png", _("Bag"), Show("inventory"), new_in_bag())
+        use side_menu_item("images/menu/clothes.png", _("Clothes"), Show("wardrobe"), new_in_wardrobe())
+        use side_menu_item("images/menu/save.png", _("Save"), ShowMenu("save"))
+        use side_menu_item("images/menu/settings.png", _("Settings"), ShowMenu("preferences"))
+
+## One icon, with some empty space around it that can be tapped too.
+## Its name isn't shown, only read aloud by self-voicing.
+screen side_menu_item(icon, label, act, new=False):
+    button:
+        xysize (122, 112)
+        padding (0, 0, 0, 0)
+        background Transform(im.Scale(icon, 94, 94), align=(0.5, 0.5))
+        hover_background Transform(im.MatrixColor(im.Scale(icon, 94, 94), im.matrix.brightness(0.2)), align=(0.5, 0.5))
+        action act
+        alt label
+        if new:
+            fixed:
+                use new_mark(100, 31, 48)
+
 ## The button that opens the menu. Used by DayDisplay. Its "Menu" name tag
 ## disappears for good after the first tap, like the tags on the other screens.
 screen menu_button():
     use menu_tab("images/menu/menu_open.png", [Function(mark_explored, "menu"), Show("ExpandMenu")])
+    if new_in_bag() or new_in_wardrobe():
+        use new_mark(1637, 45, 48)
 
     if "menu" not in explored:
         # Lets the player tap the name tag as well as the button
@@ -491,13 +565,15 @@ screen menu_tab(icon, act):
         add im.Scale(icon, 90, 90) alpha 0.8
 
 ## One icon with its name underneath
-screen menu_icon(icon, label, act):
+screen menu_icon(icon, label, act, new=False):
     button:
         xysize (130, 150)
         padding (0, 0, 0, 0)
         background None
         action act
         add im.Scale(icon, 100, 100) xalign 0.5 yalign 0.0
+        if new:
+            use new_mark(110, 20, 48)
         text label:
             xalign 0.5 yalign 1.0
             size 30 font gui.text_font
@@ -516,8 +592,8 @@ screen ExpandMenu():
         xysize (580, 150)
         hbox:
             spacing 20
-            use menu_icon("images/menu/inventory.png", _("Bag"), [Hide("ExpandMenu"), Show("inventory")])
-            use menu_icon("images/menu/clothes.png", _("Clothes"), [Hide("ExpandMenu"), Show("wardrobe")])
+            use menu_icon("images/menu/inventory.png", _("Bag"), [Hide("ExpandMenu"), Show("inventory")], new_in_bag())
+            use menu_icon("images/menu/clothes.png", _("Clothes"), [Hide("ExpandMenu"), Show("wardrobe")], new_in_wardrobe())
             use menu_icon("images/menu/save.png", _("Save"), [Hide("ExpandMenu"), ShowMenu("save")])
             use menu_icon("images/menu/settings.png", _("Settings"), [Hide("ExpandMenu"), ShowMenu("preferences")])
 
@@ -563,7 +639,7 @@ screen quick_menu():
     ## Ensure this appears on top of other screens.
     zorder 100
 
-    if quick_menu:
+    if quick_menu and bottom_buttons:
 
         hbox:
             style_prefix "quick"
@@ -587,6 +663,11 @@ init python:
     config.overlay_screens.append("quick_menu")
 
 default quick_menu = True
+
+## The buttons at the bottom of the screen: the quick menu above and the "Skip"
+## button in the text box. To bring them back, change False to True. While
+## they are hidden, the text box has a small back arrow instead.
+define bottom_buttons = False
 
 style quick_button is default
 style quick_button_text is button_text
@@ -2055,7 +2136,7 @@ screen quick_menu():
 
     zorder 100
 
-    if quick_menu:
+    if quick_menu and bottom_buttons:
 
         hbox:
             style_prefix "quick"
