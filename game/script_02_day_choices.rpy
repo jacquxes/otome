@@ -112,7 +112,6 @@ label next_morning:
         $ musician_dream = False
         show cat neutral
         naomi sleepy "I dreamt someone was playing. Right beside me."
-        $ write_memory("Dreamt someone was playing, right beside me. I didn't want it to stop.")
         naomi blush "...It sounded like Hideo."
         show cat happy
         cat "Meow."
@@ -164,6 +163,8 @@ label next_morning:
             xalign 0.5 yalign 1.0 #full close
         show black2:
             xalign 0.5 yalign 0.0 #full close
+        with Fade(2.0,0.5,0.5)
+        call notebook_ending()
         show text "{color=#ffffff}Game over.{/color}":
             xalign 0.5 yalign 0.5
         with Fade(2.0,0.5,0.5)
@@ -290,7 +291,6 @@ label weekend_sunday:
         $ merchant_dream = False
         show cat neutral
         naomi sleepy "I dreamt I was waking up. Someone was calling my name."
-        $ write_memory("Dreamt I was waking from a long sleep. Someone was calling my name. That cedarwood again.")
         naomi blush "...It smelled of cedarwood."
         show cat happy
         cat "Meow."

@@ -636,7 +636,6 @@ label merchant_2:
         "merchant frownside"
     show merchant glitched0
     $ write_note("merchant", "The director came back. His name's Yujiro. He gave me his card, and says he has a proposal for me.")
-    $ write_memory("'Just Yujiro will do.' I've been told that before.")
     pause 0.5
     merchant "Come by my office and we'll discuss it."
     hide merchant
@@ -1045,7 +1044,7 @@ label merchant_5:
     naomi happy "You can get on a ride, and it will take you high into the sky, round and round, or back and forth."
     naomi relieved "I rode the Ferris wheel with my mother and she was too scared to look down from the top!"
     naomi thinking "(...When was that, again?)"
-    $ write_memory("I rode a Ferris wheel with my mother. She was too scared to look down. When was that?")
+    $ write_clue("memory", 3)
     show merchant happy
     merchant "Perfect."
     show merchant thinking
@@ -1114,7 +1113,6 @@ label merchant_5:
         pause 0.1
         "merchant resigned"
     show merchant glitched3
-    $ write_memory("'...Good work.' Someone else used to say it just like that.")
     naomi surprised "..."
     naomi relieved "You too."
     $ guy_display = False
@@ -1355,7 +1353,7 @@ label merchant_6:
             with dissolve
             pause
             hide text with Fade(1.0, 1.0, 1.0)
-            $ write_memory("Dreamt of a glowing screen, with rows and rows of numbers. Someone told me to go home, but I wanted to stay. It smelled of cedarwood.")
+            $ write_clue("merchant", 2)
             $ day_display = True
 
             $ totaldays -= 1
@@ -1494,7 +1492,6 @@ label merchant_7:
             "merchant scowlside"
         show merchant glitched
         naomi surprised "..."
-        $ write_memory("Yujiro thanked me for staying back with him. The same words. The same voice?")
         show merchant frown
         naomi relieved "You can rely on me."
         naomi happy "Let's keep working hard together."
@@ -2563,7 +2560,7 @@ label merchant_dance:
             cat "..."
             naomi troubled "It didn't feel like a dream. It felt like remembering."
             naomi pain "And I never answered him."
-            $ write_memory("'From now on, stay by my side.' Someone at the next desk said that to me. Did I ever answer him?")
+            $ write_clue("merchant", 3)
             show cat eyeroll
             cat "Meow."
             naomi blush "...Which one? Either of them."
@@ -2966,6 +2963,8 @@ label merchant_final_irl:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
     pause
+    hide text
+    call notebook_ending("merchant", awake=True)
     show text "{color=#ffffff}Thank you for playing!{/color}" zorder 3:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
@@ -3042,6 +3041,8 @@ label merchant_ending_ordinary:
         xalign 0.5 yalign 1.0 #full close
     show black2 zorder 10:
         xalign 0.5 yalign 0.0 #full close
+    with Fade(2.0,0.5,0.5)
+    call notebook_ending("merchant")
     show text "{color=#ffffff}Game over.{/color}" zorder 11:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
@@ -3109,6 +3110,8 @@ label merchant_final_not:
         xalign 0.5 yalign 1.0 #full close
     show black2:
         xalign 0.5 yalign 0.0 #full close
+    with Fade(2.0,0.5,0.5)
+    call notebook_ending("merchant")
     show text "{color=#ffffff}Sweet dreams.{/color}":
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)

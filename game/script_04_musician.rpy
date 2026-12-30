@@ -415,7 +415,6 @@ label musician_0:
         "musician happy"
     show musician glitched
     naomi thinking "(He's... not angry.)"
-    $ write_memory("'The pudding's the same either way.' Why does that sound familiar?")
     naomi relieved "(He's nicer than he looks.)"
     show musician thinking
     musician "You're new here."
@@ -794,7 +793,7 @@ label musician_5:
     show musician troubled
     musician "How did you know it?"
     naomi troubled "I don't know. It was just... there."
-    $ write_memory("I hummed the part of the song Hideo can't finish. How did I know it?")
+    $ write_clue("musician", 1)
     show musician shy
     musician "..."
     menu:
@@ -1496,7 +1495,7 @@ label musician_show:
         show cat happy
         cat "Meow."
         naomi troubled "No, I couldn't see who."
-        $ write_memory("Saw a classroom at Hideo's show. Late sun, empty chairs. Someone was practising, and I was listening. I couldn't see who.")
+        $ write_clue("musician", 2)
     show cat eyeroll
     cat "Meow."
     naomi angry "I am not besotted."
@@ -1757,7 +1756,6 @@ label musician_9:
                 "musician shy2"
             show musician glitched2
             naomi surprised "..."
-            $ write_memory("'I'd come.' It feels like I've promised him that before.")
 
     # Asking for help, for once
     show musician shy
@@ -1897,7 +1895,6 @@ label musician_9a:
     naomi happy "Then it's yours, whenever you're ready."
     show musician glitched
     musician "Thank you. For waiting for me."
-    $ write_memory("'Thank you. For waiting for me.' I went dizzy when Hideo said it.")
     show bg caferight as cutscene_copy at atl_dizzy
     if persistent.haptics_enabled:
         $ renpy.vibrate(0.5)
@@ -2399,7 +2396,7 @@ label musician_tower:
     cat "Meow."
     naomi troubled "No, I couldn't see who was playing."
     naomi thinking "But I knew his hands."
-    $ write_memory("Finished our song with Hideo. I hummed that ending once, in a classroom after school. Whose hands were those?")
+    $ write_clue("musician", 3)
     show cat eyeroll
     cat "Meow."
     naomi blush "Lots of people have rough fingertips."
@@ -2562,7 +2559,6 @@ label musician_12_maachan:
         cat "..."
         naomi thinking "The song would stop, and I'd ask for it again."
         naomi troubled "It didn't stop tonight. But I was still waiting for it to."
-        $ write_memory("Someone asked Hideo to play our song again. I used to ask for that too, in the classroom after school.")
         if relationship_points["musician"] >= 6:
             naomi blush "He said he'll be here tomorrow evening."
             show cat eyeroll
@@ -2778,6 +2774,8 @@ label musician_cellist_game_over:
         xalign 0.5 yalign 1.0 #full close
     show black2 zorder 10:
         xalign 0.5 yalign 0.0 #full close
+    with Fade(2.0,0.5,0.5)
+    call notebook_ending("musician")
     show text "{color=#ffffff}Game over.{/color}" zorder 11:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
@@ -3050,6 +3048,8 @@ label musician_ending_irl:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
     pause
+    hide text
+    call notebook_ending("musician", awake=True)
     show text "{color=#ffffff}Thank you for playing!{/color}" zorder 3:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
@@ -3090,6 +3090,8 @@ label musician_ending:
         xalign 0.5 yalign 1.0 #full close
     show black2:
         xalign 0.5 yalign 0.0 #full close
+    with Fade(2.0,0.5,0.5)
+    call notebook_ending("musician")
     show text "{color=#ffffff}Game over.{/color}":
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
