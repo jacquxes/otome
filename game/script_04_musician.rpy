@@ -3132,7 +3132,7 @@ label musician_ending:
         xalign 0.9 zoom 1.0 yalign 0.5
         linear 0.5 xalign 0.5 zoom 1.0 yalign 0.5
     naomi happy "I guess this is where I'll be working from now on."
-    naomi thinking "I achieved my goal of finding a job within these two weeks."
+    naomi thinking "I found a job, all within a month."
     naomi troubled "Why does it feel like I'm missing something important?"
     $ day_display = False
     show black1:
