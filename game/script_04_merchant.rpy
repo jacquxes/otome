@@ -45,7 +45,7 @@ label merchant_office_default:
     $ guy_display = True
     call merchant_task_intro
     if merchant_ending and not flag("merchant_delivery_told"):
-        # First visit after the dance
+        # First visit after the dance (merchant_task_intro asks about the dance first)
         call office_delivery
     else:
         $ office_task = next_merchant_task()
@@ -81,6 +81,11 @@ label merchant_task_intro:
         linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
     pause 2.0
 
+    if merchant_ending and not flag("merchant_after_dance_met"):
+        # They haven't met since the dance
+        call merchant_office_after_dance
+        return
+
     if get_stage("merchant") <= 1:
         merchant "You're here."
         show merchant frownside
@@ -95,6 +100,41 @@ label merchant_task_intro:
         show merchant happy
         merchant "I was waiting for you."
         naomi blush "..."
+    return
+
+# First time they meet after the dance, at the office. No points
+# (the café version is merchant_chat_after_dance)
+label merchant_office_after_dance:
+    if flag("merchant_will_ask"):
+        $ set_flag("merchant_after_dance_met")
+        show merchant surprised
+        merchant "Naomi. Should you be up?"
+        naomi troubled "It was one dizzy spell."
+        show merchant frownside
+        merchant "Sit."
+        naomi smirk "Another request?"
+        show merchant resigned
+        merchant "...Yes."
+    else:
+        call merchant_first_after_dance
+    return
+
+# First time they meet after the dance, if she had no dizzy spell. Café and office
+label merchant_first_after_dance:
+    $ set_flag("merchant_after_dance_met")
+    if flag("merchant_danced"):
+        naomi troubled "How's your foot?"
+        show merchant frownside
+        merchant "It still works."
+        naomi thinking "(Was that a joke?)"
+    else:
+        show merchant thinkingside
+        merchant "You don't dance."
+        naomi thinking "You didn't ask."
+        show merchant surprised
+        merchant "..."
+        show merchant resigned
+        merchant "...No. I didn't."
     return
 
 label merchant_task_end:
@@ -212,7 +252,10 @@ label office_delivery:
     merchant "Endo has seen the plans."
     naomi happy "And?"
     show merchant thinking
-    merchant "He's sending something. It arrives on the thirty-first."
+    if calendar_today() == LAST_DAY - 1:
+        merchant "He's sending something. It arrives tomorrow."
+    else:
+        merchant "He's sending something. It arrives on the thirty-first."
     naomi troubled "That's my last day."
     show merchant frownside
     merchant "I know."
@@ -228,7 +271,15 @@ label office_task_roof:
         merchant "...Don't ask."
         return
     if flag("merchant_setback_seen") and flag("merchant_endo_met"):
-        merchant "The roof can wait until the thirty-first."
+        if flag("office_task_roof_wait_seen"):
+            merchant "Endo wants the roof measured again."
+            naomi happy "I'll read out the numbers."
+            return
+        $ set_flag("office_task_roof_wait_seen")
+        if calendar_today() == LAST_DAY - 1:
+            merchant "The roof can wait until tomorrow."
+        else:
+            merchant "The roof can wait until the thirty-first."
         show merchant resigned
         merchant "...So can I."
         return
@@ -2219,6 +2270,8 @@ label merchant_dance:
     menu:
         naomi blush "(He wanted to...)"
         "Could have said so":
+            # He keeps this promise at the café (merchant_chat_after_dance)
+            $ set_flag("merchant_will_say_so")
             $ write_note("merchant", "Told Yujiro he could have just said he wanted me to come. He'll do that next time.")
             naomi relieved "You could have just said so."
             show merchant surprised_suit:
@@ -2243,6 +2296,7 @@ label merchant_dance:
             merchant "...Good."
 
     if naomi_dress == "dress_flapper":
+        $ set_flag("merchant_danced")
         play music "<from 7>dance.mp3" fadein 3
         show merchant frownside_suit:
             zoom 1.1
@@ -2520,7 +2574,7 @@ label merchant_dance:
         naomi blush "(My heart is still racing...)"
     else:
         cat "Meow."
-        naomi troubled "We did what we had to. It was only work."
+        naomi troubled "He said we got what we came for."
         show cat huff
         cat "Meow."
         naomi pain "I know. I should have worn something else."

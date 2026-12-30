@@ -154,6 +154,9 @@ label imperial_theatre:
                     hide fans_less with dissolve
                     if musician_concert_date() != LAST_DAY:
                         naomi thinking "(Maybe one of them will come.)"
+            elif encounters["musician"] > 10 and not flag("musician_stairs_seen"):
+                # He stays the cellist: her first visit since he told her
+                call musician_stairs
             elif encounters["musician"] > 10:
                 # He stays the cellist (musician_9b)
                 show fans_less
@@ -188,6 +191,45 @@ label imperial_theatre:
         naomi relieved "I'll head home now."
         stop music fadeout 5
         jump evening_time
+
+# He stays the cellist: he waits for her on the stairs where they worked on
+# the song. Plays once, before or after the tower. No points
+label musician_stairs:
+    $ set_flag("musician_stairs_seen")
+    stop music fadeout 3.0
+    # Up the stairs, as in musician_5
+    show bg imperial theatre:
+        linear 2.0 xalign 0.0 yalign 0.0 zoom 2.0
+    pause 2.0
+    naomi thinking "(No song on the stairs today.)"
+    show musician shy with dissolve:
+        xalign 0.5
+    musician "...You came."
+    naomi happy "I brought pudding."
+    window hide
+    show pudding zorder 3.0:
+        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+        easein 1.0 ypos 0.7 zpos 0
+    pause
+    show musician happy
+    musician "..."
+    show musician shy2
+    musician "They've given me my own room now."
+    naomi thinking "Then why are you out here?"
+    show musician shy
+    musician "...You wouldn't have found me in there."
+    naomi blush "..."
+    conductor "Hideo! They're waiting for you."
+    show musician shy2
+    musician "I should go."
+    hide musician with dissolve
+    naomi troubled "(He didn't get to finish his pudding.)"
+    hide pudding with dissolve
+    show bg imperial theatre:
+        linear 2.0 xalign 0.5 yalign 0.5 zoom 1.0
+    pause 2.0
+    play music "<from 246>cello.mp3"
+    return
 
 # ============================================
 # SONG SESSIONS (theatre visits with no story scene)
@@ -2008,7 +2050,7 @@ label musician_11:
     naomi thinking "No rehearsal to run to?"
     musician "No rehearsal."
     show musician shy
-    musician "I played all morning. Just to play."
+    musician "I played all I want. Just to play."
     naomi relieved "How was it?"
     show musician shy2
     musician "...I got it wrong. A lot."
@@ -2433,10 +2475,10 @@ label musician_12:
         naomi surprised "(It's the one who wrote it down!)"
     elif flag("musician_shamisen_told"):
         naomi surprised "(It's the one from the theatre!)"
-    hide fans_less with dissolve
     # TODO: play the shamisen recording here, once there is one
-    show musician shy2 with dissolve:
+    show musician shy2:
         xalign 0.85 zoom 0.6 yalign 0.6
+    with dissolve
     window hide
     pause
     naomi relieved "(There's our song.)"
@@ -2478,6 +2520,52 @@ label musician_12_goodnight:
         show musician happy
         musician "The usual."
     hide musician with dissolve
+
+# Back in her room after the concert, on both paths. Also jumped to from
+# musician_ending_cellist_leaves. No points
+label musician_12_maachan:
+    scene bg bedroom with fade
+    show cat neutral with moveinbottom
+    cat "Meow."
+    if flag("musician_stays_cellist"):
+        naomi relieved "Every seat was taken. They queued down to the tram stop!"
+        show cat happy
+        cat "Meow."
+        naomi troubled "He was wonderful. Everyone said so."
+        show cat neutral
+        cat "..."
+        naomi thinking "I kept waiting for our song."
+        show cat eyeroll
+        cat "Meow."
+        naomi troubled "I know. He never said he'd play it."
+        if relationship_points["musician"] >= 6:
+            naomi thinking "I could have asked him to."
+            naomi troubled "...I always think of that afterwards."
+        else:
+            naomi troubled "And I'd saved him a pudding."
+    else:
+        naomi relieved "There were empty seats. He didn't mind."
+        naomi happy "And then nobody wanted to leave!"
+        show cat happy
+        cat "Meow."
+        naomi relieved "Someone asked if he could play it again."
+        # What she said in the flashback at the tower
+        naomi thinking "...I used to say that. In that classroom."
+        show cat neutral
+        cat "..."
+        naomi thinking "The song would stop, and I'd ask for it again."
+        naomi troubled "It didn't stop tonight. But I was still waiting for it to."
+        $ write_memory("Someone asked Hideo to play our song again. I used to ask for that too, in the classroom after school.")
+        if relationship_points["musician"] >= 6:
+            naomi blush "He said he'll be here tomorrow evening."
+            show cat eyeroll
+            cat "Meow."
+            naomi angry "I am not counting the hours."
+    show cat neutral
+    naomi thinking "One more day, Maachan."
+    cat "Meow."
+    hide cat with moveoutbottom
+    naomi relieved "Goodnight to you too."
     return
 
 # ============================================
@@ -2663,7 +2751,7 @@ label musician_ending_cellist_leaves:
     # On the 30th, the rest waits for the last day
     if calendar_today() < LAST_DAY:
         hide kirako with moveoutleft
-        return
+        jump musician_12_maachan
 
 label musician_ending_cellist_stay:
     show kirako pout:
@@ -2693,77 +2781,105 @@ label musician_ending_irl:
     image musician glitched4:
         glitch("musician troubled")
         pause 0.1
-        glitch("musician troubled",offset=60,randomKey=None)
+        glitch("musician troubled",offset=60,randomkey=None)
         pause 0.1
         glitch("musician troubled")
         pause 0.1
         "musician troubled"
     show musician glitched4
     musician "Come back, Naomi."
+    naomi sleepy "(This song...)"
+
+    # Waking sequence (same shape as merchant_final_irl)
+    $ day_display = False
     hide cafetableright
+    hide cutscene_copy
+    hide musician
+    hide bg
     show black1:
         xalign 0.5 yalign 1.0 #full close
     show black2:
         xalign 0.5 yalign 0.0 #full close
     window hide
     with Pixellate(2.0,5)
-    show text "{color=#ffffff}'Naomi.'{/color}":
+    show text "{color=#ffffff}The same few notes...{/color}":
         xalign 0.5 yalign 0.8
     pause
-    show text "{color=#ffffff}This music...{/color}":
-        xalign 0.5 yalign 0.8
-    pause
-    show musician shy zorder 2
-    show text "{color=#ffffff}Hideo.{/color}" zorder 3:
+    show text "{color=#ffffff}Late sun on the floor. Rows of empty chairs.{/color}" zorder 3:
         xalign 0.5 yalign 0.8
     with dissolve
     pause
-    hide text
     show text "{color=#ffffff}A classmate who seemed aloof, until one day.{/color}" zorder 3:
         xalign 0.5 yalign 0.8
     with dissolve
     pause
-    show musician happy zorder 2:
-        zoom 1.0 xalign 0.8 yalign 0.0
-        ease 2.0 xalign 0.9 ypos 0.0 zoom 1.2
     show text "{color=#ffffff}'The pudding's the same either way.'{/color}" zorder 3:
-        xalign 0.1 yalign 0.25
+        xalign 0.7 yalign 0.3
     with dissolve
     pause
-    hide text
-    show text "{color=#ffffff}I discovered his kindness.{/color}" zorder 3:
+    show text "{color=#ffffff}I'd dropped his cherry. He only smiled.{/color}" zorder 3:
         xalign 0.5 yalign 0.8
     with dissolve
     pause
-    hide text
     show text "{color=#ffffff}I started staying behind to hear him play.{/color}" zorder 3:
         xalign 0.5 yalign 0.8
     with dissolve
     pause
-    show musician shy2  zorder 2:
-        zoom 1.0 xalign 0.1 yalign 0.0
-        ease 2.0 xalign 0.1 ypos 0.0 zoom 1.2
-    show text "{color=#ffffff}'That really means a lot to me.'{/color}" zorder 3:
-        xalign 0.8 yalign 0.2
+    show text "{color=#ffffff}'Sorry. It's not finished.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
     with dissolve
     pause
-    hide text
-    show text "{color=#ffffff}He was often shy to say how he felt, but.{/color}" zorder 3:
+    show text "{color=#ffffff}Don't stop. I want to hear the rest.{/color}" zorder 3:
         xalign 0.5 yalign 0.8
     with dissolve
     pause
-    show musician troubled zorder 2:
-        zoom 1.2 xalign 0.65 yalign 0.0
-        ease 2.0 zoom 1.5 yalign 0.1
-    show text "{color=#ffffff}'You listened.'{/color}" zorder 3:
-        xalign 0.1 yalign 0.25
+    show text "{color=#ffffff}'Nobody comes to hear this.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
     with dissolve
     pause
-    hide text
-    show text "{color=#ffffff}I was happy when he told me that.{/color}" zorder 3:
+    # What he said at the tower (musician_tower)
+    show text "{color=#ffffff}'...You listened.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    show text "{color=#ffffff}All these years later, I still go to hear him.{/color}" zorder 3:
         xalign 0.5 yalign 0.8
     with dissolve
     pause
+    # The ending she hummed in the tower flashback
+    show text "{color=#ffffff}That song never got an ending.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}I knew how it went. I never told him.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    # Just before the accident. Pays off in "He saved me a spot."
+    show text "{color=#ffffff}'I saved you a seat. For tomorrow.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    show text "{color=#ffffff}This time, I was going to tell him.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}I never got there.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}What was his name?{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    # How he told her in musician_0
+    show text "{color=#ffffff}'...Hideo.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    hide text with dissolve
+
+    # Hospital scene. The text has an outline because his sprite leaves the pale wall showing
     show bg irl
     show black1 zorder 2:
         xalign 0.5 yalign 1.0 #full close
@@ -2775,69 +2891,159 @@ label musician_ending_irl:
         easein 3.5 yalign -0.3 #part open
         pause 0.5
         easeout 2.5 yalign -2.5 #full open
-    show text "{color=#ffffff}Hideo.{/color}" zorder 3:
-        xalign 0.5 yalign 0.8
-        pause 3.5
-        easeout 3 alpha 0.0
-    show musician troubled zorder 1:
+    show musician shy2 zorder 1:
         zoom 2.0 yalign 0.0 xalign 0.1 xzoom -1.0
+    show expression Text("Hideo...", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.5 yalign 0.8
     pause
     hide black1
     hide black2
     hide text
-    show musician troubled:
-        zoom 2.0 yalign 0.0 xalign 0.1
-        easein 0.5 zoom 2.5 yalign 0.05 xpos -0.1
-    show text "{color=#000000}'Naomi?'{/color}" zorder 3:
-        xalign 0.7 yalign 0.8 alpha 1.0
-    pause
     show musician surprised:
-        zoom 2.5 yalign 0.05 xpos -0.1
-    show text "{color=#000000}'You're awake!'{/color}" zorder 3:
-        xalign 0.7 yalign 0.8
-    pause
-    show text "{color=#000000}I was asleep?{/color}" zorder 3:
-        xalign 0.9 yalign 0.8
-    pause
-    show musician troubled:
-        zoom 2.5 yalign 0.05 xpos -0.1 xzoom -1.0
-    show text "{color=#000000}'You've been unconscious for two days.'{/color}" zorder 3:
-        xalign 0.8 yalign 0.8
-    pause
-    show text "{color=#000000}Two...{/color}" zorder 3:
-        xalign 0.9 yalign 0.8
-    pause
-    show musician troubled:
-        zoom 2.5 yalign 0.05 xpos -0.1 xzoom -1.0
-    show text "{color=#000000}'Rest. I'll go get the doctor.'{/color}" zorder 3:
+        zoom 2.0 yalign 0.0 xalign 0.1 xzoom -1.0
+        easein 0.5 zoom 2.5 yalign 0.05 xpos -0.2
+    show expression Text("'Naomi?'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
         xalign 0.85 yalign 0.8
     pause
-    show black1 zorder 2:
-        xalign 0.5 yalign 3.5 #full open
-        easein 3.5 yalign 1.3 #part open
-        pause 0.5
-        easeout 2.5 yalign 1.0 #full close
-    show black2 zorder 2:
-        xalign 0.5 yalign -2.5 #full open
-        easein 3.5 yalign -0.3 #part open
-        pause 0.5
-        easeout 2.5 yalign 0.0 #full close
+    show expression Text("'You're awake!'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.85 yalign 0.8
     pause
-    show text "{color=#ffffff}A few months later, when I had recovered enough...{/color}":
-        xalign 0.5 yalign 0.5
+    show expression Text("Where...am I?", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.9 yalign 0.8
     pause
-    hide black1
-    hide black2
-    hide musician
+    show musician shy:
+        zoom 2.5 yalign 0.05 xpos -0.2 xzoom -1.0
+    show expression Text("'The hospital.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.85 yalign 0.8
+    pause
+    show musician troubled:
+        zoom 2.5 yalign 0.05 xpos -0.2 xzoom -1.0
+    show expression Text("'You've been out for two days.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show expression Text("Two days...?", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.9 yalign 0.8
+    pause
+    show expression Text("The cat...?", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.9 yalign 0.8
+    pause
+    show musician shy:
+        zoom 2.5 yalign 0.05 xpos -0.2 xzoom -1.0
+    show expression Text("'It's safe. The vet brought you in.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show expression Text("I heard someone playing.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.9 yalign 0.8
+    pause
+    show musician shy2:
+        zoom 2.5 yalign 0.05 xpos -0.2 xzoom -1.0
+    show expression Text("'...I didn't know what else to do.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show expression Text("It still stops in the same place.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show musician shy:
+        zoom 2.5 yalign 0.05 xpos -0.2 xzoom -1.0
+    show expression Text("'...It's not finished.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.85 yalign 0.8
+    pause
+    # Her answer: the ending she never told him
+    show expression Text("Hm, hm-hm...", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.9 yalign 0.8
+    pause
     hide text
-    show musician_cutscene_3
+    show musician surprised:
+        zoom 2.5 yalign 0.05 xpos -0.2 xzoom -1.0
+    pause
+    show expression Text("'That's...the ending.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.85 yalign 0.8
+    pause
+    show expression Text("I should have told you sooner.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show musician happy:
+        zoom 2.5 yalign 0.05 xpos -0.2 xzoom -1.0
+    show expression Text("'Rest. I'll go get the doctor.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    show expression Text("'...Then hum it again for me.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
+    scene black with Dissolve(2.0)
+
+    # Final cutscene
+    stop music fadeout 3
+    show text "{color=#ffffff}Rows of empty chairs. The same few notes.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}Hm, hm-hm... That's all I've got, Hideo.{/color}" zorder 3:
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    show text "{color=#ffffff}'Don't stop.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+    show text "{color=#ffffff}'I want to hear the rest.'{/color}" zorder 3:
+        xalign 0.7 yalign 0.3
+    with dissolve
+    pause
+
+    # Backstage
+    show text "{color=#ffffff}A few months later, he played it at a small live house.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    show text "{color=#ffffff}He saved me a spot. Not in the front row this time.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    # TODO: the finished song, once there is a recording (Yujiro's has dance.mp3 here)
+    hide text
+    # Picture 1: he looks at her from the stage, while she's behind the curtain.
+    play sound "<from 1 to 6>fangirl.mp3" fadeout 1.0
+    # A small zoom out, so they're both in view from the start
+    show musician_cutscene_3a:
+        xalign 0.95 yalign 0.0 zoom 1.25
+        pause 3.0
+        ease 6.0 zoom 1.0
     with Fade(2.0,0.5,0.5)
     pause
-    show black1:
+    show expression Text("All those people. And he was looking at me.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.5 yalign 0.93
+    with dissolve
+    pause
+    hide text with dissolve
+    # Picture 2: the almost-kiss behind the curtain
+    play sound "<from 1 to 6>fangirl.mp3" fadeout 1.0
+    show musician_cutscene_3b zorder 1:
+        xalign 0.47 yalign 0.3 zoom 1.0
+        pause 2.0
+        ease 10.0 zoom 1.2
+    with Dissolve(2.0)
+    pause
+    show expression Text("'They want one more.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.7 yalign 0.93
+    with dissolve
+    pause
+    # She always asked him for more (the flashbacks)
+    show expression Text("...So do I.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.3 yalign 0.93
+    with dissolve
+    pause
+    hide musician_cutscene_3a
+    hide musician_cutscene_3b
+    show black1 zorder 2:
         xalign 0.5 yalign 1.0 #full close
-    show black2:
+    show black2 zorder 2:
         xalign 0.5 yalign 0.0 #full close
-    show text "{color=#ffffff}Thank you for playing!{/color}":
+    show text "{color=#ffffff}And this time, everyone listened.{/color}" zorder 3:
+        xalign 0.5 yalign 0.5
+    with Fade(2.0,0.5,0.5)
+    pause
+    show text "{color=#ffffff}Thank you for playing!{/color}" zorder 3:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
     pause

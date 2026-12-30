@@ -324,6 +324,9 @@ label casual_musician:
         call musician_2
         return
     else:
+        # First visit after the tower, if he's left the orchestra
+        $ musician_two_spoons = (musician_ending and not flag("musician_stays_cellist")
+            and relationship_points["musician"] >= 6 and not flag("musician_after_tower_seen"))
         if fans_at_cafe():
             show fans_less with dissolve
         show musician shy with dissolve:
@@ -331,7 +334,11 @@ label casual_musician:
         if encounters["musician"] >= 3:
             naomi happy "The usual?"
             show musician shy2
-            musician "Yes, please."
+            if musician_two_spoons:
+                musician "...Two spoons, please."
+                naomi blush "..."
+            else:
+                musician "Yes, please."
         else:
             naomi happy "Craving something sweet today?"
             show musician shy2
@@ -425,6 +432,14 @@ label casual_musician:
             show musician shy
             musician "Don't forget about this Sunday."
             naomi blush "I won't."
+        elif musician_ending and not flag("musician_after_tower_seen"):
+            # First visit after the tower
+            $ set_flag("musician_after_tower_seen")
+            naomi smirk "Quieter at the tower?"
+            show musician shy2
+            musician "...Yeah."
+            show musician shy
+            musician "I liked it there."
     elif encounters["musician"] == 11:
         naomi happy "How's the song coming along?"
         show musician thinking
@@ -440,10 +455,60 @@ label casual_musician:
         show musician shy
         musician "Sunday, though."
         naomi blush "Sunday."
+    # After the tower, until the concert on the 30th. No points
+    elif musician_ending:
+        call casual_musician_after_tower
     hide musician
     hide pudding
     hide fans_less
     with dissolve
+    return
+
+# After the tower, if he's left the orchestra: two scenes, then he taps the song.
+# With 6 points or more, the first one starts with "Two spoons" (casual_musician)
+label casual_musician_after_tower:
+    if not flag("musician_after_tower_seen"):
+        $ set_flag("musician_after_tower_seen")
+        if relationship_points["musician"] >= 6:
+            # The dizzy spell at the tower, where she said it was cold
+            show musician shy
+            musician "You were so pale. At the tower."
+            naomi relieved "I'm fine now."
+            show musician shy2
+            musician "...I waited outside. Until your light went out."
+            naomi surprised "In that cold?"
+            show musician shy
+            musician "...It wasn't that cold."
+            naomi blush "(Kirako's pretending not to look.)"
+        else:
+            show musician shy
+            musician "You were pale. Are you alright now?"
+            naomi relieved "I'm fine. How's our song?"
+            show musician happy
+            musician "Finished. I keep playing it anyway."
+    elif not flag("musician_thirtieth_asked"):
+        $ set_flag("musician_thirtieth_asked")
+        if relationship_points["musician"] >= 6:
+            show musician thinking
+            if musician_concert_days() == 0:
+                musician "Where will you be? Tonight."
+            else:
+                musician "Where will you be? On the thirtieth."
+            naomi smirk "Carrying pudding, probably."
+            show musician shy
+            musician "...Somewhere I can see you?"
+            naomi blush "..."
+        else:
+            show musician shy
+            if musician_concert_days() == 0:
+                musician "Will you be there? Tonight."
+            else:
+                musician "Will you be there? On the thirtieth."
+            naomi smirk "I work here, Hideo."
+            show musician happy
+            musician "...Good."
+    else:
+        naomi relieved "(He's tapping on the table. He doesn't stop where he used to.)"
     return
 
 # Hideo comes in for Tea on a day without Pudding
@@ -591,26 +656,67 @@ label merchant_chat_before_dance:
     merchant "...The food."
     return
 
-# After the dance
+# After the dance. No points. The first visit asks about the dance, unless they've already
+# met at the office. Then each scene plays once, and his usual chats come back
 label merchant_chat_after_dance:
-    naomi smirk "Business nearby?"
-    if flag("merchant_will_ask"):
+    if not flag("merchant_after_dance_met"):
+        if flag("merchant_will_ask"):
+            $ set_flag("merchant_after_dance_met")
+            naomi smirk "Business nearby?"
+            show merchant frown
+            merchant "No. Have you been dizzy again?"
+            naomi relieved "Not once."
+            show merchant frownside
+            merchant "Sit down anyway."
+            naomi smirk "I'm working."
+            show merchant resigned
+            merchant "...Then I'll stay until you're done."
+            naomi blush "..."
+        else:
+            call merchant_first_after_dance
+        if not flag("merchant_delivery_told"):
+            call merchant_chat_delivery
+    elif flag("merchant_will_say_so") and not flag("merchant_said_so"):
+        # "I'll do that next time." (merchant_dance)
+        $ set_flag("merchant_said_so")
+        naomi smirk "Business nearby?"
         show merchant frown
-        merchant "No."
-        naomi blush "..."
-    else:
+        merchant "No. I wanted to see you."
+        naomi surprised "..."
         show merchant thinkingside
-        merchant "...Something like that."
-    if flag("merchant_delivery_told"):
+        merchant "I said I'd say so next time."
+    elif flag("merchant_will_ask") and not flag("merchant_not_yet_seen"):
+        $ set_flag("merchant_not_yet_seen")
+        naomi blush "(He hasn't asked again.)"
+        show merchant thinkingside
+        merchant "Not yet."
+        naomi surprised "(I didn't say anything!)"
+    elif flag("merchant_danced") and not flag("merchant_will_ask") and not flag("merchant_good_night_seen"):
+        $ set_flag("merchant_good_night_seen")
+        naomi thinking "What were you going to say? That night."
+        show merchant surprised
+        merchant "..."
+        show merchant thinkingside
+        merchant "Good night."
+        naomi smirk "You said that, too."
+    elif calendar_today() == LAST_DAY - 1:
         show merchant frownside
-        merchant "The thirty-first. Don't forget."
+        merchant "Tomorrow. Don't forget."
         naomi relieved "I won't."
-        return
-    # He asks her to be there when the wheel arrives (merchant_12)
+    else:
+        $ merchant_chat = next_merchant_chat()
+        call expression merchant_chat
+    return
+
+# He asks her to be there when the wheel arrives (merchant_12)
+label merchant_chat_delivery:
     $ set_flag("merchant_delivery_told")
     $ mark_calendar("yujiro_visit", LAST_DAY)
     show merchant thinking
-    merchant "Endo is sending something. It arrives on the thirty-first."
+    if calendar_today() == LAST_DAY - 1:
+        merchant "Endo is sending something. It arrives tomorrow."
+    else:
+        merchant "Endo is sending something. It arrives on the thirty-first."
     naomi troubled "That's my last day."
     show merchant frownside
     merchant "I know."

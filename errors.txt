@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script_04_musician.rpy", line 2186: show statement expects a non-empty block.
-    show musician happy:
-                        ^
+File "game/script_04_musician.rpy", line 2481: Line is indented, but the preceding show statement statement does not expect a block. Please check this line's indentation. You may have forgotten a colon (:).
+    xalign 0.85 zoom 0.6 yalign 0.6
+    ^
 
 Ren'Py Version: Ren'Py 8.5.0.25111603
-Tue Dec 29 18:33:43 2026
+Tue Dec 29 21:31:24 2026

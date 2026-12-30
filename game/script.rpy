@@ -853,6 +853,8 @@ default persistent.musician_cutscene_1_unlocked = False
 image musician_cutscene_2 = im.Scale("images/musician/musician_cutscene_2.png",1920,1080)
 default persistent.musician_cutscene_2_unlocked = False
 image musician_cutscene_3 = im.Scale("images/musician/musician_cutscene_3.png",1920,1080)
+image musician_cutscene_3a = im.Scale("images/musician/musician_cutscene_3a.png",1920,1080)
+image musician_cutscene_3b = im.Scale("images/musician/musician_cutscene_3b.png",1920,1080)
 image doctor_cutscene_2 = im.Scale("images/doctor/doctor_cutscene_2.png",1920,1080)
 image doctor_cutscene_3 = im.Scale("images/doctor/doctor_cutscene_3.png",1920,1080)
 
