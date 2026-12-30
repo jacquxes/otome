@@ -1998,7 +1998,7 @@ label merchant_10:
 label merchant_office_roof:
     call merchant_roof_greeting
     show merchant frownside
-    merchant "I've asked every builder who'll answer me."
+    merchant "I've written to every builder I could find."
     show merchant resigned
     merchant "They all say the rides are too heavy."
     naomi thinking "(There must be someone who can do it.)"
