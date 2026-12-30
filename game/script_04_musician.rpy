@@ -2303,6 +2303,15 @@ label musician_tower:
         xalign 0.5 yalign 0.5
     with dissolve
     pause
+    # The hint that the real world is modern
+    show text "{color=#ffffff}My phone lights up. 'Are you coming home?'{/color}":
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    show text "{color=#ffffff}I turn it face down.{/color}":
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
     show text "{color=#ffffff}I know those hands. Rough at the fingertips.{/color}":
         xalign 0.5 yalign 0.5
     with dissolve
