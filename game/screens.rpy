@@ -321,7 +321,7 @@ screen bedroom():
             background None
             action [Function(mark_explored, "notebook"), Function(open_notebook), Show("notebook")]
         use name_tag(_("Notebook"), 1710, 435, "notebook", pulse=False)
-        if notebook_unread:
+        if notebook_any_new():
             use new_mark(1722, 515)
 
     # The calendar on the wall. She crosses off the day when she goes to bed.

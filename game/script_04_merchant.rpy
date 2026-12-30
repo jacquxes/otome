@@ -419,6 +419,7 @@ label merchant_0:
             staff "Now if you would excuse me..."
             hide staff with moveoutright
             naomi thinking "(I guess it was the right thing to do? Oh well.)"
+            $ write_note("merchant", "Told a man at the department store to stop shouting at his staff. He's the director.")
             hide staff
             # hide dept_clothes
             hide naomi
@@ -445,6 +446,7 @@ label merchant_0:
             pause
             naomi surprised "(I thought he was a customer.)"
             naomi thinking "(Still, he shouldn't be so harsh with his staff...)"
+            $ write_note("merchant", "Saw the director of the department store make one of his staff cry. Didn't step in.")
             window hide
             hide dept_clothes
             hide merchant
@@ -633,6 +635,7 @@ label merchant_2:
         pause 0.1
         "merchant frownside"
     show merchant glitched0
+    $ write_note("merchant", "The director came back. His name's Yujiro. He gave me his card, and says he has a proposal for me.")
     $ write_memory("'Just Yujiro will do.' I've been told that before.")
     pause 0.5
     merchant "Come by my office and we'll discuss it."

@@ -462,6 +462,7 @@ label musician_0:
     musician "...Hideo."
     naomi relieved "Nice to meet you, Hideo."
     $ musician_name = "Hideo"
+    $ write_note("musician", "Met Hideo at the cafe. Dropped the cherry off his pudding. He didn't mind.")
     show musician happy
     musician "Nice meeting you too, Naomi."
     hide musician
@@ -535,6 +536,7 @@ label musician_1:
     naomi thinking "(If they knew about Cafe Diamond...)"
     naomi troubled "(It would help Kirako so much.)"
     naomi thinking "(But I should ask him first.)"
+    $ write_note("musician", "Hideo's the cellist everyone goes to the Imperial Theatre to see. But that's a shamisen on his back.")
     $ story_flags["musician_1_day"] = totaldays
     $ encounters["musician"] += 1
     return
@@ -577,6 +579,7 @@ label musician_2:
     hide musician
     hide pudding
     with dissolve
+    $ write_note("musician", "Hideo says to bring some pudding to the theatre. I think he just wants the pudding.")
     naomi thinking "(But still, it's an idea.)"
     naomi thinking "(I'll bring some pudding when I visit the theatre.)"
     return
@@ -1617,6 +1620,7 @@ label musician_cafe_night:
         naomi thinking "(He came as far as the door.)"
         naomi troubled "('If it helps.')"
         naomi thinking "(...He never said he wanted to.)"
+        $ write_note("musician", "Every seat was taken for the cafe night. Hideo didn't come. Found our song under the poster.")
     else:
         # He'd said yes to the conductor for the same night
         show stranger zorder 1 with dissolve:
@@ -1637,6 +1641,7 @@ label musician_cafe_night:
             naomi troubled "(He could have told me.)"
         naomi thinking "(He couldn't say no to them.)"
         naomi troubled "(...He couldn't say no to me, either.)"
+        $ write_note("musician", "Hideo didn't come to the cafe night. He was playing at the conductor's dinner.")
     hide pudding with dissolve
     $ set_flag("musician_cafe_night_seen")
     $ cafe_setback()
@@ -2400,6 +2405,7 @@ label musician_tower:
     naomi blush "Lots of people have rough fingertips."
     hide cat with moveoutbottom
     naomi blush "(He was so close...)"
+    $ write_note("musician", "Went up the tower with Hideo. Our song has an ending now.")
     $ musician_ending = True
     $ musician_event = False
     call screen bedroom
@@ -2439,6 +2445,7 @@ label musician_tower_cellist:
     cat "Meow."
     hide cat with moveoutbottom
     naomi troubled "(I almost asked him to.)"
+    $ write_note("musician", "Went up the tower with Hideo. He carries his shamisen everywhere, but it's out of tune.")
     $ musician_ending = True
     $ musician_event = False
     call screen bedroom
