@@ -2517,7 +2517,16 @@ label musician_12_goodnight:
         show musician shy2
         musician "Tomorrow's your last day."
         show musician shy
-        musician "...I'll be here. In the evening."
+        musician "Will you meet me here? In the evening."
+        naomi blush "Just us?"
+        show musician shy2
+        musician "...Just us."
+        # The seat (musician_last_evening) or the ticket (musician_ending_cellist)
+        show musician shy
+        musician "There's something I've saved for you."
+        naomi thinking "What is it?"
+        show musician happy
+        musician "...You'll see."
         naomi blush "..."
     else:
         naomi relieved "The usual, tomorrow?"
@@ -2545,6 +2554,7 @@ label musician_12_maachan:
         if relationship_points["musician"] >= 6:
             naomi thinking "I could have asked him to."
             naomi troubled "...I always think of that afterwards."
+            naomi blush "But he says he's saved something for me."
         else:
             naomi troubled "And I'd saved him a pudding."
     else:
@@ -2560,7 +2570,7 @@ label musician_12_maachan:
         naomi thinking "The song would stop, and I'd ask for it again."
         naomi troubled "It didn't stop tonight. But I was still waiting for it to."
         if relationship_points["musician"] >= 6:
-            naomi blush "He said he'll be here tomorrow evening."
+            naomi blush "He says he's saved something for me. Tomorrow evening."
             show cat eyeroll
             cat "Meow."
             naomi angry "I am not counting the hours."
@@ -2583,7 +2593,7 @@ label musician_last_evening:
     if not flag("musician_cafe_show_seen"):
         naomi thinking "(Hideo's song should be ready tonight.)"
     elif relationship_points["musician"] >= 6:
-        naomi blush "(Hideo said he'd be here this evening.)"
+        naomi blush "(Hideo said he's saved something for me.)"
     else:
         naomi relieved "(Hideo will be in for the usual tonight.)"
     stop music fadeout 3.0
@@ -2649,7 +2659,7 @@ label musician_last_evening_cellist:
         show cafetableright zorder 3.0
         with Fade(2.0,0.5,0.5)
         jump musician_ending_cellist_stay
-    naomi blush "(Hideo said he'd be here this evening.)"
+    naomi blush "(Hideo said he's saved something for me.)"
     stop music fadeout 3.0
     scene bg caferight_empty
     show cafetableright zorder 3.0
@@ -2723,23 +2733,61 @@ label musician_ending_cellist:
     else:
         musician "Last night. I kept looking for you."
     naomi blush "I was right here."
-    musician "Will you be?"
     show musician shy2
-    musician "After tonight?"
+    musician "I know. After that, I was only playing for you."
+    naomi blush "..."
+    show musician shy
+    musician "Will you be here? After tonight?"
     naomi happy "Where else would I be?"
+
+    # The ticket: his version of Yujiro's contract (merchant_final_not)
+    hide pudding with dissolve
+    show musician shy2
+    musician "I saved this for you."
+    window hide
+    show ticket_front_new zorder 4:
+        xalign 0.6 yalign 0.6 zpos 0 zoom 0.5
+        easein 1.0 xalign 0.5 yalign 0.7 zpos 400 zoom 1.0
+    pause
+    naomi surprised "The front row? Which night is it for?"
+    show musician shy
+    musician "...Every night."
+    naomi smirk "That's a lot of nights, Hideo."
+    show musician troubled
+    musician "I want you there. Not just to listen."
+    naomi blush "..."
+    naomi thinking "(He hasn't let go of the ticket.)"
+    naomi blush "(Neither have I.)"
     show musician happy
     window hide
     pause
-    naomi thinking "(He's tapping on the table.)"
+    hide ticket_front_new with dissolve
+
+    # Their song is still unfinished
+    naomi thinking "(His other hand is tapping on the table.)"
     naomi relieved "That's our song."
     show musician shy2
     musician "...It never got its ending."
     naomi happy "We have time."
     show musician happy
     musician "...Yeah. We do."
-    naomi blush "..."
-    naomi troubled "(Why does it feel like I'm forgetting something?)"
-    jump musician_cellist_game_over
+    naomi happy "(The cafe is full. And I have Hideo.)"
+    # Hint at musician_ending_irl: she always knew how the song ends
+    naomi thinking "(That song... I know how it ends. Don't I?)"
+    naomi troubled "(...It's gone.)"
+    naomi relieved "If this is a dream, let me hear a little more."
+    $ day_display = False
+    show black1 zorder 10:
+        xalign 0.5 yalign 1.0 #full close
+    show black2 zorder 10:
+        xalign 0.5 yalign 0.0 #full close
+    with Fade(2.0,0.5,0.5)
+    call notebook_ending("musician")
+    show text "{color=#ffffff}Sweet dreams.{/color}" zorder 11:
+        xalign 0.5 yalign 0.5
+    with Fade(2.0,0.5,0.5)
+    pause
+    $ renpy.full_restart()
 
 # Fewer than 6 points: he leaves after the concert
 label musician_ending_cellist_leaves:
@@ -2768,6 +2816,7 @@ label musician_ending_cellist_stay:
     naomi troubled "(Why does it feel like I'm missing something important?)"
     jump musician_cellist_game_over
 
+# Ordinary ending on the cellist path only. The relationship ending has its own finish
 label musician_cellist_game_over:
     $ day_display = False
     show black1 zorder 10:

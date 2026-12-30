@@ -237,6 +237,10 @@ init python:
             return ("concert", "Hideo's playing at the cafe {}.".format(notebook_day(CONCERT_DAY)))
         if flag("musician_stays_cellist") and not flag("musician_cafe_show_seen"):
             return ("concert", "Hideo's playing at the cafe {}.".format(notebook_day(LAST_DAY)))
+        # He told her so after the concert (musician_12_goodnight)
+        if flag("musician_cafe_show_seen") and relationship_points["musician"] >= 6:
+            return ("last_day_saved", "Meet Hideo at the cafe {} evening. He's saved something for me.".format(
+                notebook_day(LAST_DAY)))
         return ("last_day", "Hideo will be at the cafe {}, my last day.".format(notebook_day(LAST_DAY)))
 
     # The next day Yujiro can be at his desk late (merchant_6_condition)
