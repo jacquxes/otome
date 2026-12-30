@@ -112,12 +112,12 @@ label next_morning:
         $ musician_dream = False
         show cat neutral
         naomi sleepy "I dreamt someone was playing. Right beside me."
-        $ write_memory("Dreamt someone was playing, right beside me. I didn't want it to stop.")
         naomi blush "...It sounded like Hideo."
         show cat happy
         cat "Meow."
         hide cat with moveoutbottom
     if totaldays == 0:
+        call last_day_breakfast
         # Both routes reached the end. She only chooses if she has 6 points or more
         # (stage 4) with both. If it's only Yujiro, she goes to him.
         if encounters["musician"] > 10 and merchant_ending and get_stage("merchant") >= 4:
@@ -164,6 +164,8 @@ label next_morning:
             xalign 0.5 yalign 1.0 #full close
         show black2:
             xalign 0.5 yalign 0.0 #full close
+        with Fade(2.0,0.5,0.5)
+        call notebook_ending()
         show text "{color=#ffffff}Game over.{/color}":
             xalign 0.5 yalign 0.5
         with Fade(2.0,0.5,0.5)
@@ -216,6 +218,112 @@ label next_morning:
         "Go out":
             stop music fadeout 3
             jump asakusa_small
+
+# ============================================
+# THE LAST DAY, WEDNESDAY THE 31ST
+# ============================================
+# Called first thing from next_morning. The cafe's closed: breakfast with Kirako.
+# TODO: the afternoon goodbyes go after this
+label last_day_breakfast:
+    scene bg caferight_empty
+    show cafetableright zorder 3.0
+    show kirako happy
+    with fade
+    window hide
+    show expression "images/cafe/Cake.png" as breakfast_cake zorder 3.0:
+        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+        easein 1.0 ypos 0.7 zpos 0
+    pause
+    naomi sleepy "Good morning... Is that cake?"
+    kirako "Breakfast, dear."
+    naomi smirk "Cake for breakfast?"
+    show kirako wink
+    kirako "It's your last day. Who's going to stop us?"
+
+    # Hideo's concert was last night
+    if story_flags.get("musician_cafe_show_day") == 1:
+        show kirako pout
+        if flag("musician_stays_cellist"):
+            kirako "I'm still finding hairpins under the tables."
+        else:
+            kirako "I've had that boy's tune in my head all night."
+            show kirako happy
+            kirako "I didn't mind it."
+
+    naomi thinking "I'll get my apron."
+    show kirako pout
+    # Hideo only gave the orchestra his answer on the 30th or 31st:
+    # his cello concert is tonight (see next_morning)
+    if ((encounters["musician"] > 10 and flag("musician_stays_cellist")
+            and not flag("musician_cafe_show_seen"))
+            or (encounters["musician"] == 10 and not merchant_ending)):
+        kirako "You'll do no such thing. We're not opening until this evening."
+    else:
+        kirako "You'll do no such thing. We're not opening today."
+    show kirako happy
+    kirako "I told everyone. If they want to see you, they can come by this afternoon."
+    naomi blush "...You told everyone?"
+    show kirako wink
+    kirako "Only everyone."
+
+    # The cafe
+    naomi troubled "And the cafe? You said we might have to close."
+    if flag("merchant_sold_recipe"):
+        show kirako happy
+        kirako "The rent's paid, dear. I keep checking that it's still paid."
+    elif flag("merchant_father_approved"):
+        show kirako pout
+        kirako "Three months to prove ourselves, that president said."
+        show kirako happy
+        kirako "I've kept this place open on less."
+    else:
+        show kirako pout
+        kirako "I'm doing the sums tonight."
+        show kirako happy
+        if cafe_health >= CAFE_BUSY:
+            kirako "I'm not scared of them this time."
+        else:
+            # As in the opening
+            kirako "But what can you do! Eat your cake."
+
+    # Home
+    show kirako pout
+    kirako "Hana-chan will be wanting you back."
+    naomi troubled "Home..."
+    naomi thinking "(The door. The street. I can't picture any of it.)"
+    kirako "Did you say something, dear?"
+    naomi relieved "It's good cake."
+
+    # Maachan slips out, like the day of the accident
+    show kirako pout:
+        linear 0.5 xalign 0.3
+    show cat neutral zorder 4.0 with moveinbottom
+    cat "Meow."
+    hide cat with moveoutright
+    if persistent.haptics_enabled:
+        $ renpy.vibrate(0.5)
+    naomi surprised "Maachan!" with vpunch
+    naomi pain "(Why is my heart pounding?)"
+    show kirako happy
+    kirako "It's all right, dear. Maachan always comes back."
+    image kirako glitched2:
+        glitch("kirako happy")
+        pause 0.1
+        glitch("kirako happy",offset=60,randomkey=None)
+        pause 0.1
+        glitch("kirako happy")
+        pause 0.1
+        "kirako happy"
+    show kirako glitched2
+    kirako "You don't have to chase anymore."
+    $ write_memory("Maachan ran out, and my heart wouldn't stop pounding. 'You don't have to chase anymore.' Did Kirako really say that?")
+    naomi surprised "...Anymore?"
+    show kirako pout
+    kirako "Hm? Finish your cake, dear."
+
+    # next_morning carries on in its usual spot
+    scene bg cafeleft with fade
+    return
 
 ## shorten weekend if no event, if dream provide end location as an option
 
@@ -290,7 +398,6 @@ label weekend_sunday:
         $ merchant_dream = False
         show cat neutral
         naomi sleepy "I dreamt I was waking up. Someone was calling my name."
-        $ write_memory("Dreamt I was waking from a long sleep. Someone was calling my name. That cedarwood again.")
         naomi blush "...It smelled of cedarwood."
         show cat happy
         cat "Meow."

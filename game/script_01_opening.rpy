@@ -90,7 +90,7 @@ label opening_sequence:
     naomi thinking "And what was I doing before this...?"
     cat "Meow."
     naomi troubled "I don't recall anything."
-    $ write_memory("I woke up in the cafe. I can't remember what I was doing before that.")
+    $ write_clue("memory", 1)
     # naomi sleepy "(I'm finally here.)"
     # show cat neutral with moveinbottom
     # cat "Meow."
@@ -140,7 +140,7 @@ label opening_sequence:
         xalign 0.3 zoom 1.0
     kirako "Did she not mention me? We were neighbours before she got married!"
     naomi thinking "(She looks familiar, now that I think about it...)"
-    $ write_memory("Kirako looks familiar. Have we met before?")
+    $ write_clue("memory", 2)
     show kirako happy:
         xalign 0.3 zoom 1.0
     kirako "I'm Kirako! Welcome to Cafe Diamond."

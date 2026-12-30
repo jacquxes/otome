@@ -415,7 +415,6 @@ label musician_0:
         "musician happy"
     show musician glitched
     naomi thinking "(He's... not angry.)"
-    $ write_memory("'The pudding's the same either way.' Why does that sound familiar?")
     naomi relieved "(He's nicer than he looks.)"
     show musician thinking
     musician "You're new here."
@@ -462,6 +461,7 @@ label musician_0:
     musician "...Hideo."
     naomi relieved "Nice to meet you, Hideo."
     $ musician_name = "Hideo"
+    $ write_note("musician", "Met Hideo at the cafe. Dropped the cherry off his pudding. He didn't mind.")
     show musician happy
     musician "Nice meeting you too, Naomi."
     hide musician
@@ -535,6 +535,7 @@ label musician_1:
     naomi thinking "(If they knew about Cafe Diamond...)"
     naomi troubled "(It would help Kirako so much.)"
     naomi thinking "(But I should ask him first.)"
+    $ write_note("musician", "Hideo's the cellist everyone goes to the Imperial Theatre to see. But that's a shamisen on his back.")
     $ story_flags["musician_1_day"] = totaldays
     $ encounters["musician"] += 1
     return
@@ -577,6 +578,7 @@ label musician_2:
     hide musician
     hide pudding
     with dissolve
+    $ write_note("musician", "Hideo says to bring some pudding to the theatre. I think he just wants the pudding.")
     naomi thinking "(But still, it's an idea.)"
     naomi thinking "(I'll bring some pudding when I visit the theatre.)"
     return
@@ -791,7 +793,7 @@ label musician_5:
     show musician troubled
     musician "How did you know it?"
     naomi troubled "I don't know. It was just... there."
-    $ write_memory("I hummed the part of the song Hideo can't finish. How did I know it?")
+    $ write_clue("musician", 1)
     show musician shy
     musician "..."
     menu:
@@ -1493,7 +1495,7 @@ label musician_show:
         show cat happy
         cat "Meow."
         naomi troubled "No, I couldn't see who."
-        $ write_memory("Saw a classroom at Hideo's show. Late sun, empty chairs. Someone was practising, and I was listening. I couldn't see who.")
+        $ write_clue("musician", 2)
     show cat eyeroll
     cat "Meow."
     naomi angry "I am not besotted."
@@ -1617,6 +1619,7 @@ label musician_cafe_night:
         naomi thinking "(He came as far as the door.)"
         naomi troubled "('If it helps.')"
         naomi thinking "(...He never said he wanted to.)"
+        $ write_note("musician", "Every seat was taken for the cafe night. Hideo didn't come. Found our song under the poster.")
     else:
         # He'd said yes to the conductor for the same night
         show stranger zorder 1 with dissolve:
@@ -1637,6 +1640,7 @@ label musician_cafe_night:
             naomi troubled "(He could have told me.)"
         naomi thinking "(He couldn't say no to them.)"
         naomi troubled "(...He couldn't say no to me, either.)"
+        $ write_note("musician", "Hideo didn't come to the cafe night. He was playing at the conductor's dinner.")
     hide pudding with dissolve
     $ set_flag("musician_cafe_night_seen")
     $ cafe_setback()
@@ -1752,7 +1756,6 @@ label musician_9:
                 "musician shy2"
             show musician glitched2
             naomi surprised "..."
-            $ write_memory("'I'd come.' It feels like I've promised him that before.")
 
     # Asking for help, for once
     show musician shy
@@ -1892,7 +1895,6 @@ label musician_9a:
     naomi happy "Then it's yours, whenever you're ready."
     show musician glitched
     musician "Thank you. For waiting for me."
-    $ write_memory("'Thank you. For waiting for me.' I went dizzy when Hideo said it.")
     show bg caferight as cutscene_copy at atl_dizzy
     if persistent.haptics_enabled:
         $ renpy.vibrate(0.5)
@@ -2303,6 +2305,15 @@ label musician_tower:
         xalign 0.5 yalign 0.5
     with dissolve
     pause
+    # The hint that the real world is modern
+    show text "{color=#ffffff}My phone lights up. 'Are you coming home?'{/color}":
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    show text "{color=#ffffff}I turn it face down.{/color}":
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
     show text "{color=#ffffff}I know those hands. Rough at the fingertips.{/color}":
         xalign 0.5 yalign 0.5
     with dissolve
@@ -2394,12 +2405,13 @@ label musician_tower:
     cat "Meow."
     naomi troubled "No, I couldn't see who was playing."
     naomi thinking "But I knew his hands."
-    $ write_memory("Finished our song with Hideo. I hummed that ending once, in a classroom after school. Whose hands were those?")
+    $ write_clue("musician", 3)
     show cat eyeroll
     cat "Meow."
     naomi blush "Lots of people have rough fingertips."
     hide cat with moveoutbottom
     naomi blush "(He was so close...)"
+    $ write_note("musician", "Went up the tower with Hideo. Our song has an ending now.")
     $ musician_ending = True
     $ musician_event = False
     call screen bedroom
@@ -2439,6 +2451,7 @@ label musician_tower_cellist:
     cat "Meow."
     hide cat with moveoutbottom
     naomi troubled "(I almost asked him to.)"
+    $ write_note("musician", "Went up the tower with Hideo. He carries his shamisen everywhere, but it's out of tune.")
     $ musician_ending = True
     $ musician_event = False
     call screen bedroom
@@ -2513,7 +2526,16 @@ label musician_12_goodnight:
         show musician shy2
         musician "Tomorrow's your last day."
         show musician shy
-        musician "...I'll be here. In the evening."
+        musician "Will you meet me here? In the evening."
+        naomi blush "Just us?"
+        show musician shy2
+        musician "...Just us."
+        # The seat (musician_last_evening) or the ticket (musician_ending_cellist)
+        show musician shy
+        musician "There's something I've saved for you."
+        naomi thinking "What is it?"
+        show musician happy
+        musician "...You'll see."
         naomi blush "..."
     else:
         naomi relieved "The usual, tomorrow?"
@@ -2541,6 +2563,7 @@ label musician_12_maachan:
         if relationship_points["musician"] >= 6:
             naomi thinking "I could have asked him to."
             naomi troubled "...I always think of that afterwards."
+            naomi blush "But he says he's saved something for me."
         else:
             naomi troubled "And I'd saved him a pudding."
     else:
@@ -2555,9 +2578,8 @@ label musician_12_maachan:
         cat "..."
         naomi thinking "The song would stop, and I'd ask for it again."
         naomi troubled "It didn't stop tonight. But I was still waiting for it to."
-        $ write_memory("Someone asked Hideo to play our song again. I used to ask for that too, in the classroom after school.")
         if relationship_points["musician"] >= 6:
-            naomi blush "He said he'll be here tomorrow evening."
+            naomi blush "He says he's saved something for me. Tomorrow evening."
             show cat eyeroll
             cat "Meow."
             naomi angry "I am not counting the hours."
@@ -2580,7 +2602,7 @@ label musician_last_evening:
     if not flag("musician_cafe_show_seen"):
         naomi thinking "(Hideo's song should be ready tonight.)"
     elif relationship_points["musician"] >= 6:
-        naomi blush "(Hideo said he'd be here this evening.)"
+        naomi blush "(Hideo said he's saved something for me.)"
     else:
         naomi relieved "(Hideo will be in for the usual tonight.)"
     stop music fadeout 3.0
@@ -2646,7 +2668,7 @@ label musician_last_evening_cellist:
         show cafetableright zorder 3.0
         with Fade(2.0,0.5,0.5)
         jump musician_ending_cellist_stay
-    naomi blush "(Hideo said he'd be here this evening.)"
+    naomi blush "(Hideo said he's saved something for me.)"
     stop music fadeout 3.0
     scene bg caferight_empty
     show cafetableright zorder 3.0
@@ -2720,23 +2742,61 @@ label musician_ending_cellist:
     else:
         musician "Last night. I kept looking for you."
     naomi blush "I was right here."
-    musician "Will you be?"
     show musician shy2
-    musician "After tonight?"
+    musician "I know. After that, I was only playing for you."
+    naomi blush "..."
+    show musician shy
+    musician "Will you be here? After tonight?"
     naomi happy "Where else would I be?"
+
+    # The ticket: his version of Yujiro's contract (merchant_final_not)
+    hide pudding with dissolve
+    show musician shy2
+    musician "I saved this for you."
+    window hide
+    show ticket_front_new zorder 4:
+        xalign 0.6 yalign 0.6 zpos 0 zoom 0.5
+        easein 1.0 xalign 0.5 yalign 0.7 zpos 400 zoom 1.0
+    pause
+    naomi surprised "The front row? Which night is it for?"
+    show musician shy
+    musician "...Every night."
+    naomi smirk "That's a lot of nights, Hideo."
+    show musician troubled
+    musician "I want you there. Not just to listen."
+    naomi blush "..."
+    naomi thinking "(He hasn't let go of the ticket.)"
+    naomi blush "(Neither have I.)"
     show musician happy
     window hide
     pause
-    naomi thinking "(He's tapping on the table.)"
+    hide ticket_front_new with dissolve
+
+    # Their song is still unfinished
+    naomi thinking "(His other hand is tapping on the table.)"
     naomi relieved "That's our song."
     show musician shy2
     musician "...It never got its ending."
     naomi happy "We have time."
     show musician happy
     musician "...Yeah. We do."
-    naomi blush "..."
-    naomi troubled "(Why does it feel like I'm forgetting something?)"
-    jump musician_cellist_game_over
+    naomi happy "(The cafe is full. And I have Hideo.)"
+    # Hint at musician_ending_irl: she always knew how the song ends
+    naomi thinking "(That song... I know how it ends. Don't I?)"
+    naomi troubled "(...It's gone.)"
+    naomi relieved "If this is a dream, let me hear a little more."
+    $ day_display = False
+    show black1 zorder 10:
+        xalign 0.5 yalign 1.0 #full close
+    show black2 zorder 10:
+        xalign 0.5 yalign 0.0 #full close
+    with Fade(2.0,0.5,0.5)
+    call notebook_ending("musician")
+    show text "{color=#ffffff}Sweet dreams.{/color}" zorder 11:
+        xalign 0.5 yalign 0.5
+    with Fade(2.0,0.5,0.5)
+    pause
+    $ renpy.full_restart()
 
 # Fewer than 6 points: he leaves after the concert
 label musician_ending_cellist_leaves:
@@ -2761,16 +2821,19 @@ label musician_ending_cellist_stay:
     show kirako happy
     kirako "Lovely!"
     hide kirako with moveoutleft
-    naomi relieved "(I found a job. And the cafe's full.)"
+    naomi relieved "(I have a place to call home. And the cafe's full.)"
     naomi troubled "(Why does it feel like I'm missing something important?)"
     jump musician_cellist_game_over
 
+# Ordinary ending on the cellist path only. The relationship ending has its own finish
 label musician_cellist_game_over:
     $ day_display = False
     show black1 zorder 10:
         xalign 0.5 yalign 1.0 #full close
     show black2 zorder 10:
         xalign 0.5 yalign 0.0 #full close
+    with Fade(2.0,0.5,0.5)
+    call notebook_ending("musician")
     show text "{color=#ffffff}Game over.{/color}" zorder 11:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
@@ -3043,6 +3106,8 @@ label musician_ending_irl:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
     pause
+    hide text
+    call notebook_ending("musician", awake=True)
     show text "{color=#ffffff}Thank you for playing!{/color}" zorder 3:
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
@@ -3076,13 +3141,15 @@ label musician_ending:
         xalign 0.9 zoom 1.0 yalign 0.5
         linear 0.5 xalign 0.5 zoom 1.0 yalign 0.5
     naomi happy "I guess this is where I'll be working from now on."
-    naomi thinking "I achieved my goal of finding a job within these two weeks."
+    naomi thinking "I've found a place to call home."
     naomi troubled "Why does it feel like I'm missing something important?"
     $ day_display = False
     show black1:
         xalign 0.5 yalign 1.0 #full close
     show black2:
         xalign 0.5 yalign 0.0 #full close
+    with Fade(2.0,0.5,0.5)
+    call notebook_ending("musician")
     show text "{color=#ffffff}Game over.{/color}":
         xalign 0.5 yalign 0.5
     with Fade(2.0,0.5,0.5)
