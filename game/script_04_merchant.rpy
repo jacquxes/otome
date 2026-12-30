@@ -540,7 +540,7 @@ label merchant_1:
         merchant "Hm."
         naomi happy "Here's your coffee."
     window hide
-    image coffee = "images/cafe/Coffee.png"
+    image coffee = "images/cafe/Coffee.webp"
     show coffee zorder 3.0:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
@@ -665,7 +665,7 @@ label merchant_3:
         xalign 0.65 yalign 0.23 zoom 0.3
     show staff cry:
         xalign 0.75 yalign 0.28 zoom 0.3
-    image office_table = "images/merchant/office_table.png"
+    image office_table = "images/merchant/office_table.webp"
     show office_table:
         xalign 0.8 yalign 1.0 zoom 0.5
     naomi thinking "(Fujiya... This should be it.)"
@@ -868,7 +868,7 @@ label merchant_4:
     show merchant surprised
     naomi happy "A dish for both foreign and local guests."
     window hide
-    image steak = "images/cafe/Steak.png"
+    image steak = "images/cafe/Steak.webp"
     show steak zorder 3.0:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
@@ -966,7 +966,7 @@ label merchant_5:
         xalign 0.65 yalign 0.23 zoom 0.3
     show staff happy:
         xalign 0.75 yalign 0.28 zoom 0.3
-    image office_table = "images/merchant/office_table.png"
+    image office_table = "images/merchant/office_table.webp"
     show office_table:
         xalign 0.8 yalign 1.0 zoom 0.5
     merchant "-by today."
@@ -1135,7 +1135,7 @@ label merchant_6:
     $ encounters["merchant"] += 1
     show merchant frownside:
         xalign 0.65 yalign 0.23 zoom 0.3
-    image office_table = "images/merchant/office_table.png"
+    image office_table = "images/merchant/office_table.webp"
     show office_table:
         xalign 0.8 yalign 1.0 zoom 0.5
     naomi sleepy "(Where's Yujiro...?)"
@@ -2639,7 +2639,7 @@ label merchant_12:
         xalign 0.65 yalign 0.23 zoom 0.3
     show office_table:
         xalign 0.8 yalign 1.0 zoom 0.5
-    image model_wheel = "images/merchant/ferris_wheel.png"
+    image model_wheel = "images/merchant/ferris_wheel.webp"
     show model_wheel zorder 3.0 with dissolve:
         xanchor 0.5 yanchor 0.5 xpos 0.25 ypos 0.65
     naomi happy "I'm here!"

@@ -128,71 +128,71 @@ layeredimage side naomi:
     group blush auto:
         zoom 0.5
         attribute happy default:
-            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_happy.png")
+            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_happy.webp")
         attribute angry:
-            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_angry.png")
+            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_angry.webp")
         attribute blush:
-            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_blush.png")
+            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_blush.webp")
         attribute relieved:
-            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_relieved.png")
+            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_relieved.webp")
         attribute sleepy:
-            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_sleepy.png")
+            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_sleepy.webp")
         attribute smirk:
-            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_smirk.png")
+            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_smirk.webp")
         attribute surprised:
-            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_surprised.png")
+            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_surprised.webp")
         attribute thinking:
-            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_thinking.png")
+            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_thinking.webp")
         attribute troubled:
-            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_troubled.png")
+            DynamicDisplayable(naomi_cheek_color, cheek="images/side/side_naomi_blush_troubled.webp")
     ## This is for her eyeshadow. Filename must be side_naomi_eye_[expression]
     group eye auto:
         zoom 0.5
         attribute happy default:
-            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_happy.png")
+            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_happy.webp")
         attribute angry:
-            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_angry.png")
+            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_angry.webp")
         attribute blush:
-            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_blush.png")
+            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_blush.webp")
         attribute relieved:
-            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_relieved.png")
+            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_relieved.webp")
         attribute sleepy:
-            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_sleepy.png")
+            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_sleepy.webp")
         attribute smirk:
-            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_smirk.png")
+            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_smirk.webp")
         attribute surprised:
-            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_surprised.png")
+            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_surprised.webp")
         attribute thinking:
-            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_thinking.png")
+            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_thinking.webp")
         attribute troubled:
-            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_troubled.png")
+            DynamicDisplayable(naomi_eye_color, eye="images/side/side_naomi_eye_troubled.webp")
     ## This is for her lipstick. Filename must be side_naomi_lip_[expression]
     group lip auto:
         zoom 0.5
         attribute happy default:
-            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_happy.png")
+            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_happy.webp")
         attribute angry:
-            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_angry.png")
+            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_angry.webp")
         attribute blush:
-            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_blush.png")
+            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_blush.webp")
         attribute relieved:
-            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_relieved.png")
+            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_relieved.webp")
         attribute sleepy:
-            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_sleepy.png")
+            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_sleepy.webp")
         attribute smirk:
-            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_smirk.png")
+            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_smirk.webp")
         attribute surprised:
-            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_surprised.png")
+            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_surprised.webp")
         attribute thinking:
-            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_thinking.png")
+            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_thinking.webp")
         attribute troubled:
-            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_troubled.png")
+            DynamicDisplayable(naomi_lip_color, lip="images/side/side_naomi_lip_troubled.webp")
     ## Hair layer
     always:
-        "side/side_naomi_[naomi_hair].png" zoom 0.5
+        "side/side_naomi_[naomi_hair].webp" zoom 0.5
     ## Dress layer
     always:
-        "side/side_naomi_[naomi_dress].png" zoom 0.5
+        "side/side_naomi_[naomi_dress].webp" zoom 0.5
 
 # Declare other characters used by this game. The color argument colorizes the
 # name of the character.
@@ -273,9 +273,9 @@ define CAFE_SETBACK_MAX = 25    # most the health can be after the missed cafe n
 init -10 python:
     def cafe_picture(*groups):
         # The empty cafe with customer groups on top, back to front
-        parts = [(0, 0), im.Scale("images/cafe/caferight_empty.png", 1920, 1080)]
+        parts = [(0, 0), im.Scale("images/cafe/caferight_empty.webp", 1920, 1080)]
         for g in groups:
-            parts += [(0, 0), im.Scale("images/cafe/customers_" + g + ".png", 1920, 1080)]
+            parts += [(0, 0), im.Scale("images/cafe/customers_" + g + ".webp", 1920, 1080)]
         return im.Composite((1920, 1080), *parts)
 
 init python:
@@ -801,23 +801,23 @@ default naomi_eye = ""
 default naomi_lip = ""
 
 # Define images in inventory
-image merchant_namecard = "images/merchant/namecard_flat.png"
-image merchant_namecard_front = "images/inventory/namecard.png"
-image omamori_charisma = Transform("images/inventory/omamori_charisma.png",zoom=0.1)
-image omamori_intelligence = Transform("images/inventory/omamori_intelligence.png",zoom=0.1)
-image omamori_job = Transform("images/inventory/omamori_job.png",zoom=0.1)
-image omamori_love = Transform("images/inventory/omamori_love.png",zoom=0.1)
-image omamori_money = Transform("images/inventory/omamori_money.png",zoom=0.1)
-image omamori_strength = Transform("images/inventory/omamori_strength.png",zoom=0.1)
-image ticket_back_new = Transform("images/inventory/ticket_back_new.png",zoom=0.2)
-image ticket_back_used = Transform("images/inventory/ticket_back_used.png",zoom=0.2)
-image ticket_front_new = Transform("images/inventory/ticket_front_new.png",zoom=0.2)
-image ticket_front_used = Transform("images/inventory/ticket_front_used.png",zoom=0.2)
+image merchant_namecard = "images/merchant/namecard_flat.webp"
+image merchant_namecard_front = "images/inventory/namecard.webp"
+image omamori_charisma = Transform("images/inventory/omamori_charisma.webp",zoom=0.1)
+image omamori_intelligence = Transform("images/inventory/omamori_intelligence.webp",zoom=0.1)
+image omamori_job = Transform("images/inventory/omamori_job.webp",zoom=0.1)
+image omamori_love = Transform("images/inventory/omamori_love.webp",zoom=0.1)
+image omamori_money = Transform("images/inventory/omamori_money.webp",zoom=0.1)
+image omamori_strength = Transform("images/inventory/omamori_strength.webp",zoom=0.1)
+image ticket_back_new = Transform("images/inventory/ticket_back_new.webp",zoom=0.2)
+image ticket_back_used = Transform("images/inventory/ticket_back_used.webp",zoom=0.2)
+image ticket_front_new = Transform("images/inventory/ticket_front_new.webp",zoom=0.2)
+image ticket_front_used = Transform("images/inventory/ticket_front_used.webp",zoom=0.2)
 
 # Define and resize bg images
-image bg opening 1 = Transform("images/bg opening 1.png",zoom=0.5)
-image bg opening 2 = Transform("images/bg opening 2.png",zoom=0.5)
-image bg cafeleft = im.Scale("images/cafe/cafeleft.png", 1920, 1080)
+image bg opening 1 = Transform("images/bg opening 1.webp",zoom=0.5)
+image bg opening 2 = Transform("images/bg opening 2.webp",zoom=0.5)
+image bg cafeleft = im.Scale("images/cafe/cafeleft.webp", 1920, 1080)
 # The cafe with 0, 3, 5 or 7 customers. The full-house pair goes first,
 # so the man in the dark suit stays in front of them.
 image bg caferight_empty = cafe_picture()
@@ -829,46 +829,47 @@ image bg caferight = ConditionSwitch(
     "cafe_customers >= 7", "bg caferight_full",
     "cafe_customers >= 5", "bg caferight_busy",
     "True", "bg caferight_base")
-image bg dept = im.Scale("images/bg dept.png", 1920, 1080)
+image bg dept = im.Scale("images/bg dept.webp", 1920, 1080)
 # The bedroom, with the calendar on the wall (see screens_calendar.rpy)
-image bg bedroom = Composite((1920,1080), (0,0), im.Scale("images/bg bedroom.png",1920,1080), (1660,275), "calendar_wall")
-image bg office = im.Scale("images/bg office.png",1920,1080)
-image bg hospital = im.Scale("images/bg hospital.png",1920,1080)
-image bg imperial theatre = im.Scale("images/bg imperial theatre.png",1920,1080)
-image bg ryounkaku = Transform("images/bg ryounkaku.png",zoom=0.5)
-image bg dancehall 1 = im.Scale("images/bg dancehall 1.png",1920,1080)
-image bg dancehall 2 = im.Scale("images/bg dancehall 2.png",1920,1080)
-image bg irl = im.Scale("images/bg irl.png",1920,1080)
-image bg movie = im.Scale("images/bg movie.png",1920,1080)
-image bg movie theatre = im.Scale("images/bg movie theatre.png",1920,1080)
-image bg kitchen = im.Scale("images/bg kitchen.png", 1920,1080)
+image bg bedroom = Composite((1920,1080), (0,0), im.Scale("images/bg bedroom.webp",1920,1080), (1660,275), "calendar_wall")
+image bg office = im.Scale("images/bg office.webp",1920,1080)
+image bg hospital = im.Scale("images/bg hospital.webp",1920,1080)
+image bg imperial theatre = im.Scale("images/bg imperial theatre.webp",1920,1080)
+image bg ryounkaku = Transform("images/bg ryounkaku.webp",zoom=0.5)
+image bg dancehall 1 = im.Scale("images/bg dancehall 1.webp",1920,1080)
+image bg dancehall 2 = im.Scale("images/bg dancehall 2.webp",1920,1080)
+image bg irl = im.Scale("images/bg irl.webp",1920,1080)
+image bg movie = im.Scale("images/bg movie.webp",1920,1080)
+image bg movie theatre = im.Scale("images/bg movie theatre.webp",1920,1080)
+image bg kitchen = im.Scale("images/bg kitchen.webp", 1920,1080)
 
 # Define cutscene images, thumbnails and set flags
-image merchant_cutscene_1 = im.Scale("images/merchant/merchant_cutscene_1.png",1920,1080)
+image merchant_cutscene_1 = im.Scale("images/merchant/merchant_cutscene_1.webp",1920,1080)
 default persistent.merchant_cutscene_1_unlocked = False
-image merchant_cutscene_2 = im.Scale("images/merchant/merchant_cutscene_2.png",1920,1080)
+image merchant_cutscene_2 = im.Scale("images/merchant/merchant_cutscene_2.webp",1920,1080)
 default persistent.merchant_cutscene_2_unlocked = False
-image merchant_cutscene_3a = im.Scale("images/merchant/merchant_cutscene_3a.png",1920,1080)
-image merchant_cutscene_3b = im.Scale("images/merchant/merchant_cutscene_3b.png",1920,1080)
-image musician_cutscene_11 = im.Scale("images/musician/musician_cutscene_11.png",1920,1080)
-image musician_cutscene_12 = im.Scale("images/musician/musician_cutscene_12.png",1920,1080)
+image merchant_cutscene_3a = im.Scale("images/merchant/merchant_cutscene_3a.webp",1920,1080)
+image merchant_cutscene_3b = im.Scale("images/merchant/merchant_cutscene_3b.webp",1920,1080)
+image musician_cutscene_11 = im.Scale("images/musician/musician_cutscene_11.webp",1920,1080)
+image musician_cutscene_12 = im.Scale("images/musician/musician_cutscene_12.webp",1920,1080)
 default persistent.musician_cutscene_1_unlocked = False
-image musician_cutscene_2 = im.Scale("images/musician/musician_cutscene_2.png",1920,1080)
+image musician_cutscene_2 = im.Scale("images/musician/musician_cutscene_2.webp",1920,1080)
 default persistent.musician_cutscene_2_unlocked = False
 image musician_cutscene_3 = im.Scale("images/musician/musician_cutscene_3.png",1920,1080)
-image musician_cutscene_3a = im.Scale("images/musician/musician_cutscene_3a.png",1920,1080)
-image musician_cutscene_3b = im.Scale("images/musician/musician_cutscene_3b.png",1920,1080)
-image doctor_cutscene_2 = im.Scale("images/doctor/doctor_cutscene_2.png",1920,1080)
-image doctor_cutscene_3 = im.Scale("images/doctor/doctor_cutscene_3.png",1920,1080)
+image musician_cutscene_3a = im.Scale("images/musician/musician_cutscene_3a.webp",1920,1080)
+image musician_cutscene_3b = im.Scale("images/musician/musician_cutscene_3b.webp",1920,1080)
+image kirako_cutscene = im.Scale("images/kirako/kirako_cutscene.webp",1920,1080)
+image doctor_cutscene_2 = im.Scale("images/doctor/doctor_cutscene_2.webp",1920,1080)
+image doctor_cutscene_3 = im.Scale("images/doctor/doctor_cutscene_3.webp",1920,1080)
 
 # Define assets used in scenes
-image fans = im.Scale("images/musician/fans.png",1920,1080)
-image fans_less = im.Scale("images/musician/fans_less.png",1920,1080)
+image fans = im.Scale("images/musician/fans.webp",1920,1080)
+image fans_less = im.Scale("images/musician/fans_less.webp",1920,1080)
 
 # Set the number of days in the game
 default dayofweek = "Monday"
 default dayofweeknumber = 1
-# Her last day is Wednesday the 31st (circled on gui/calendar_page.png).
+# Her last day is Wednesday the 31st (circled on gui/calendar_page.webp).
 # totaldays counts down to it. calendar_today() gives today's date.
 define LAST_DAY = 31
 # Hideo's concert at the cafe: the evening before

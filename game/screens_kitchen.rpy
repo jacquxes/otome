@@ -72,7 +72,7 @@ init python:
         # Square cutout as big as the longer side, centred on the painted item,
         # so tall bottles and wide meats don't get squashed
         s = max(w, h)
-        d.set_child(Transform("images/kitchen/" + d.drag_name + ".png",
+        d.set_child(Transform("images/kitchen/" + d.drag_name + ".webp",
             fit="contain", xysize=(s, s),
             xoffset=(w - s) // 2, yoffset=(h - s) // 2))
 
@@ -140,7 +140,7 @@ screen recipe_card(dish):
                 xalign 0.5
                 for i in range(len(recipes[dish]["ingredients"])):
                     if i < len(found):
-                        add im.Scale("images/kitchen/" + found[i] + ".png", HINT_SLOT, HINT_SLOT)
+                        add im.Scale("images/kitchen/" + found[i] + ".webp", HINT_SLOT, HINT_SLOT)
                     else:
                         fixed:
                             xysize (HINT_SLOT, HINT_SLOT)
@@ -150,17 +150,17 @@ screen recipe_card(dish):
 
 screen kitchen(first_visit=False):
     modal True
-    image im.Scale("images/bg kitchen.png",1920,1080)
-    image "images/kitchen/pot_back.png" xpos POT_X ypos POT_Y zoom POT_ZOOM
+    image im.Scale("images/bg kitchen.webp",1920,1080)
+    image "images/kitchen/pot_back.webp" xpos POT_X ypos POT_Y zoom POT_ZOOM
 
     # Pot contents (drawn between the painted pot back and the pot front)
     for i, name in enumerate(pot):
-        image im.Scale("images/kitchen/" + name + ".png", ITEM_SIZE, ITEM_SIZE):
+        image im.Scale("images/kitchen/" + name + ".webp", ITEM_SIZE, ITEM_SIZE):
             xanchor 0.5 yanchor 0.5
             xpos POT_X + POT_SLOTS[i][0]
             ypos POT_Y + POT_SLOTS[i][1]
             at plop
-    image "images/kitchen/pot_front.png" xpos POT_X ypos POT_Y zoom POT_ZOOM
+    image "images/kitchen/pot_front.webp" xpos POT_X ypos POT_Y zoom POT_ZOOM
 
     # Recipe card(s) for whatever the story has opened up, top middle
     hbox:
@@ -221,7 +221,7 @@ screen kitchen(first_visit=False):
 
 
 ## The empty bowl on its own, shown during Naomi's cooking lines
-image kitchen_bowl = Transform("images/kitchen/pot_back.png", zoom=POT_ZOOM)
+image kitchen_bowl = Transform("images/kitchen/pot_back.webp", zoom=POT_ZOOM)
 
 transform bowl_spot:
     xanchor 0 yanchor 0
@@ -266,9 +266,9 @@ style kitchen_button_text:
 
 
 screen dish_reveal(dish):
-    image im.Scale("images/bg kitchen.png",1920,1080)
+    image im.Scale("images/bg kitchen.webp",1920,1080)
     # The bowl is gone: the finished dish sits in its place
-    image im.Scale("images/cafe/" + dish + ".png", 640, 315) at dish_appear
+    image im.Scale("images/cafe/" + dish + ".webp", 640, 315) at dish_appear
 
 
 screen debug_box(x, y, w, h, label, color="#ff3b3b"):

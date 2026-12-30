@@ -2,7 +2,7 @@
 ## Naomi's month on one page. Every night she crosses off the day.
 ## The 31st is circled in red: her last day, LAST_DAY (when totaldays reaches 0).
 ##
-## The page is a picture (gui/calendar_page.png), so it can be redrawn. If the
+## The page is a picture (gui/calendar_page.webp), so it can be redrawn. If the
 ## squares move, change calendar_spot.
 ##
 ## It hangs on the bedroom wall as part of "bg bedroom" (in script.rpy).
@@ -72,7 +72,7 @@ init -1 python:
 
     # The page with its events and crosses
     def calendar_page(st, at):
-        parts = [(0, 0), "gui/calendar_page.png"]
+        parts = [(0, 0), "gui/calendar_page.webp"]
         for day in sorted(set(calendar_events.values())):
             x, y = calendar_spot(day)
             parts += [(x + 2, y + 2), Solid("#f0b02038", xysize=(127, 137))]

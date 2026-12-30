@@ -8,7 +8,7 @@
 default ginza_visited = False
 
 # Places that have opened but the player hasn't visited yet.
-# They get the "New" tag (gui/map/new_tag.png) on the map.
+# They get the "New" tag (gui/map/new_tag.webp) on the map.
 default new_places = []
 
 # Which map each place is on, so the right sign gets the tag
@@ -72,7 +72,7 @@ screen place_notice(names, title=None):
         background "#3b2a1a"
 
         add Solid("#fbf3dc")
-        add im.Scale("gui/map/new_tag.png", 80, 80) xpos 12 yalign 0.5
+        add im.Scale("gui/map/new_tag.webp", 80, 80) xpos 12 yalign 0.5
         vbox:
             xpos 107 yalign 0.5
             spacing 4
@@ -93,7 +93,7 @@ transform new_bounce:
 
 screen new_tag(key, x, y, size=90):
     if has_tag(key):
-        add im.Scale("gui/map/new_tag.png", size, size) at new_bounce:
+        add im.Scale("gui/map/new_tag.webp", size, size) at new_bounce:
             xpos x ypos y
 
 # Gentle pulse for the Ginza sign until the player has been there,
@@ -118,11 +118,11 @@ screen map_sign(place, label, target, side, label_x, pulse=False, new=False):
         xalign side yalign 0.5
         xysize (140, 329)
         padding (0, 0, 0, 0)
-        background im.Scale("gui/map/arrow_" + place + "_hover.png", 140, 329)
-        hover_background im.MatrixColor(im.Scale("gui/map/arrow_" + place + "_hover.png", 140, 329), im.matrix.brightness(-0.12))
+        background im.Scale("gui/map/arrow_" + place + "_hover.webp", 140, 329)
+        hover_background im.MatrixColor(im.Scale("gui/map/arrow_" + place + "_hover.webp", 140, 329), im.matrix.brightness(-0.12))
         action Jump(target)
         if new:
-            add im.Scale("gui/map/new_tag.png", 80, 80) xpos label_x xanchor 0.5 ypos 44
+            add im.Scale("gui/map/new_tag.webp", 80, 80) xpos label_x xanchor 0.5 ypos 44
         text label:
             xpos label_x xanchor 0.5 ypos 196
             textalign 0.5 size 26 line_spacing -4
@@ -162,22 +162,37 @@ screen ginza_large():
         fixed:
             xysize (3840, 2160)
 
-            imagemap:
-                idle "gui/map/ginza_idle.png"
-                hover "gui/map/ginza_hover.png"
-                if jp_lang == True:
-                    ground "gui/map/ginza_ground_jp.png"
-                else:
-                    ground "gui/map/ginza_ground.png"
-            
-                hotspot (1573, 1069, 670, 655) action Jump("dept_store")
-                if unlock_imp_th == True and dayofweeknumber < 6:
-                    hotspot (149, 206, 709, 465) action Jump("imperial_theatre")
-                if unlock_off_bldg == True and dayofweeknumber < 6:
-                    hotspot (3033, 1220, 554, 240) action Jump("office_bldg")
-                if unlock_hosp == True and dayofweeknumber < 6:
-                    hotspot (2130, 1791, 853, 282) action Jump("hospital")
-                #hotspot (2553, 98, 1219, 556) action Jump("tokyo_station")
+            if jp_lang == True:
+                add "gui/map/ginza_ground_jp.webp"
+            else:
+                add "gui/map/ginza_ground.webp"
+
+            # Each place is a small picture on top of the map, which takes far less
+            # memory than loading the whole map again for idle and hover
+            imagebutton:
+                pos (1573, 1069)
+                idle "gui/map/ginza_dept_idle.webp"
+                hover "gui/map/ginza_dept_hover.webp"
+                action Jump("dept_store")
+            if unlock_imp_th == True and dayofweeknumber < 6:
+                imagebutton:
+                    pos (149, 206)
+                    idle "gui/map/ginza_theatre_idle.webp"
+                    hover "gui/map/ginza_theatre_hover.webp"
+                    action Jump("imperial_theatre")
+            if unlock_off_bldg == True and dayofweeknumber < 6:
+                imagebutton:
+                    pos (3033, 1220)
+                    idle "gui/map/ginza_office_idle.webp"
+                    hover "gui/map/ginza_office_hover.webp"
+                    action Jump("office_bldg")
+            if unlock_hosp == True and dayofweeknumber < 6:
+                imagebutton:
+                    pos (2130, 1791)
+                    idle "gui/map/ginza_hospital_idle.webp"
+                    hover "gui/map/ginza_hospital_hover.webp"
+                    action Jump("hospital")
+            #hotspot (2553, 98, 1219, 556) action Jump("tokyo_station")
 
             # Places that are not open yet: Naomi says so instead of nothing happening
             if not (unlock_imp_th == True and dayofweeknumber < 6):
@@ -196,9 +211,9 @@ screen ginza_large():
 
     # Set the frame
     if jp_lang == True:
-        image im.Scale("gui/map/ginza_frame_jp.png", 1920, 1080)
+        image im.Scale("gui/map/ginza_frame_jp.webp", 1920, 1080)
     else:
-        image im.Scale("gui/map/ginza_frame.png", 1920, 1080)  
+        image im.Scale("gui/map/ginza_frame.webp", 1920, 1080)  
 
     # Button to navigate to Asakusa map
     use map_sign("asakusa", "To\nAsakusa", "asakusa_large", 1.0, 81, pulse=any_new(ASAKUSA_PLACES), new=any_new(ASAKUSA_PLACES))
@@ -220,12 +235,12 @@ screen ginza_small():
     on "hide" action SetVariable("day_display", True)
 
     imagemap:
-        idle im.Scale("gui/map/ginza_idle.png", 1920, 1080)
-        hover im.Scale("gui/map/ginza_hover.png", 1920, 1080)
+        idle im.Scale("gui/map/ginza_idle.webp", 1920, 1080)
+        hover im.Scale("gui/map/ginza_hover.webp", 1920, 1080)
         if jp_lang == True:
-            ground im.Scale("gui/map/ginza_ground_jp.png",1920,1080)
+            ground im.Scale("gui/map/ginza_ground_jp.webp",1920,1080)
         else:
-            ground im.Scale("gui/map/ginza_ground.png", 1920, 1080)
+            ground im.Scale("gui/map/ginza_ground.webp", 1920, 1080)
             
         hotspot (784, 539, 342, 324) action Jump("dept_store")
         if unlock_imp_th == True and dayofweeknumber < 6:
@@ -247,9 +262,9 @@ screen ginza_small():
 
     # Set the frame
     if jp_lang == True:
-        image im.Scale("gui/map/ginza_frame_jp.png",1920,1080)
+        image im.Scale("gui/map/ginza_frame_jp.webp",1920,1080)
     else:
-        image im.Scale("gui/map/ginza_frame.png", 1920, 1080)
+        image im.Scale("gui/map/ginza_frame.webp", 1920, 1080)
 
     # "New" tags
     use new_tag("dept", 1035, 475)
@@ -282,20 +297,35 @@ screen asakusa_large():
         fixed:
             xysize (3840, 2160)
 
-            imagemap:
-                idle "gui/map/asakusa_idle.png"
-                hover "gui/map/asakusa_hover.png"
-                if jp_lang == True:
-                    ground "gui/map/asakusa_ground_jp.png"
-                else:
-                    ground "gui/map/asakusa_ground.png"
-            
-                hotspot(1360, 1584, 653, 514) action Jump("work_cafe")
-                if (unlock_movie_th == True and dayofweeknumber < 6) or (doctor_event == True and dayofweeknumber == 7 and timeslot == 1):
-                    hotspot(418, 1194, 582, 412) action Jump("doctor_movie")
-                if unlock_dojo == True and dayofweeknumber < 6:
-                    hotspot(130, 1578, 380, 287) action Jump("dojo")
-                hotspot(2277, 285, 1156, 487) action Jump("shrine")
+            if jp_lang == True:
+                add "gui/map/asakusa_ground_jp.webp"
+            else:
+                add "gui/map/asakusa_ground.webp"
+
+            # Each place is a small picture on top of the map, which takes far less
+            # memory than loading the whole map again for idle and hover
+            imagebutton:
+                pos (1360, 1584)
+                idle "gui/map/asakusa_cafe_idle.webp"
+                hover "gui/map/asakusa_cafe_hover.webp"
+                action Jump("work_cafe")
+            if (unlock_movie_th == True and dayofweeknumber < 6) or (doctor_event == True and dayofweeknumber == 7 and timeslot == 1):
+                imagebutton:
+                    pos (418, 1194)
+                    idle "gui/map/asakusa_movie_idle.webp"
+                    hover "gui/map/asakusa_movie_hover.webp"
+                    action Jump("doctor_movie")
+            if unlock_dojo == True and dayofweeknumber < 6:
+                imagebutton:
+                    pos (130, 1578)
+                    idle "gui/map/asakusa_dojo_idle.webp"
+                    hover "gui/map/asakusa_dojo_hover.webp"
+                    action Jump("dojo")
+            imagebutton:
+                pos (2277, 285)
+                idle "gui/map/asakusa_shrine_idle.webp"
+                hover "gui/map/asakusa_shrine_hover.webp"
+                action Jump("shrine")
 
             # Places that are not open yet: Naomi says so instead of nothing happening
             if not ((unlock_movie_th == True and dayofweeknumber < 6) or (doctor_event == True and dayofweeknumber == 7 and timeslot == 1)):
@@ -308,9 +338,9 @@ screen asakusa_large():
             use new_tag("cafe", 1950, 1744, 180)
 
     if jp_lang == True:
-        image im.Scale("gui/map/asakusa_frame_jp.png", 1920, 1080)
+        image im.Scale("gui/map/asakusa_frame_jp.webp", 1920, 1080)
     else:
-        image im.Scale("gui/map/asakusa_frame.png", 1920, 1080)
+        image im.Scale("gui/map/asakusa_frame.webp", 1920, 1080)
 
 
     # Button to navigate to Ginza map
@@ -333,12 +363,12 @@ screen asakusa_small():
     on "hide" action SetVariable("day_display", True)
 
     imagemap:
-        idle im.Scale("gui/map/asakusa_idle.png", 1920, 1080)
-        hover im.Scale("gui/map/asakusa_hover.png", 1920, 1080)
+        idle im.Scale("gui/map/asakusa_idle.webp", 1920, 1080)
+        hover im.Scale("gui/map/asakusa_hover.webp", 1920, 1080)
         if jp_lang == True:
-            ground im.Scale("gui/map/asakusa_ground_jp.png",1920,1080)
+            ground im.Scale("gui/map/asakusa_ground_jp.webp",1920,1080)
         else:
-            ground im.Scale("gui/map/asakusa_ground.png", 1920, 1080)
+            ground im.Scale("gui/map/asakusa_ground.webp", 1920, 1080)
         
         hotspot(692, 799, 311, 251) action Jump("work_cafe")
         if (unlock_movie_th == True and dayofweeknumber < 6) or (doctor_event == True and dayofweeknumber == 7 and timeslot == 1):
@@ -354,9 +384,9 @@ screen asakusa_small():
     use locked_place(54, 786, 197, 206)
 
     if jp_lang == True:
-        image im.Scale("gui/map/asakusa_frame_jp.png", 1920, 1080)
+        image im.Scale("gui/map/asakusa_frame_jp.webp", 1920, 1080)
     else:
-        image im.Scale("gui/map/asakusa_frame.png", 1920, 1080)
+        image im.Scale("gui/map/asakusa_frame.webp", 1920, 1080)
 
     # "New" tags
     use new_tag("shrine", 1530, 150)

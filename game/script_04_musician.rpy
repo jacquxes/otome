@@ -374,7 +374,7 @@ label musician_0:
     naomi relieved "One Pudding à la Mode, coming right up!"
     window hide
     show musician shy
-    image pudding = "images/cafe/Pudding.png"
+    image pudding = "images/cafe/Pudding.webp"
     show pudding zorder 3.0:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
@@ -382,8 +382,8 @@ label musician_0:
         linear 0.1 xzoom 1.0 yzoom 1.0 ypos 0.7
     pause
     hide pudding
-    image pudding_no = "images/cafe/pudding_no.png"
-    image pudding_cherry = "images/cafe/pudding_cherry.png"
+    image pudding_no = "images/cafe/pudding_no.webp"
+    image pudding_cherry = "images/cafe/pudding_cherry.webp"
     show pudding_no zorder 3.0:
         xalign 0.5 ypos 0.7 zoom 0.5
     show pudding_cherry zorder 4.0:
@@ -1197,16 +1197,6 @@ label musician_8_late:
         naomi troubled "I even had a ticket. The last row."
         show musician shy2
         musician "...I looked. All the way to the back."
-    else:
-        show musician shy2
-        musician "I kept one for you. In case."
-        window hide
-        show ticket_back_new:
-            xalign 0.4 yalign 0.6 zpos 0 zoom 0.5
-            easein 1.0 xalign 0.5 yalign 0.7 zpos 400 zoom 1.0
-        pause
-        naomi troubled "(It's for the twentieth.)"
-        hide ticket_back_new with moveoutbottom
     naomi thinking "How did it go?"
     show musician happy
     musician "They stood up. All of them."

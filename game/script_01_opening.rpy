@@ -188,7 +188,7 @@ label re_explain_cafegame:
     # Recreate ending scene
     show cafe_plates
 
-    image cafetableright = im.Scale("images/cafe/table_right.png",1920,1080)
+    image cafetableright = im.Scale("images/cafe/table_right.webp",1920,1080)
     show cafetableright zorder 3.0
 
     # Kirako pays Naomi

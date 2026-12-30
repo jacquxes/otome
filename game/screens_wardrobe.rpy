@@ -9,7 +9,7 @@ init python:
     def wear_clothes(dropped_on, dragged_clothes):
         global naomi_dress
         dragged_clothes[0].snap(dropped_on.x,dropped_on.y-39)
-        dragged_clothes[0].set_child(im.FactorScale("images/naomi/"+dragged_clothes[0].drag_name+".png",0.25,0.25))
+        dragged_clothes[0].set_child(im.FactorScale("images/naomi/"+dragged_clothes[0].drag_name+".webp",0.25,0.25))
         dragged_clothes[0].droppable = True
         naomi_dress = dragged_clothes[0].drag_name
         mark_explored("drag")
@@ -17,12 +17,12 @@ init python:
     
     ## When item is dragged onto dress image, the dropped on dress will revert to item form and return to shelf
     def dropped_clothes(dropped_on,dragged):
-        dropped_on.set_child(im.FactorScale("images/item/"+dropped_on.drag_name+".png",0.5,0.5))
+        dropped_on.set_child(im.FactorScale("images/item/"+dropped_on.drag_name+".webp",0.5,0.5))
         dropped_on.droppable = False
         dropped_on.snap(init_dressxpos[dropped_on.drag_name],init_dressypos[dropped_on.drag_name],0.0)
         global naomi_dress
         dragged[0].snap(dropped_on.x,dropped_on.y-39)
-        dragged[0].set_child(im.FactorScale("images/naomi/"+dragged[0].drag_name+".png",0.25,0.25))
+        dragged[0].set_child(im.FactorScale("images/naomi/"+dragged[0].drag_name+".webp",0.25,0.25))
         dragged[0].dragging = dragging_clothes
         dragged[0].droppable = True
         naomi_dress = dragged[0].drag_name
@@ -34,11 +34,11 @@ init python:
         global naomi_dress
         naomi_dress = ""
         dragging[0].dragging = dragging_clothes_roll
-        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".png",0.5,0.5))
+        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".webp",0.5,0.5))
 
     ## When dress is dragged, it reverts to item form. Separate from dragging_clothes to prevent triggering variable change when item is dragged from shelf.
     def dragging_clothes_roll(dragging):
-        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".png",0.5,0.5))
+        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".webp",0.5,0.5))
 
     ## When item is dragged off torso, it snaps to shelf position. Separate from drag_clothes_roll to prevent triggering variable change when item is dragged from shelf.
     def drag_clothes(drags,drop):
@@ -51,7 +51,7 @@ init python:
     def wear_shoes(dropped_on, dragged_shoes):
         global naomi_shoes
         dragged_shoes[0].snap(dropped_on.x,dropped_on.y)
-        dragged_shoes[0].set_child(im.FactorScale("images/naomi/"+dragged_shoes[0].drag_name+".png",0.25,0.25))
+        dragged_shoes[0].set_child(im.FactorScale("images/naomi/"+dragged_shoes[0].drag_name+".webp",0.25,0.25))
         dragged_shoes[0].droppable = True
         naomi_shoes = dragged_shoes[0].drag_name
         mark_explored("drag")
@@ -59,12 +59,12 @@ init python:
 
     ## When item is dragged onto shoes image, the dropped on shoes will revert to item form and return to shelf
     def dropped_shoes(dropped_on,dragged):
-        dropped_on.set_child(im.FactorScale("images/item/"+dropped_on.drag_name+".png",0.5,0.5))
+        dropped_on.set_child(im.FactorScale("images/item/"+dropped_on.drag_name+".webp",0.5,0.5))
         dropped_on.droppable = False
         dropped_on.snap(init_shoexpos[dropped_on.drag_name],init_shoeypos[dropped_on.drag_name],0.0)
         global naomi_shoes
         dragged[0].snap(dropped_on.x,dropped_on.y-39)
-        dragged[0].set_child(im.FactorScale("images/naomi/"+dragged[0].drag_name+".png",0.25,0.25))
+        dragged[0].set_child(im.FactorScale("images/naomi/"+dragged[0].drag_name+".webp",0.25,0.25))
         dragged[0].droppable = True
         dragged[0].draggling = dragging_shoes
         naomi_shoes = dragged[0].drag_name
@@ -75,12 +75,12 @@ init python:
     def dragging_shoes(dragging):
         global naomi_shoes
         naomi_shoes = ""
-        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".png",0.5,0.5))
+        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".webp",0.5,0.5))
         dragging[0].dragging = dragging_shoes_roll
 
     ## When shoes is dragged off feet, it reverts to item form. Separate from dragging_shoes to prevent triggering variable change when item is dragged from shelf.
     def dragging_shoes_roll(dragging):
-        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".png",0.5,0.5))
+        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".webp",0.5,0.5))
 
     ## When item is dragged off feet, it snaps to shelf position. 
     def drag_shoes(drags,drop):
@@ -93,7 +93,7 @@ init python:
     def wear_hat(dropped_on,dragged_hat):
         global naomi_hair
         dragged_hat[0].snap(dropped_on.x,dropped_on.y)
-        dragged_hat[0].set_child(Crop((600,100,899,899),"images/naomi/"+dragged_hat[0].drag_name+".png"))
+        dragged_hat[0].set_child(Crop((600,100,899,899),"images/naomi/"+dragged_hat[0].drag_name+".webp"))
         dragged_hat[0].droppable = True
         naomi_hair = dragged_hat[0].drag_name
         mark_explored("drag")
@@ -101,12 +101,12 @@ init python:
 
     ## When item is dragged onto hair with hat, the dropped on hat will revert to item form and return to shelf
     def dropped_hat(dropped_on,dragged):
-        dropped_on.set_child("images/item/"+dropped_on.drag_name+".png")
+        dropped_on.set_child("images/item/"+dropped_on.drag_name+".webp")
         dropped_on.droppable = False
         dropped_on.snap(wardrobe_hair[dropped_on.drag_name][0],wardrobe_hair[dropped_on.drag_name][1],0.0)
         global naomi_hair
         dragged[0].snap(dropped_on.x,dropped_on.y)
-        dragged[0].set_child(Crop((600,100,899,899),"images/naomi/"+dragged[0].drag_name+".png"))
+        dragged[0].set_child(Crop((600,100,899,899),"images/naomi/"+dragged[0].drag_name+".webp"))
         dragged[0].droppable = True
         dragged[0].dragging = dragging_hat
         naomi_hair = dragged[0].drag_name
@@ -115,7 +115,7 @@ init python:
 
     ## Reverts hat to item and reverts hair to default when hat is dragged off
     def dragging_hat(dragging):
-        dragging[0].set_child("images/item/"+dragging[0].drag_name+".png")
+        dragging[0].set_child("images/item/"+dragging[0].drag_name+".webp")
         global naomi_hair
         naomi_hair = "hair_base"
         renpy.restart_interaction()
@@ -131,21 +131,21 @@ init python:
     def wear_accessories_left(dropped_on, dragged_accessories):
         global naomi_accessories_left
         dragged_accessories[0].snap(dropped_on.x,dropped_on.y)
-        dragged_accessories[0].set_child(im.FactorScale("images/naomi/"+dragged_accessories[0].drag_name+".png",0.25,0.25))
+        dragged_accessories[0].set_child(im.FactorScale("images/naomi/"+dragged_accessories[0].drag_name+".webp",0.25,0.25))
         naomi_accessories_left = dragged_accessories[0].drag_name
         mark_explored("drag")
         renpy.restart_interaction()
 
     ## Reverts parasol to item when parasol is dragged off
     def dragging_accessories_left(dragging):
-        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".png",0.5,0.5))
+        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".webp",0.5,0.5))
         global naomi_accessories_left
         naomi_accessories_left = ""
         dragging[0].dragging = dragging_accessories_roll_left
 
     ## Reverts parasol to item when parasol is dragged off
     def dragging_accessories_roll_left(dragging):
-        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".png",0.5,0.5))
+        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".webp",0.5,0.5))
 
     ## When item is dragged off hand, it snaps to shelf position. Separate from drag_accessories_roll_left to prevent triggering variable change when item is dragged from shelf.
     def drag_accessories_left(drags,drop):
@@ -158,7 +158,7 @@ init python:
     def wear_accessories_right(dropped_on, dragged_accessories):
         global naomi_accessories_right
         dragged_accessories[0].snap(dropped_on.x,dropped_on.y)
-        dragged_accessories[0].set_child(im.FactorScale("images/naomi/"+dragged_accessories[0].drag_name+".png",0.25,0.25))
+        dragged_accessories[0].set_child(im.FactorScale("images/naomi/"+dragged_accessories[0].drag_name+".webp",0.25,0.25))
         dragged_accessories[0].droppable = True
         naomi_accessories_right = dragged_accessories[0].drag_name
         mark_explored("drag")
@@ -166,12 +166,12 @@ init python:
 
     ## When item is dragged onto hand with bag, the dropped on bag will revert to item form and return to shelf
     def dropped_bag(dropped_on,dragged):
-        dropped_on.set_child("images/item/"+dropped_on.drag_name+".png")
+        dropped_on.set_child("images/item/"+dropped_on.drag_name+".webp")
         dropped_on.droppable = False
         dropped_on.snap(init_accessoriesxpos[dropped_on.drag_name],95,0.0)
         global naomi_accessories_right
         dragged[0].snap(dropped_on.x,dropped_on.y)
-        dragged[0].set_child(im.FactorScale("images/naomi/"+dragged[0].drag_name+".png",0.25,0.25))
+        dragged[0].set_child(im.FactorScale("images/naomi/"+dragged[0].drag_name+".webp",0.25,0.25))
         dragged[0].droppable = True
         dragged[0].dragged = drag_accessories_right
         naomi_accessories_right = dragged[0].drag_name
@@ -182,12 +182,12 @@ init python:
     def dragging_accessories_right(dragging):
         global naomi_accessories_right
         naomi_accessories_right = ""
-        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".png",0.5,0.5))
+        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".webp",0.5,0.5))
         dragging[0].dragging = dragging_accessories_roll_right
         
     ## Reverts bag to item when bag is dragged off. Separate from dragging_accessories_right to prevent triggering variable change when item is dragged from shelf.
     def dragging_accessories_roll_right(dragging):
-        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".png",0.5,0.5))
+        dragging[0].set_child(im.FactorScale("images/item/"+dragging[0].drag_name+".webp",0.5,0.5))
 
     ## When item is dragged off hand, it snaps to shelf position. 
     def drag_accessories_right(drags,drop):
@@ -203,7 +203,7 @@ init python:
         cheek_color_r = naomi_cheek_rgb[dragged_cheek[0].drag_name][0]
         cheek_color_g = naomi_cheek_rgb[dragged_cheek[0].drag_name][1]
         cheek_color_b = naomi_cheek_rgb[dragged_cheek[0].drag_name][2]
-        #dropped_on.set_child(im.MatrixColor("images/naomi/makeup_cheek"+dragged_cheek[0].drag_name+".png",im.matrix.opacity(0.2)))
+        #dropped_on.set_child(im.MatrixColor("images/naomi/makeup_cheek"+dragged_cheek[0].drag_name+".webp",im.matrix.opacity(0.2)))
         dragged_cheek[0].snap(init_cheekxpos[dragged_cheek[0].drag_name],230)
         mark_explored("drag")
         renpy.restart_interaction()
@@ -221,7 +221,7 @@ init python:
         eye_color_r = naomi_eye_rgb[dragged_eye[0].drag_name][0]
         eye_color_g = naomi_eye_rgb[dragged_eye[0].drag_name][1]
         eye_color_b = naomi_eye_rgb[dragged_eye[0].drag_name][2]
-        #dropped_on.set_child("images/naomi/makeup_eye"+dragged_eye[0].drag_name+".png")
+        #dropped_on.set_child("images/naomi/makeup_eye"+dragged_eye[0].drag_name+".webp")
         dragged_eye[0].snap(init_eyexpos[dragged_eye[0].drag_name],100)
         mark_explored("drag")
         renpy.restart_interaction()
@@ -239,7 +239,7 @@ init python:
         lip_color_h = naomi_lip_hsv[dragged_lip[0].drag_name][0]
         lip_color_s = naomi_lip_hsv[dragged_lip[0].drag_name][1]
         lip_color_v = naomi_lip_hsv[dragged_lip[0].drag_name][2]
-        #dropped_on.set_child("images/naomi/makeup_lip"+dragged_lip[0].drag_name+".png")
+        #dropped_on.set_child("images/naomi/makeup_lip"+dragged_lip[0].drag_name+".webp")
         dragged_lip[0].snap(init_lipxpos[dragged_lip[0].drag_name],600)
         mark_explored("drag")
         renpy.restart_interaction()
@@ -365,28 +365,28 @@ screen wardrobe():
     modal True
     zorder 5
     on "show" action Function(mark_wardrobe_seen)
-    image im.Scale("images/bg wardrobe.png",1920,1080)
+    image im.Scale("images/bg wardrobe.webp",1920,1080)
     imagebutton:
         xpos 611 ypos 170
-        idle im.Scale("images/wardrobe/dresser.png",474,745)
-        hover im.MatrixColor(im.Scale("images/wardrobe/dresser.png",474,745),im.matrix.brightness(0.2))
+        idle im.Scale("images/wardrobe/dresser.webp",474,745)
+        hover im.MatrixColor(im.Scale("images/wardrobe/dresser.webp",474,745),im.matrix.brightness(0.2))
         action [Function(mark_explored, "wardrobe_face"), Show("wardrobe_face")]
     
     # Insert images of hats in background
     python:
         sorted_wardrobe_hair = sorted(wardrobe_hair.keys(),reverse=True)
     for key in sorted_wardrobe_hair:
-        image "images/item/"+key+".png" zoom 0.5:
+        image "images/item/"+key+".webp" zoom 0.5:
             xpos wardrobe_hair[key][0]//2+150
             ypos wardrobe_hair[key][1]//2+100
             if key == naomi_hair:
                 alpha 0.0
     
-    image "images/naomi/"+naomi_hair+".png" xalign 0.2 yalign 0.0 zoom 0.25
-    image "images/naomi/makeup_cheek"+naomi_cheek+".png" xalign 0.2 ypos 100 zoom 0.25
-    image "images/naomi/makeup_eye"+naomi_eye+".png" xalign 0.2 ypos 78 zoom 0.25
-    image "images/naomi/makeup_lip"+naomi_lip+".png" xalign 0.2 ypos 160 zoom 0.25
-    image "images/naomi/base.png" xalign 0.2 yalign 0.0 zoom 0.25 alpha 0.0
+    image "images/naomi/"+naomi_hair+".webp" xalign 0.2 yalign 0.0 zoom 0.25
+    image "images/naomi/makeup_cheek"+naomi_cheek+".webp" xalign 0.2 ypos 100 zoom 0.25
+    image "images/naomi/makeup_eye"+naomi_eye+".webp" xalign 0.2 ypos 78 zoom 0.25
+    image "images/naomi/makeup_lip"+naomi_lip+".webp" xalign 0.2 ypos 160 zoom 0.25
+    image "images/naomi/base.webp" xalign 0.2 yalign 0.0 zoom 0.25 alpha 0.0
     
     ## Parasol (hand_left)
     draggroup:
@@ -397,12 +397,12 @@ screen wardrobe():
             dropped wear_accessories_left
             xpos 600
             ypos 500
-            image "images/naomi/hand_parasol.png" zoom 0.25 alpha 0.0
+            image "images/naomi/hand_parasol.webp" zoom 0.25 alpha 0.0
         if "hand_parasol" in wardrobe_parasol:
             if naomi_accessories_left == "hand_parasol":
                 drag:
                     drag_name "hand_parasol"
-                    image "images/naomi/hand_parasol.png" zoom 0.25
+                    image "images/naomi/hand_parasol.webp" zoom 0.25
                     droppable True
                     dragging dragging_accessories_left
                     dragged drag_accessories_left
@@ -411,7 +411,7 @@ screen wardrobe():
             else:
                 drag:
                     drag_name "hand_parasol"
-                    image "images/item/hand_parasol.png" zoom 0.5
+                    image "images/item/hand_parasol.webp" zoom 0.5
                     droppable False
                     dragging dragging_accessories_roll_left
                     dragged drag_accessories_left
@@ -428,7 +428,7 @@ screen wardrobe():
             dropped wear_shoes
             xalign 0.2
             ypos 850
-            image "images/naomi/base_feet.png" zoom 0.25
+            image "images/naomi/base_feet.webp" zoom 0.25
         # Draggable shoes
         python:
             shoe_xpos = 975
@@ -450,7 +450,7 @@ screen wardrobe():
             if item == naomi_shoes:
                 drag:
                     drag_name item
-                    image "images/naomi/"+item+".png" zoom 0.25
+                    image "images/naomi/"+item+".webp" zoom 0.25
                     droppable True
                     dragging dragging_shoes
                     dragged drag_shoes
@@ -460,7 +460,7 @@ screen wardrobe():
             else:
                 drag:
                     drag_name item
-                    image "images/item/"+item+".png" zoom 0.5
+                    image "images/item/"+item+".webp" zoom 0.5
                     droppable False
                     dragging dragging_shoes_roll
                     dragged drag_shoes
@@ -478,7 +478,7 @@ screen wardrobe():
             dropped wear_clothes
             xalign 0.2
             ypos 225
-            image "images/naomi/base_torso.png" zoom 0.25
+            image "images/naomi/base_torso.webp" zoom 0.25
         # Draggable clothes
         python:
             dress_xpos = 940
@@ -500,7 +500,7 @@ screen wardrobe():
             if item == naomi_dress:
                 drag:
                     drag_name item
-                    image "images/naomi/"+item+".png" zoom 0.25
+                    image "images/naomi/"+item+".webp" zoom 0.25
                     droppable True
                     dragging dragging_clothes
                     dragged drag_clothes
@@ -510,7 +510,7 @@ screen wardrobe():
             else:
                 drag:
                     drag_name item
-                    image "images/item/"+item+".png" zoom 0.5
+                    image "images/item/"+item+".webp" zoom 0.5
                     droppable False
                     dragging dragging_clothes_roll
                     dragged drag_clothes
@@ -527,7 +527,7 @@ screen wardrobe():
             dropped wear_accessories_right
             xpos 275
             ypos 500
-            image "images/naomi/hand_round.png" zoom 0.25 alpha 0.0
+            image "images/naomi/hand_round.webp" zoom 0.25 alpha 0.0
         # Draggable accessories
         python:
             accessories_xpos = 950
@@ -538,7 +538,7 @@ screen wardrobe():
             if item == naomi_accessories_right:
                 drag:
                     drag_name item
-                    image "images/naomi/"+item+".png" zoom 0.25
+                    image "images/naomi/"+item+".webp" zoom 0.25
                     droppable True
                     dropped dropped_bag
                     dragging dragging_accessories_right
@@ -548,7 +548,7 @@ screen wardrobe():
             else:
                 drag:
                     drag_name item
-                    image im.FactorScale("images/item/"+item+".png",0.5,0.5)
+                    image im.FactorScale("images/item/"+item+".webp",0.5,0.5)
                     droppable False
                     dragging dragging_accessories_roll_right
                     dragged drag_accessories_right
@@ -559,8 +559,8 @@ screen wardrobe():
     ## Button to close wardrobe
     imagebutton:
         xalign 0 yalign 0
-        idle im.FactorScale("images/back.png",0.5,0.5)
-        hover im.FactorScale(im.MatrixColor("images/back.png",im.matrix.brightness(0.2)),0.5,0.5)
+        idle im.FactorScale("images/back.webp",0.5,0.5)
+        hover im.FactorScale(im.MatrixColor("images/back.webp",im.matrix.brightness(0.2)),0.5,0.5)
         action [Function(mark_explored, "wardrobe_back"), Hide("wardrobe")]
 
     ## Button to zoom in
@@ -579,14 +579,14 @@ screen wardrobe():
 screen wardrobe_zoom():
     modal True
     zorder 6
-    image im.Scale("images/bg wardrobe.png", 1920, 1080):
+    image im.Scale("images/bg wardrobe.webp", 1920, 1080):
         blur 3.0
 
     # Insert image of hats
     python:
         sorted_wardrobe_hair = sorted(wardrobe_hair.keys(),reverse=True)
     for key in sorted_wardrobe_hair:
-        image "images/item/"+key+".png" zoom 0.5:
+        image "images/item/"+key+".webp" zoom 0.5:
             xpos wardrobe_hair[key][0]//2+150
             ypos wardrobe_hair[key][1]//2+100
             blur 3.0
@@ -608,7 +608,7 @@ screen wardrobe_zoom():
             if dress_count > 4:
                 dress_xpos += 200
                 dress_ypos = 475
-        image "images/item/"+item+".png" zoom 0.5:
+        image "images/item/"+item+".webp" zoom 0.5:
             xpos dress_xpos
             ypos dress_ypos
             blur 3.0
@@ -630,7 +630,7 @@ screen wardrobe_zoom():
             if shoe_count > 4:
                 shoe_xpos += 195
                 shoe_ypos = 815
-        image "images/item/"+item+".png":
+        image "images/item/"+item+".webp":
             zoom 0.5
             xpos shoe_xpos
             ypos shoe_ypos
@@ -643,7 +643,7 @@ screen wardrobe_zoom():
     for item in wardrobe_accessories:
         python:
             accessories_xpos += 200
-        image "images/item/"+item+".png":
+        image "images/item/"+item+".webp":
             zoom 0.5
             xpos accessories_xpos
             ypos 95
@@ -652,7 +652,7 @@ screen wardrobe_zoom():
                 alpha 0.0
     # Insert image of parasol
     if "hand_parasol" in wardrobe_parasol and naomi_accessories_left == "":
-        image "images/item/hand_parasol.png":
+        image "images/item/hand_parasol.webp":
             zoom 0.5
             xpos 1735
             ypos 530
@@ -664,20 +664,20 @@ screen wardrobe_zoom():
         vbox:
             fixed:
                 area (0,0,2150,4299)
-                image "images/naomi/base_torso.png" xalign 0.5 ypos 899
+                image "images/naomi/base_torso.webp" xalign 0.5 ypos 899
                 if naomi_accessories_left == "hand_parasol":
-                    image "images/naomi/hand_parasol.png" xalign 1.0 yalign 1.0
-                image "images/naomi/base_feet.png" xalign 0.5 yalign 1.0
-                image "images/naomi/"+naomi_hair+".png" xalign 0.5 yalign 0.0
-                image "images/naomi/makeup_cheek"+naomi_cheek+".png" xalign 0.5 ypos 400
-                image "images/naomi/makeup_eye"+naomi_eye+".png" xalign 0.5 ypos 312
-                image "images/naomi/makeup_lip"+naomi_lip+".png" xalign 0.5 ypos 640
+                    image "images/naomi/hand_parasol.webp" xalign 1.0 yalign 1.0
+                image "images/naomi/base_feet.webp" xalign 0.5 yalign 1.0
+                image "images/naomi/"+naomi_hair+".webp" xalign 0.5 yalign 0.0
+                image "images/naomi/makeup_cheek"+naomi_cheek+".webp" xalign 0.5 ypos 400
+                image "images/naomi/makeup_eye"+naomi_eye+".webp" xalign 0.5 ypos 312
+                image "images/naomi/makeup_lip"+naomi_lip+".webp" xalign 0.5 ypos 640
                 if naomi_shoes != "":
-                    image "images/naomi/"+naomi_shoes+".png" xalign 0.5 yalign 1.0
+                    image "images/naomi/"+naomi_shoes+".webp" xalign 0.5 yalign 1.0
                 if naomi_dress != "":
-                    image "images/naomi/"+naomi_dress+".png" xalign 0.5 ypos 740
+                    image "images/naomi/"+naomi_dress+".webp" xalign 0.5 ypos 740
                 if naomi_accessories_right != "":
-                    image "images/naomi/"+naomi_accessories_right+".png" xalign 0.0 ypos 2000
+                    image "images/naomi/"+naomi_accessories_right+".webp" xalign 0.0 ypos 2000
     
     ## Button to zoom out
     imagebutton:
@@ -689,12 +689,12 @@ screen wardrobe_zoom():
 screen wardrobe_face():
     modal True
     zorder 6
-    image "images/bg wardrobe.png" xpos -300 ypos -200
-    image "images/naomi/base_torso.png" xpos -600 ypos 799
+    image "images/bg wardrobe.webp" xpos -300 ypos -200
+    image "images/naomi/base_torso.webp" xpos -600 ypos 799
     imagebutton:
         xpos 1049 ypos 652
-        idle "images/wardrobe/makeup.png"
-        hover im.MatrixColor("images/wardrobe/makeup.png",im.matrix.brightness(0.2))
+        idle "images/wardrobe/makeup.webp"
+        hover im.MatrixColor("images/wardrobe/makeup.webp",im.matrix.brightness(0.2))
         action [Function(mark_explored, "wardrobe_makeup"), Show("wardrobe_makeup")]
 
     ## Hat
@@ -707,14 +707,14 @@ screen wardrobe_face():
             dropped wear_hat
             xalign 0.0
             yalign 0.0
-            image "images/naomi/"+naomi_hair+".png" crop (600,100,899,899) 
+            image "images/naomi/"+naomi_hair+".webp" crop (600,100,899,899) 
         python:
             sorted_wardrobe_hair = sorted(wardrobe_hair.keys(),reverse=True)
         for key in sorted_wardrobe_hair:
             if key == naomi_hair:
                 drag:
                     drag_name key
-                    image "images/naomi/"+key+".png" crop (600,100,899,899) 
+                    image "images/naomi/"+key+".webp" crop (600,100,899,899) 
                     droppable True
                     dragging dragging_hat
                     dragged drag_hat
@@ -723,7 +723,7 @@ screen wardrobe_face():
             else:
                 drag:
                     drag_name key
-                    image "images/item/"+key+".png"
+                    image "images/item/"+key+".webp"
                     droppable False
                     dragged drag_hat
                     dropped dropped_hat
@@ -731,17 +731,17 @@ screen wardrobe_face():
                     ypos wardrobe_hair[key][1]
                     drag_raise True
 
-    image "images/naomi/makeup_cheek"+naomi_cheek+".png" xpos -600 ypos 300
-    image "images/naomi/makeup_eye"+naomi_eye+".png" xpos -600 ypos 212
-    image "images/naomi/makeup_lip"+naomi_lip+".png" xpos -600 ypos 540
+    image "images/naomi/makeup_cheek"+naomi_cheek+".webp" xpos -600 ypos 300
+    image "images/naomi/makeup_eye"+naomi_eye+".webp" xpos -600 ypos 212
+    image "images/naomi/makeup_lip"+naomi_lip+".webp" xpos -600 ypos 540
     if naomi_dress != "":
-        image "images/naomi/"+naomi_dress+".png" xpos -600 ypos 640
+        image "images/naomi/"+naomi_dress+".webp" xpos -600 ypos 640
 
     ## Button to close view
     imagebutton:
         xalign 0 yalign 0
-        idle im.FactorScale("images/back.png",0.5,0.5)
-        hover im.FactorScale(im.MatrixColor("images/back.png",im.matrix.brightness(0.2)),0.5,0.5)
+        idle im.FactorScale("images/back.webp",0.5,0.5)
+        hover im.FactorScale(im.MatrixColor("images/back.webp",im.matrix.brightness(0.2)),0.5,0.5)
         action [Function(mark_explored, "wardrobe_back"), Hide("wardrobe_face")]
 
     use name_tag(_("Makeup"), 1206, 625, "wardrobe_makeup")
@@ -751,12 +751,12 @@ screen wardrobe_face():
 screen wardrobe_makeup():
     modal True
     zorder 7
-    image "images/bg wardrobe.png" xpos -300 ypos -200
-    image "images/wardrobe/bg makeup.png" xalign 1.0 zoom 0.5
-    image "images/naomi/base_torso.png" xpos -600 ypos 799
-    image "images/naomi/"+naomi_hair+".png" xalign 0.0 yalign 0.0 crop (600,100,899,899) 
+    image "images/bg wardrobe.webp" xpos -300 ypos -200
+    image "images/wardrobe/bg makeup.webp" xalign 1.0 zoom 0.5
+    image "images/naomi/base_torso.webp" xpos -600 ypos 799
+    image "images/naomi/"+naomi_hair+".webp" xalign 0.0 yalign 0.0 crop (600,100,899,899) 
     if naomi_dress != "":
-        image "images/naomi/"+naomi_dress+".png" xpos -600 ypos 640
+        image "images/naomi/"+naomi_dress+".webp" xpos -600 ypos 640
 
     ## Makeup #####
     ## Cheeks
@@ -769,8 +769,8 @@ screen wardrobe_makeup():
             dropped wear_cheek
             xpos -600
             ypos 300
-            image "images/naomi/makeup_cheek.png"
-            #image "images/naomi/makeup_cheek"+naomi_cheek+".png"
+            image "images/naomi/makeup_cheek.webp"
+            #image "images/naomi/makeup_cheek"+naomi_cheek+".webp"
         python:
             cheek_xpos = 800
         for item in wardrobe_cheek:
@@ -779,7 +779,7 @@ screen wardrobe_makeup():
                 init_cheekxpos[item] = cheek_xpos
             drag:
                 drag_name item
-                image "images/item/makeup_cheek"+item+".png" zoom 0.5
+                image "images/item/makeup_cheek"+item+".webp" zoom 0.5
                 draggable True
                 droppable True
                 dropped wear_cheek
@@ -797,7 +797,7 @@ screen wardrobe_makeup():
             dropped wear_eye
             xpos -600
             ypos 212
-            image "images/naomi/makeup_eye"+naomi_eye+".png"
+            image "images/naomi/makeup_eye"+naomi_eye+".webp"
         python:
             eye_xpos = 860
         for item in wardrobe_eye:
@@ -806,7 +806,7 @@ screen wardrobe_makeup():
                 init_eyexpos[item] = eye_xpos
             drag:
                 drag_name item
-                image "images/item/makeup_eye"+item+".png" zoom 0.5
+                image "images/item/makeup_eye"+item+".webp" zoom 0.5
                 draggable True
                 droppable True
                 dropped wear_eye
@@ -824,7 +824,7 @@ screen wardrobe_makeup():
             dropped wear_lip
             xpos -600
             ypos 540
-            image "images/naomi/makeup_lip"+naomi_lip+".png"
+            image "images/naomi/makeup_lip"+naomi_lip+".webp"
         python:
             lip_xpos = 890
         for item in wardrobe_lip:
@@ -833,7 +833,7 @@ screen wardrobe_makeup():
                 init_lipxpos[item] = lip_xpos
             drag:
                 drag_name item
-                image "images/item/makeup_lip"+item+".png" zoom 0.5
+                image "images/item/makeup_lip"+item+".webp" zoom 0.5
                 draggable True
                 droppable True
                 dropped wear_lip
@@ -851,7 +851,7 @@ screen wardrobe_makeup():
             dropped clean_cheek
             xpos -600
             ypos 300
-            image "images/naomi/makeup_cheek"+naomi_cheek+".png"
+            image "images/naomi/makeup_cheek"+naomi_cheek+".webp"
         drag:
             drag_name "naomi_eye"
             draggable False
@@ -859,7 +859,7 @@ screen wardrobe_makeup():
             dropped clean_eye
             xpos -600
             ypos 212
-            image "images/naomi/makeup_eye"+naomi_eye+".png" alpha 0.0
+            image "images/naomi/makeup_eye"+naomi_eye+".webp" alpha 0.0
         drag:
             drag_name "naomi_lip"
             draggable False
@@ -867,7 +867,7 @@ screen wardrobe_makeup():
             dropped clean_lip
             xpos -600
             ypos 540
-            image "images/naomi/makeup_lip"+naomi_lip+".png" alpha 0.0
+            image "images/naomi/makeup_lip"+naomi_lip+".webp" alpha 0.0
         drag:
             drag_name "makeup_remover"
             draggable True
@@ -875,13 +875,13 @@ screen wardrobe_makeup():
             dragged drag_cream
             xpos 1600
             ypos 750
-            image "images/wardrobe/makeup_remover.png" zoom 0.5
+            image "images/wardrobe/makeup_remover.webp" zoom 0.5
 
     ## Button to close view
     imagebutton:
         xalign 0 yalign 0
-        idle im.FactorScale("images/back.png",0.5,0.5)
-        hover im.FactorScale(im.MatrixColor("images/back.png",im.matrix.brightness(0.2)),0.5,0.5)
+        idle im.FactorScale("images/back.webp",0.5,0.5)
+        hover im.FactorScale(im.MatrixColor("images/back.webp",im.matrix.brightness(0.2)),0.5,0.5)
         action [Function(mark_explored, "wardrobe_back"), Hide("wardrobe_makeup")]
 
     # This one goes once the player has used the makeup remover on Naomi

@@ -394,9 +394,9 @@ define notebook_crop = {
 
 # The dishes he can have as his usual: name, picture, and the part of it with the dish
 define notebook_menu = {
-    "Pudding": (_("Pudding"), "images/cafe/Pudding.png", (279, 53, 708, 453)),
-    "Coffee": (_("Coffee"), "images/cafe/Coffee.png", (383, 144, 488, 310)),
-    "Steak": (_("Steak"), "images/cafe/Steak.png", (140, 138, 973, 422)),
+    "Pudding": (_("Pudding"), "images/cafe/Pudding.webp", (279, 53, 708, 453)),
+    "Coffee": (_("Coffee"), "images/cafe/Coffee.webp", (383, 144, 488, 310)),
+    "Steak": (_("Steak"), "images/cafe/Steak.webp", (140, 138, 973, 422)),
 }
 
 init python:
@@ -427,7 +427,7 @@ define notebook_squares = [(88, 55), (204, 55), (320, 55), (436, 55), (552, 55),
 # The "!" for something new: the same tag and bounce as on the map
 # x, y = its middle
 screen new_mark(x, y, size=80):
-    add im.Scale("gui/map/new_tag.png", size, size) at new_bounce:
+    add im.Scale("gui/map/new_tag.webp", size, size) at new_bounce:
         xpos x ypos y xanchor 0.5 yanchor 0.5
 
 # The two open pages. The notebook and the endings both use this.
@@ -437,7 +437,7 @@ screen new_mark(x, y, size=80):
 screen notebook_spread(page, after=False, answer=False, awake=None):
     $ marks = 0 if page == "memory" else notebook_marks(page)
 
-    add "gui/notebook_open.png" xpos 130 ypos 60
+    add "gui/notebook_open.webp" xpos 130 ypos 60
 
     ## Left page
     text notebook_name(page):
@@ -648,8 +648,8 @@ screen notebook():
 
     imagebutton:
         xalign 0 yalign 0
-        idle im.FactorScale("images/back.png",0.5,0.5)
-        hover im.FactorScale(im.MatrixColor("images/back.png",im.matrix.brightness(0.2)),0.5,0.5)
+        idle im.FactorScale("images/back.webp",0.5,0.5)
+        hover im.FactorScale(im.MatrixColor("images/back.webp",im.matrix.brightness(0.2)),0.5,0.5)
         action Hide("notebook")
 
 ## At the end of the game #####################################################

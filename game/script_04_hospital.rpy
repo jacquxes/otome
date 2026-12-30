@@ -6,7 +6,7 @@ label hospital:
     if encounters["doctor"] == 1:
         call doctor_2
     
-    image clinic =  Transform("images/doctor/clinic.png",zoom=0.5)
+    image clinic =  Transform("images/doctor/clinic.webp",zoom=0.5)
 
     scene clinic
 

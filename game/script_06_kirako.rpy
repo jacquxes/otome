@@ -199,7 +199,6 @@ label kirako_ending_irl:
     scene black with Dissolve(2.0)
 
     # A few months later
-    # TODO: a final picture, like the other real-world endings have
     play music "<from 1 to 79.5>spring.mp3" fadein 3 loop
     show text "{color=#ffffff}A few months later, Kirako opened a small cafe.{/color}" zorder 3:
         xalign 0.5 yalign 0.5
@@ -222,15 +221,28 @@ label kirako_ending_irl:
         xalign 0.5 yalign 0.5
     with dissolve
     pause
-    show text "{color=#ffffff}Maachan has the best chair.{/color}" zorder 3:
-        xalign 0.5 yalign 0.5
+    hide text
+    # Final cutscene: cake for breakfast again, for real. A small zoom out,
+    # so everyone is in view from the start
+    show kirako_cutscene:
+        xalign 0.48 yalign 0.6 zoom 1.2
+        pause 2.0
+        ease 7.0 zoom 1.0
+    with Fade(2.0,0.5,0.5)
+    pause
+    show expression Text("Maachan has the best seat.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.5 yalign 0.93
     with dissolve
     pause
+    show black1 zorder 2:
+        xalign 0.5 yalign 1.0 #full close
+    show black2 zorder 2:
+        xalign 0.5 yalign 0.0 #full close
     show text "{color=#ffffff}And this time, nobody had to run.{/color}" zorder 3:
         xalign 0.5 yalign 0.5
-    with dissolve
+    with Fade(2.0,0.5,0.5)
     pause
-    hide text with dissolve
+    hide text
     stop music fadeout 3
     call notebook_ending(awake=True)
     show text "{color=#ffffff}Thank you for playing!{/color}" zorder 3:

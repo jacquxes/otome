@@ -165,7 +165,7 @@ init python:
         # Small plates in front of everyone who's been served
         w, h = PLATE_SIZE
         plates = [
-            Transform(im.Scale("images/cafe/" + served_plates[s] + ".png", w, h),
+            Transform(im.Scale("images/cafe/" + served_plates[s] + ".webp", w, h),
                 pos=PLATE_POS[s], anchor=(0.5, 1.0))
             for s in sorted(served_plates, key=lambda s: PLATE_POS[s][1])
         ]
@@ -218,20 +218,20 @@ screen cafe_menu:
     if tutorial_mode == True:
 
         # Kirako appears
-        image "images/kirako/kirako happy.png" at transform:
+        image "images/kirako/kirako happy.webp" at transform:
             xpos -0.05 ypos 0.0 zoom 0.5
         
         # Display table
-        image im.Scale("images/cafe/table_right.png",1920,1080)
+        image im.Scale("images/cafe/table_right.webp",1920,1080)
 
     # Show menu image
-    image "images/cafe/cafemenu.png" at transform:
+    image "images/cafe/cafemenu.webp" at transform:
         xpos 0.30 zoom 0.5
 
     if tutorial_mode == True:
 
         # Cue Kirako's instructions after she appears
-        image "images/speech.png" xalign 0.20 yalign 0.5 zoom 0.5 at transform:
+        image "images/speech.webp" xalign 0.20 yalign 0.5 zoom 0.5 at transform:
             alpha 0.0 yzoom -1.0 xzoom -1.0
             pause 0.6
             alpha 1.0
@@ -287,16 +287,16 @@ screen cafe_game:
     if tutorial_mode == True:
 
         # Kirako appears
-        image "images/kirako/kirako happy.png" at transform:
+        image "images/kirako/kirako happy.webp" at transform:
             xpos -0.05 ypos 0.0 zoom 0.5
             pause 4.0
             easeout 0.5 xpos -1.0
         
         # Display table
-        image im.Scale("images/cafe/table_right.png",1920,1080)
+        image im.Scale("images/cafe/table_right.webp",1920,1080)
 
         # Cue Kirako's instructions after she appears
-        image "images/speech.png" xalign 0.20 yalign 0.5 zoom 0.5 at transform:
+        image "images/speech.webp" xalign 0.20 yalign 0.5 zoom 0.5 at transform:
             alpha 0.0 yzoom -1.0 xzoom -1.0
             pause 0.6
             alpha 1.0
@@ -329,7 +329,7 @@ screen cafe_game:
                 drag_raise True
                 droppable False
                 dragged dish_dropped
-                image im.Scale("images/cafe/" + item + ".png", 640, 315)
+                image im.Scale("images/cafe/" + item + ".webp", 640, 315)
 
     # Everyone's served: wait a moment so the last "Thank you!" is visible, then move on
     if cafe_game_done:

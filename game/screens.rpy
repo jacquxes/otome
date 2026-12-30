@@ -322,14 +322,14 @@ screen bedroom():
     
     imagebutton:
         xpos 1119 ypos 262
-        idle im.Scale("images/bedroom/bedroom_dresser.png",501,725)
-        hover im.MatrixColor(im.Scale("images/bedroom/bedroom_dresser.png",501,725),im.matrix.brightness(0.2))
+        idle im.Scale("images/bedroom/bedroom_dresser.webp",501,725)
+        hover im.MatrixColor(im.Scale("images/bedroom/bedroom_dresser.webp",501,725),im.matrix.brightness(0.2))
         action [Function(mark_explored, "dresser"), Show("wardrobe")]
 
     imagebutton:
         xalign 0.0 yalign 1.0
-        idle im.Scale("images/bedroom/bedroom_bed.png",1200,494)
-        hover im.MatrixColor(im.Scale("images/bedroom/bedroom_bed.png",1200,494),im.matrix.brightness(0.2))
+        idle im.Scale("images/bedroom/bedroom_bed.webp",1200,494)
+        hover im.MatrixColor(im.Scale("images/bedroom/bedroom_bed.webp",1200,494),im.matrix.brightness(0.2))
         action [Function(mark_explored, "bed"), Jump("end_day")]
 
     # The little red book by the flowers is Naomi's notebook. It can be opened
@@ -404,27 +404,27 @@ screen DayDisplay():
             python:
                 dayofweek = "Error"
 
-        image "images/dept/counter_money.png" zoom 0.5 ypos 0 xpos 0.07 alpha 0.6
+        image "images/dept/counter_money.webp" zoom 0.5 ypos 0 xpos 0.07 alpha 0.6
         #Set timeofday icon
         if timeslot == 2:
-            image "images/menu/morning.png" ypos 0.02 xpos 0.02
+            image "images/menu/morning.webp" ypos 0.02 xpos 0.02
         elif timeslot == 1:
-            image "images/menu/afternoon.png" ypos 0.02 xpos 0.02
+            image "images/menu/afternoon.webp" ypos 0.02 xpos 0.02
         elif timeslot == 0:
-            image "images/menu/evening.png" ypos 0.02 xpos 0.02
+            image "images/menu/evening.webp" ypos 0.02 xpos 0.02
         else:
             text "Error"
         text "[dayofweek]" ypos 0.05 xpos 0.1 at transform:
             alpha 0.0
             pause 3.0
             alpha 1.0
-        #image "images/dept/counter_money.png" zoom 0.5 ypos 0 xpos 0.27 alpha 0.6
+        #image "images/dept/counter_money.webp" zoom 0.5 ypos 0 xpos 0.27 alpha 0.6
         #text "[totaldays] days left" ypos 0.05 xpos 0.3
         text "[totaldays] days left" ypos 0.05 xpos 0.1 at transform:
             alpha 1.0
             pause 3.0
             alpha 0.0
-        image "images/dept/counter_money.png" zoom 0.5 xsize 600 ypos 0 xpos 0.83 alpha 0.6
+        image "images/dept/counter_money.webp" zoom 0.5 xsize 600 ypos 0 xpos 0.83 alpha 0.6
         hbox:
             xalign 0.95 ypos 0.05
             text "¥[money]"
@@ -434,23 +434,23 @@ screen DayDisplay():
             use menu_button
         # imagebutton:
         #     ypos 0.03 xpos 0.6
-        #     idle im.Scale("images/menu/inventory.png",80,80)
-        #     hover im.MatrixColor(im.Scale("images/menu/inventory.png",80,80),im.matrix.brightness(0.2))
+        #     idle im.Scale("images/menu/inventory.webp",80,80)
+        #     hover im.MatrixColor(im.Scale("images/menu/inventory.webp",80,80),im.matrix.brightness(0.2))
         #     action Show("inventory")
         # imagebutton:
         #     ypos 0.03 xpos 0.66
-        #     idle im.Scale("images/menu/clothes.png",80,80)
-        #     hover im.MatrixColor(im.Scale("images/menu/clothes.png",80,80),im.matrix.brightness(0.2))
+        #     idle im.Scale("images/menu/clothes.webp",80,80)
+        #     hover im.MatrixColor(im.Scale("images/menu/clothes.webp",80,80),im.matrix.brightness(0.2))
         #     action Show("wardrobe")
         # imagebutton:
         #     ypos 0.03 xpos 0.72
-        #     idle im.Scale("images/menu/save.png",80,80)
-        #     hover im.MatrixColor(im.Scale("images/menu/save.png",80,80),im.matrix.brightness(0.2))
+        #     idle im.Scale("images/menu/save.webp",80,80)
+        #     hover im.MatrixColor(im.Scale("images/menu/save.webp",80,80),im.matrix.brightness(0.2))
         #     action ShowMenu("save")
         # imagebutton:
         #     ypos 0.03 xpos 0.78
-        #     idle im.Scale("images/menu/settings.png",80,80)
-        #     hover im.MatrixColor(im.Scale("images/menu/settings.png",80,80),im.matrix.brightness(0.2))
+        #     idle im.Scale("images/menu/settings.webp",80,80)
+        #     hover im.MatrixColor(im.Scale("images/menu/settings.webp",80,80),im.matrix.brightness(0.2))
         #     action ShowMenu("preferences")
 
         # ## Merchant stats for testing
@@ -520,10 +520,10 @@ screen side_menu():
     vbox:
         xpos 14 ypos 128
         spacing 6
-        use side_menu_item("images/menu/inventory.png", _("Bag"), Show("inventory"), new_in_bag())
-        use side_menu_item("images/menu/clothes.png", _("Clothes"), Show("wardrobe"), new_in_wardrobe())
-        use side_menu_item("images/menu/save.png", _("Save"), ShowMenu("save"))
-        use side_menu_item("images/menu/settings.png", _("Settings"), ShowMenu("preferences"))
+        use side_menu_item("images/menu/inventory.webp", _("Bag"), Show("inventory"), new_in_bag())
+        use side_menu_item("images/menu/clothes.webp", _("Clothes"), Show("wardrobe"), new_in_wardrobe())
+        use side_menu_item("images/menu/save.webp", _("Save"), ShowMenu("save"))
+        use side_menu_item("images/menu/settings.webp", _("Settings"), ShowMenu("preferences"))
 
 ## One icon, with some empty space around it that can be tapped too.
 ## Its name isn't shown, only read aloud by self-voicing.
@@ -542,7 +542,7 @@ screen side_menu_item(icon, label, act, new=False):
 ## The button that opens the menu. Used by DayDisplay. Its "Menu" name tag
 ## disappears for good after the first tap, like the tags on the other screens.
 screen menu_button():
-    use menu_tab("images/menu/menu_open.png", [Function(mark_explored, "menu"), Show("ExpandMenu")])
+    use menu_tab("images/menu/menu_open.webp", [Function(mark_explored, "menu"), Show("ExpandMenu")])
     if new_in_bag() or new_in_wardrobe():
         use new_mark(1637, 45, 48)
 
@@ -585,17 +585,17 @@ screen ExpandMenu():
     zorder 2
     dismiss action Hide("ExpandMenu")
 
-    use menu_tab("images/menu/menu_close.png", Hide("ExpandMenu"))
+    use menu_tab("images/menu/menu_close.webp", Hide("ExpandMenu"))
 
     fixed at expand_menu:
         xpos 965 ypos 10
         xysize (580, 150)
         hbox:
             spacing 20
-            use menu_icon("images/menu/inventory.png", _("Bag"), [Hide("ExpandMenu"), Show("inventory")], new_in_bag())
-            use menu_icon("images/menu/clothes.png", _("Clothes"), [Hide("ExpandMenu"), Show("wardrobe")], new_in_wardrobe())
-            use menu_icon("images/menu/save.png", _("Save"), [Hide("ExpandMenu"), ShowMenu("save")])
-            use menu_icon("images/menu/settings.png", _("Settings"), [Hide("ExpandMenu"), ShowMenu("preferences")])
+            use menu_icon("images/menu/inventory.webp", _("Bag"), [Hide("ExpandMenu"), Show("inventory")], new_in_bag())
+            use menu_icon("images/menu/clothes.webp", _("Clothes"), [Hide("ExpandMenu"), Show("wardrobe")], new_in_wardrobe())
+            use menu_icon("images/menu/save.webp", _("Save"), [Hide("ExpandMenu"), ShowMenu("save")])
+            use menu_icon("images/menu/settings.webp", _("Settings"), [Hide("ExpandMenu"), ShowMenu("preferences")])
 
 
 transform expand_menu:
@@ -967,11 +967,11 @@ init python:
             "occupation": "Musician",
             "height": "178 cm",
             "quote": "\"...It's fine. The pudding's the same either way.\"",
-            "image": "images/musician/musician thinking.png",
+            "image": "images/musician/musician thinking.webp",
             "cutscenes": ["musician_1", "musician_2"],
             "cutscene_previews": [
-                "images/musician/musician_cutscene_11.png",
-                "images/musician/musician_cutscene_2.png",
+                "images/musician/musician_cutscene_11.webp",
+                "images/musician/musician_cutscene_2.webp",
             ],
         },
         "merchant": {
@@ -983,11 +983,11 @@ init python:
             "occupation": "Merchant",
             "height": "182 cm",
             "quote": "\"You'll earn more working for me. I'll be expecting you.\"",
-            "image": "images/merchant/merchant happy.png",
+            "image": "images/merchant/merchant happy.webp",
             "cutscenes": ["merchant_1", "merchant_2"],
             "cutscene_previews": [
-                "images/merchant/merchant_cutscene_1.png",
-                "images/merchant/merchant_cutscene_2.png",
+                "images/merchant/merchant_cutscene_1.webp",
+                "images/merchant/merchant_cutscene_2.webp",
             ],
         },
     }
@@ -1012,8 +1012,7 @@ screen gallery():
         c = characters[current_char]
 
     # Render background
-    image "gui/gallery/gallery_bg.png" at transform:
-        zoom 0.5
+    image "gui/gallery/gallery_bg.webp"
     
     # Bio text
     vbox:
@@ -1058,12 +1057,12 @@ screen gallery():
         xalign 0.5 yalign 0.2 zoom 0.6
 
     # Name box
-    image "gui/gallery/gallery_name.png" at transform:
+    image "gui/gallery/gallery_name.webp" at transform:
         zoom 0.5 xalign 0.5 yalign 0.95
     text c["name"] xalign 0.5 yalign 0.9 size 100 font "Staatliches-Regular.ttf"
 
     # Quote box
-    image "gui/gallery/gallery_quote.png" at transform:
+    image "gui/gallery/gallery_quote.webp" at transform:
         zoom 0.5 xalign 1.0 yalign 0.0
     hbox:
         xalign 0.9
@@ -1073,7 +1072,7 @@ screen gallery():
         text c["quote"] textalign 0.5 yalign 0.5 size 50
 
     # Cutscene frames
-    image "gui/gallery/cutscene_frame.png" at transform:
+    image "gui/gallery/cutscene_frame.webp" at transform:
         zoom 0.5 xalign 1.0 yalign 1.0
 
     # Cutscenes
@@ -1082,14 +1081,14 @@ screen gallery():
         yalign 0.9
         spacing 50
 
-        # add gallery.make_button(name="musician_1",unlocked=im.FactorScale("images/musician/musician_cutscene_11.png",0.12,0.12),locked="images/locked.png")
-        # add gallery.make_button(name="musician_2",unlocked=im.FactorScale("images/musician/musician_cutscene_2.png",0.12,0.12),locked="images/locked.png")
+        # add gallery.make_button(name="musician_1",unlocked=im.FactorScale("images/musician/musician_cutscene_11.webp",0.12,0.12),locked="images/locked.webp")
+        # add gallery.make_button(name="musician_2",unlocked=im.FactorScale("images/musician/musician_cutscene_2.webp",0.12,0.12),locked="images/locked.webp")
 
         for i, btn_name in enumerate(c["cutscenes"]):
             add gallery.make_button(
                 name=btn_name,
-                unlocked=im.FactorScale(c["cutscene_previews"][i], 0.12, 0.12),
-                locked="images/locked.png"
+                unlocked=im.FactorScale(c["cutscene_previews"][i], 0.24, 0.24),
+                locked="images/locked.webp"
             )
     
     ## Side tabs
@@ -1099,36 +1098,36 @@ screen gallery():
         spacing 10
     
         imagebutton:
-            idle "gui/gallery/gallery_tab_merchant.png"
-            hover "gui/gallery/gallery_tab_merchant.png"
+            idle "gui/gallery/gallery_tab_merchant.webp"
+            hover "gui/gallery/gallery_tab_merchant.webp"
             action [SetVariable("current_char", "merchant"), ShowTransient("gallery")]
             at hover_slide
         imagebutton:
-            idle "gui/gallery/gallery_tab_fighter.png"
-            hover "gui/gallery/gallery_tab_fighter.png"
+            idle "gui/gallery/gallery_tab_fighter.webp"
+            hover "gui/gallery/gallery_tab_fighter.webp"
             action Return()
             at hover_slide
         imagebutton:
-            idle "gui/gallery/gallery_tab_soldier.png"
-            hover "gui/gallery/gallery_tab_soldier.png"
+            idle "gui/gallery/gallery_tab_soldier.webp"
+            hover "gui/gallery/gallery_tab_soldier.webp"
             action Return()
             at hover_slide
         imagebutton:
-            idle "gui/gallery/gallery_tab_doctor.png"
-            hover "gui/gallery/gallery_tab_doctor.png"
+            idle "gui/gallery/gallery_tab_doctor.webp"
+            hover "gui/gallery/gallery_tab_doctor.webp"
             action Return()
             at hover_slide
         imagebutton:
-            idle "gui/gallery/gallery_tab_musician.png"
-            hover "gui/gallery/gallery_tab_musician.png"
+            idle "gui/gallery/gallery_tab_musician.webp"
+            hover "gui/gallery/gallery_tab_musician.webp"
             action [SetVariable("current_char", "musician"), ShowTransient("gallery")]
             at hover_slide
 
     ## Button to go back to main menu
     imagebutton:
         xalign 0 yalign 0
-        idle im.FactorScale("images/back.png",0.5,0.5)
-        hover im.FactorScale(im.MatrixColor("images/back.png",im.matrix.brightness(0.2)),0.5,0.5)
+        idle im.FactorScale("images/back.webp",0.5,0.5)
+        hover im.FactorScale(im.MatrixColor("images/back.webp",im.matrix.brightness(0.2)),0.5,0.5)
         action Return()
 
 ## About screen ################################################################
@@ -1857,7 +1856,7 @@ style skip_frame:
     xalign gui.skip_xalign
     yalign gui.skip_yalign
     background Null()
-    # background Frame("images/dept/counter_money.png", gui.skip_frame_borders, tile=gui.frame_tile)
+    # background Frame("images/dept/counter_money.webp", gui.skip_frame_borders, tile=gui.frame_tile)
     padding gui.skip_frame_borders.padding
 
 style skip_text:

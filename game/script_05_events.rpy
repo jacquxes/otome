@@ -28,14 +28,14 @@ label doctor_movie:
     doctor "Shall we?"
     naomi happy "Let's go!"
     scene bg movie theatre with Fade(2.0,0.5,2.0)
-    play music "<from 604 to 615>scary.mp3"
+    play music "<from 4 to 15>scary.mp3"
     naomi troubled "(This movie is interesting, but...)"
     naomi pain "(The suspense is unbearable!)"
     stop music fadeout 3
     if naomi_dress == "dress_prim":
         window hide
         show doctor_cutscene_2 with Fade(2.0,0.5,2.0)
-        play music "<from 630 to 640>scary.mp3"
+        play music "<from 30 to 40>scary.mp3"
         pause
         naomi blush "(His hand is so warm...)"
         stop music fadeout 3

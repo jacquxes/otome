@@ -153,6 +153,17 @@ define config.save_directory = "Rekioto-1695260617"
 define config.window_icon = "gui/window_icon.png"
 
 
+## Memory on phones ############################################################
+##
+## Ren'Py keeps recent pictures ready in memory, up to 400 MB. Phones have less
+## memory to spare, so this lowers it to 150 MB there. Computers keep 400 MB.
+
+init python:
+
+    if renpy.variant("mobile"):
+        config.image_cache_size_mb = 150
+
+
 ## Build configuration #########################################################
 ##
 ## This section controls how Ren'Py turns your project into distribution files.

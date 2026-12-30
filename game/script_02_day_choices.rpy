@@ -64,7 +64,7 @@ label next_morning:
         naomi sleepy "Good morning."
         show kirako happy
         kirako "Here's a map to help you find your way around the city."
-        image map = "images/cafe/map.png"
+        image map = "images/cafe/map.webp"
         show map zorder 3.0:
             xpos 0.4 ypos 0.5 zpos 0 zoom 0.25
             easein 1.0 ypos 0.6 zpos 800
@@ -198,7 +198,7 @@ label last_day_breakfast:
     show kirako happy
     with fade
     window hide
-    show expression "images/cafe/Cake.png" as breakfast_cake zorder 3.0:
+    show expression "images/cafe/Cake.webp" as breakfast_cake zorder 3.0:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
     pause
@@ -376,7 +376,7 @@ label last_day_goodbye_musician:
         musician "Kirako said it's your last day."
         naomi happy "One last pudding?"
         window hide
-        show expression "images/cafe/Pudding.png" as goodbye_pudding zorder 3.0:
+        show expression "images/cafe/Pudding.webp" as goodbye_pudding zorder 3.0:
             xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
             easein 1.0 ypos 0.7 zpos 0
         pause
@@ -412,7 +412,7 @@ label last_day_goodbye_musician:
             xalign 0.5
         naomi relieved "I saved you a pudding."
         window hide
-        show expression "images/cafe/Pudding.png" as goodbye_pudding zorder 3.0:
+        show expression "images/cafe/Pudding.webp" as goodbye_pudding zorder 3.0:
             xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
             easein 1.0 ypos 0.7 zpos 0
         pause
@@ -471,7 +471,7 @@ label last_day_goodbye_merchant:
         xalign 0.5
     merchant "A coffee."
     window hide
-    show expression "images/cafe/Coffee.png" as goodbye_coffee zorder 3.0:
+    show expression "images/cafe/Coffee.webp" as goodbye_coffee zorder 3.0:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
     pause
@@ -739,8 +739,8 @@ label end_day:
             if merchant_dream == True and get_stage("merchant") >= 2:
                 $ day_display = False
                 define fadehold = Fade (1.0,1.0,2.0)
-                image black1 = "black_1.png"
-                image black2 = "black_2.png"
+                image black1 = "black_1.webp"
+                image black2 = "black_2.webp"
                 show black1:
                     xalign 0.5 yalign 1.0
                 show black2:
@@ -772,8 +772,8 @@ label end_day:
             if doctor_dream == True and doctor_courage > 2:
                 $ day_display = False
                 define fadehold = Fade (1.0,1.0,2.0)
-                image black1 = "black_1.png"
-                image black2 = "black_2.png"
+                image black1 = "black_1.webp"
+                image black2 = "black_2.webp"
                 show black1:
                     xalign 0.5 yalign 1.0
                 show black2:
@@ -808,8 +808,8 @@ label end_day:
             if musician_dream == True:
                 $ day_display = False
                 define fadehold = Fade (1.0,1.0,2.0)
-                image black1 = "black_1.png"
-                image black2 = "black_2.png"
+                image black1 = "black_1.webp"
+                image black2 = "black_2.webp"
                 show black1:
                     xalign 0.5 yalign 1.0
                 show black2:

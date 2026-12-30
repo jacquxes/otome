@@ -539,7 +539,7 @@ label casual_musician_tea:
         musician "..."
         naomi relieved "How about some tea?"
     window hide
-    show expression "images/cafe/Tea.png" as tea zorder 3.0:
+    show expression "images/cafe/Tea.webp" as tea zorder 3.0:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
     pause
@@ -588,7 +588,7 @@ label casual_merchant:
         merchant "A coffee."
     naomi happy "Coming right up."
     window hide
-    show expression ("images/cafe/" + order + ".png") as order_dish zorder 3.0:
+    show expression ("images/cafe/" + order + ".webp") as order_dish zorder 3.0:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
     pause
@@ -946,7 +946,7 @@ label doctor_0:
     doctor "I'll have a cake, please."
     naomi blush "Right away."
     window hide
-    image cake = "images/cafe/Cake.png"
+    image cake = "images/cafe/Cake.webp"
     show cake zorder 3.0:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
@@ -1021,7 +1021,7 @@ label fighter_2:
     #         fighter "I shall defeat that guy today!"
     naomi happy "Here is your katsudon!"
     window hide
-    image katsudon = "images/cafe/Katsudon.png"
+    image katsudon = "images/cafe/Katsudon.webp"
     show katsudon zorder 3.0:
         xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
         easein 1.0 ypos 0.7 zpos 0
