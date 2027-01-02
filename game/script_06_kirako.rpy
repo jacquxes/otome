@@ -3,8 +3,13 @@
 ## next_morning, after last_day_goodbyes.
 ##
 ##   3 points or more with two people -> kirako_ending_irl    (she wakes up)
-##   if not, the cafe is doing well   -> kirako_ending_stay   (she stays)
-##   if not                           -> kirako_ending_home   (she goes home)
+##                                       Also after Hideo's and Yujiro's ordinary
+##                                       endings: see going_home
+##   if not                           -> kirako_ending_home   (she goes home,
+##                                       whether the cafe stays open or not)
+##
+## Naomi only stays if she has 6 points or more with someone. In every ordinary
+## ending, Hideo's and Yujiro's too, she takes the train: going_home, at the end.
 
 define station_master = Character("Station Master", color="#000000")
 
@@ -45,8 +50,6 @@ label kirako_last_evening:
         kirako "Whatever for? It was a lovely month."
     if kirako_enough_points():
         jump kirako_ending_irl
-    if kirako_cafe_well():
-        jump kirako_ending_stay
     jump kirako_ending_home
 
 # ============================================
@@ -234,14 +237,6 @@ label kirako_ending_irl:
         xalign 0.5 yalign 0.93
     with dissolve
     pause
-    show black1 zorder 2:
-        xalign 0.5 yalign 1.0 #full close
-    show black2 zorder 2:
-        xalign 0.5 yalign 0.0 #full close
-    show text "{color=#ffffff}And this time, nobody had to run.{/color}" zorder 3:
-        xalign 0.5 yalign 0.5
-    with Fade(2.0,0.5,0.5)
-    pause
     hide text
     stop music fadeout 3
     call notebook_ending(awake=True)
@@ -252,38 +247,43 @@ label kirako_ending_irl:
     $ renpy.full_restart()
 
 # ============================================
-# 2. SHE STAYS WITH THE CAFE
-# ============================================
-label kirako_ending_stay:
-    show kirako pout
-    kirako "Naomi dear, do stay with us!"
-    naomi happy "I'd love to."
-    show kirako happy
-    kirako "Then you'll need this. Next month's calendar."
-    naomi relieved "(Nothing's circled.)"
-    show kirako happy:
-        zoom 1.0
-        linear 0.5 xalign 0.2
-    show cat neutral zorder 4.0 with moveinright
-    cat "Meow."
-    naomi surprised "Maachan!"
-    show kirako wink:
-        zoom 1.0 xalign 0.2
-    kirako "What did I tell you? Maachan always comes back."
-    naomi relieved "(I've found a place to call home.)"
-    window hide
-    pause
-    naomi troubled "(So why do I feel like I'm still chasing something?)"
-    jump kirako_game_over
-
-# ============================================
-# 3. SHE GOES HOME
+# 2. SHE GOES HOME
 # ============================================
 label kirako_ending_home:
+    if kirako_cafe_well():
+        naomi relieved "You don't have to close!"
+        show kirako pout
+        kirako "And you won't be here to see it."
+        naomi troubled "..."
+        show kirako happy
+        kirako "I'll keep your room just as it is, dear."
+    call going_home
+
+# ============================================
+# THE TRAIN
+# ============================================
+# The end of every ordinary ending. char is who she thinks of at the station:
+#   call going_home              -> Kirako's
+#   call going_home("musician")
+#   call going_home("merchant")
+label going_home(char=None):
+    stop music fadeout 3.0
+    if not renpy.showing("kirako"):
+        show kirako happy with dissolve
+    else:
+        show kirako happy
     kirako "Hana-chan will be so glad to have you back."
     naomi relieved "I'll write to you."
     show kirako wink
     kirako "You'd better, dear."
+
+    # 3 points or more with two people: Maachan comes back before she can leave,
+    # and she wakes up
+    if kirako_enough_points():
+        naomi troubled "(I never said goodbye to Maachan.)"
+        window hide
+        pause
+        jump kirako_ending_irl
 
     # At the station. The zoom hides the white edge of the picture
     scene bg station:
@@ -296,6 +296,31 @@ label kirako_ending_home:
     window hide
     pause
     naomi relieved "(It'll come to me on the way.)"
+
+    # What she leaves behind
+    if char == "merchant":
+        naomi thinking "(That empty desk, next to his...)"
+        naomi troubled "(Why does it feel like it was mine?)"
+    elif char == "musician" and flag("musician_stays_cellist"):
+        if flag("musician_gave_ticket"):
+            naomi thinking "(Hideo's concert is in a month.)"
+            window hide
+            show ticket_front_new zorder 4:
+                xalign 0.6 yalign 0.6 zpos 0 zoom 0.5
+                easein 1.0 xalign 0.5 yalign 0.7 zpos 400 zoom 1.0
+            pause
+            naomi thinking "(There are notes on the back, in pencil.)"
+            naomi troubled "(It's our song. It stops halfway.)"
+            hide ticket_front_new with dissolve
+        naomi troubled "(Why does it feel like I'm missing something important?)"
+    elif char == "musician":
+        naomi thinking "(Eight people, and an empty chair.)"
+        # She told him she'd hum it on the train (musician_ending)
+        naomi troubled "(...How did the song go?)"
+    elif kirako_cafe_well():
+        naomi relieved "(The cafe's staying open.)"
+        naomi troubled "(So why do I feel like I'm still chasing something?)"
+
     show cat neutral with moveinright
     cat "Meow."
     naomi surprised "(Maachan? All the way here?)"
@@ -315,15 +340,7 @@ label kirako_ending_home:
     with dissolve
     pause
     hide text with dissolve
-    jump kirako_game_over
-
-label kirako_game_over:
-    $ day_display = False
-    show black1 zorder 10:
-        xalign 0.5 yalign 1.0 #full close
-    show black2 zorder 10:
-        xalign 0.5 yalign 0.0 #full close
-    with Fade(2.0,0.5,0.5)
+    # They aren't together, so only the "???" page
     call notebook_ending()
     show text "{color=#ffffff}Game over.{/color}" zorder 11:
         xalign 0.5 yalign 0.5

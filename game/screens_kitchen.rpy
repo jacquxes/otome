@@ -81,6 +81,7 @@ init python:
         name = item.drag_name
         if drop is not None and drop.drag_name == "pot" and name not in pot and len(pot) < POT_MAX:
             pot.append(name)
+            mark_explored("cook")
         # Jump straight home and go invisible again, whether it went in the pot or not
         x, y, w, h = COUNTER[name]
         item.snap(x, y)
@@ -116,6 +117,15 @@ init python:
 
     def kitchen_open():
         return len(ready_dishes()) > 0
+
+    def cook_hint():
+        # Where the hint's hand starts and ends: from the dish's first ingredient
+        # (the obvious one, like the beef for the steak) into the bowl
+        dishes = ready_dishes()
+        if not dishes:
+            return None
+        x, y, w, h = COUNTER[recipes[dishes[0]]["ingredients"][0]]
+        return (x + w // 2, y + h // 2, POT_X + POT_SIZE[0] // 2, POT_Y + 60)
 
     def correct_in_pot(dish):
         # Ingredients in the pot that belong to this dish, in the order they went in
@@ -197,6 +207,10 @@ screen kitchen(first_visit=False):
             use ingredient_label(name, intro=True)
     if kitchen_label:
         use ingredient_label(kitchen_label)
+
+    # The hand that shows how to cook, until the player has put something in the
+    # bowl once. On the first visit it waits for the names to fade.
+    use drag_hint(cook_hint(), "cook", 3.0 if first_visit else 0.5)
 
     # Empty and Cook sit just under the bowl
     hbox:

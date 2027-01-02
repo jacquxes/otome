@@ -465,7 +465,7 @@ label musician_0:
     naomi thinking "(I should go and have a look.)"
     $ story_flags["musician_0_day"] = totaldays
     $ unlock_imp_th = True
-    $ open_place("theatre", "Imperial Theatre, Ginza")
+    $ open_place("theatre", "Imperial Theatre")
     return
 
 label musician_1:
@@ -2551,6 +2551,8 @@ label musician_12_maachan:
             naomi blush "But he says he's saved something for me."
         else:
             naomi troubled "And I'd saved him a pudding."
+            if flag("musician_gave_ticket"):
+                naomi thinking "He gave me a ticket. I didn't tell him I can't go."
     else:
         naomi relieved "There were empty seats. He didn't mind."
         naomi happy "And then nobody wanted to leave!"
@@ -2591,11 +2593,11 @@ label musician_last_evening:
     else:
         naomi relieved "(Hideo will be in for the usual tonight.)"
     stop music fadeout 3.0
-    scene bg caferight_empty
-    show cafetableright zorder 3.0
-    show musician shy:
+    window hide
+    pause 1.0
+    # last_day_goodbyes has already set up the cafe
+    show musician shy with dissolve:
         xalign 0.5 zoom 1.0 yalign 0.5
-    with Fade(2.0,0.5,0.5)
 
     # Fewer than 6 points
     if relationship_points["musician"] < 6:
@@ -2603,6 +2605,19 @@ label musician_last_evening:
             naomi happy "The usual?"
             show musician happy
             musician "The usual."
+            window hide
+            show pudding zorder 3.0:
+                xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
+                easein 1.0 ypos 0.7 zpos 0
+            pause
+            # He gave up his fans with the orchestra
+            naomi thinking "It's quiet without your fans."
+            show musician shy2
+            musician "..."
+            show musician happy
+            musician "I can hear the spoon."
+            naomi relieved "(I've never seen him eat so slowly.)"
+            hide pudding with dissolve
         else:
             naomi relieved "(It's only Kirako and me tonight.)"
             # TODO: the shamisen recording
@@ -2649,17 +2664,15 @@ label musician_last_evening:
 label musician_last_evening_cellist:
     if relationship_points["musician"] < 6:
         naomi troubled "(Hideo left with the orchestra last night.)"
-        scene bg caferight_empty
-        show cafetableright zorder 3.0
-        with Fade(2.0,0.5,0.5)
-        jump musician_ending_cellist_stay
+        show kirako pout with moveinleft
+        jump musician_ending_cellist_home
+    naomi thinking "(My train isn't for a few hours.)"
     naomi blush "(Hideo said he's saved something for me.)"
     stop music fadeout 3.0
-    scene bg caferight_empty
-    show cafetableright zorder 3.0
-    show musician shy:
+    window hide
+    pause 1.0
+    show musician shy with dissolve:
         xalign 0.5 zoom 1.0 yalign 0.5
-    with Fade(2.0,0.5,0.5)
     jump musician_ending_cellist
 
 # ============================================
@@ -2731,8 +2744,10 @@ label musician_ending_cellist:
     musician "I know. After that, I was only playing for you."
     naomi blush "..."
     show musician shy
-    musician "Will you be here? After tonight?"
-    naomi happy "Where else would I be?"
+    musician "Kirako said you're leaving."
+    naomi troubled "My train's tonight."
+    show musician troubled
+    musician "..."
 
     # The ticket: his version of Yujiro's contract (merchant_final_not)
     hide pudding with dissolve
@@ -2747,14 +2762,27 @@ label musician_ending_cellist:
     show musician shy
     musician "...Every night."
     naomi smirk "That's a lot of nights, Hideo."
+    naomi troubled "(And I won't be here for any of them.)"
     show musician troubled
     musician "I want you there. Not just to listen."
     naomi blush "..."
+    # She decides to stay. The door and the street are from last_day_breakfast
+    naomi thinking "(Home. The door. The street.)"
+    naomi troubled "(I still can't picture any of it.)"
+    naomi relieved "(But I can picture that seat.)"
+    window hide
+    pause
     naomi thinking "(He hasn't let go of the ticket.)"
     naomi blush "(Neither have I.)"
+    show musician shy
+    musician "Your train..."
+    naomi happy "It can go without me."
     show musician happy
     window hide
     pause
+    naomi smirk "I've already said goodbye to everyone, you know."
+    show musician shy2
+    musician "...Say good morning tomorrow."
     hide ticket_front_new with dissolve
 
     # Their song is still unfinished
@@ -2771,11 +2799,8 @@ label musician_ending_cellist:
     naomi troubled "(...It's gone.)"
     naomi relieved "If this is a dream, let me hear a little more."
     $ day_display = False
-    show black1 zorder 10:
-        xalign 0.5 yalign 1.0 #full close
-    show black2 zorder 10:
-        xalign 0.5 yalign 0.0 #full close
-    with Fade(2.0,0.5,0.5)
+    window hide
+    scene black with Fade(2.0,0.5,0.5)
     call notebook_ending("musician")
     show text "{color=#ffffff}Sweet dreams.{/color}" zorder 11:
         xalign 0.5 yalign 0.5
@@ -2789,7 +2814,26 @@ label musician_ending_cellist_leaves:
     naomi relieved "The usual, next time?"
     show musician shy2
     musician "...If I can."
-    hide musician with dissolve
+    # The ticket. She finds the notes on the back on the last day
+    show musician shy
+    musician "This is for you."
+    window hide
+    show ticket_front_new zorder 4:
+        xalign 0.6 yalign 0.6 zpos 0 zoom 0.5
+        easein 1.0 xalign 0.5 yalign 0.7 zpos 400 zoom 1.0
+    pause
+    $ inventory.update({"ticket_front_new":["Ticket for a seat in the front. Hideo gave it to me."]})
+    $ set_flag("musician_gave_ticket")
+    naomi surprised "The front row?"
+    show musician shy2
+    musician "Our next concert. It's in a month."
+    naomi troubled "(I'll be gone by then.)"
+    naomi relieved "...Thank you, Hideo."
+    show musician happy
+    musician "..."
+    hide ticket_front_new
+    hide musician
+    with dissolve
     show kirako happy with moveinleft:
         xalign 0.5
     kirako "We've never had a night like it!"
@@ -2798,32 +2842,17 @@ label musician_ending_cellist_leaves:
         hide kirako with moveoutleft
         jump musician_12_maachan
 
-label musician_ending_cellist_stay:
+# Jumped to from musician_last_evening_cellist too. Under 6 points, she goes home
+label musician_ending_cellist_home:
+    # Without the zoom she shrinks
     show kirako pout:
-        xalign 0.5
-    kirako "I can't manage all this alone. Naomi dear, do stay with us!"
-    naomi happy "I'll be happy to."
+        zoom 1.0 xalign 0.5
+    kirako "I don't know how I'll manage all this alone."
+    naomi relieved "Everyone will be back for the pudding."
     show kirako happy
-    kirako "Lovely!"
-    hide kirako with moveoutleft
-    naomi relieved "(I have a place to call home. And the cafe's full.)"
-    naomi troubled "(Why does it feel like I'm missing something important?)"
-    jump musician_cellist_game_over
-
-# Ordinary ending on the cellist path only. The relationship ending has its own finish
-label musician_cellist_game_over:
-    $ day_display = False
-    show black1 zorder 10:
-        xalign 0.5 yalign 1.0 #full close
-    show black2 zorder 10:
-        xalign 0.5 yalign 0.0 #full close
-    with Fade(2.0,0.5,0.5)
-    call notebook_ending("musician")
-    show text "{color=#ffffff}Game over.{/color}" zorder 11:
-        xalign 0.5 yalign 0.5
-    with Fade(2.0,0.5,0.5)
-    pause
-    $ renpy.full_restart()
+    kirako "They'd better be. I've never sold so much of it!"
+    naomi relieved "(The cafe's going to be all right.)"
+    call going_home("musician")
 
 label musician_ending_irl:
     image musician glitched4:
@@ -3113,31 +3142,81 @@ label musician_ending:
     kirako "We should have you back."
     show musician shy2
     musician "...Maybe."
-    kirako "And since we'll still be in business."
-    show kirako pout
-    kirako "Naomi dear, do stay with us!"
-    naomi happy "I'll be happy to."
-    show kirako happy
-    kirako "Lovely!"
-    show kirako wink
+    kirako "And we'll still be in business."
+    naomi happy "I'm so glad."
+    # Repeat the position, or she jumps to the middle and covers him
+    show kirako pout:
+        zoom 1.0 xalign 0.2
+    kirako "Your train isn't for an hour, Naomi dear."
+    show kirako happy:
+        zoom 1.0 xalign 0.2
+    kirako "I'll pack you some cake."
+    show kirako wink:
+        zoom 1.0 xalign 0.2
     kirako "The night is still young, darlings!"
     hide kirako with moveoutleft
     show musician shy:
         xalign 0.9 zoom 1.0 yalign 0.5
         linear 0.5 xalign 0.5 zoom 1.0 yalign 0.5
-    naomi happy "I guess this is where I'll be working from now on."
-    naomi thinking "I've found a place to call home."
-    naomi troubled "Why does it feel like I'm missing something important?"
-    $ day_display = False
-    show black1:
-        xalign 0.5 yalign 1.0 #full close
-    show black2:
-        xalign 0.5 yalign 0.0 #full close
-    with Fade(2.0,0.5,0.5)
-    call notebook_ending("musician")
-    show text "{color=#ffffff}Game over.{/color}":
-        xalign 0.5 yalign 0.5
-    with Fade(2.0,0.5,0.5)
-    pause
-    $ renpy.full_restart()
 
+    # Just the two of them. Under 6 points, so he almost asks her, and she
+    # almost answers
+    musician "You're leaving."
+    naomi relieved "Tonight."
+    show musician shy2
+    musician "...That's a shame."
+    naomi blush "Is it?"
+    show musician shy
+    musician "For the pudding."
+    naomi smirk "For the pudding."
+    # Also in last_day_goodbye_musician, which doesn't play if he's here tonight
+    musician "There's a tea house in Ueno. They've asked me to play there."
+    naomi surprised "The shamisen?"
+    show musician shy2
+    musician "...Every week. It only has nine chairs."
+    naomi relieved "That's plenty."
+    show musician happy
+    musician "...Yeah. It is."
+    naomi thinking "(He's tapping our song on the table. All the way to the end.)"
+    show musician shy
+    # His version of Yujiro's empty desk (merchant_ending_ordinary)
+    musician "I told them to sell eight."
+    naomi surprised "Is one of them broken?"
+    show musician shy2
+    musician "...No."
+    naomi blush "(Oh.)"
+    show musician shy
+    musician "In case someone's late."
+    naomi blush "Hideo, I..."
+    show musician shy2
+    musician "...It's far. I know."
+    naomi troubled "(From home? I don't even know how far that is.)"
+    window hide
+    pause
+    show musician shy
+    musician "You won't forget the song?"
+    naomi relieved "I'll hum it on the train."
+    show musician happy
+    musician "...Don't stop halfway."
+    naomi relieved "I won't."
+    hide musician with dissolve
+    window hide
+    pause
+    naomi thinking "(Nine chairs. One of them's mine.)"
+    naomi troubled "(Someone saved me a seat before.)"
+    # In real life he saved her a seat, and the accident was the day before.
+    # musician_ending_irl quotes this line
+    $ day_display = False
+    window hide
+    scene black with Pixellate(2.0, 5)
+    show text "{color=#ffffff}'I saved you a seat. For tomorrow.'{/color}":
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    hide text with dissolve
+    $ day_display = True
+    scene bg caferight_empty
+    show cafetableright zorder 3.0
+    with Fade(0.5, 0.0, 1.0)
+    naomi pain "(...Did I ever get there?)"
+    call going_home("musician")

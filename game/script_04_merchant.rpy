@@ -655,7 +655,7 @@ label merchant_2:
     show kirako angry
     kirako "Who's harassing you? I'll give them a piece of my mind!"
     naomi pain "..."
-    $ open_place("office", "Office, Ginza")
+    $ open_place("office", "Office")
     return
 
 # First visit to office, courage 0-1
@@ -2634,6 +2634,22 @@ label merchant_dance:
     call screen bedroom
 
 # Office, after the dance: the model wheel, then the ending
+# The start of Yujiro's endings, on her last evening (like musician_last_evening)
+label merchant_last_evening:
+    if flag("merchant_delivery_told"):
+        naomi blush "(Yujiro wants me to be there when it arrives.)"
+    else:
+        naomi blush "(I want to see Yujiro before I go.)"
+    naomi thinking "(My train isn't for a few hours.)"
+    stop music fadeout 3.0
+    $ visit_place("office")
+    scene bg office:
+        xalign 0.8 yalign 0.0
+    with Fade(2.0,0.5,0.5)
+    naomi thinking "(Everyone's hard at work.)"
+    naomi surprised "(...Except him.)"
+    jump merchant_12
+
 label merchant_12:
     show merchant thinking:
         xalign 0.65 yalign 0.23 zoom 0.3
@@ -2762,9 +2778,6 @@ label merchant_goodbye:
     show merchant resigned
     merchant "...Good work, Naomi."
     naomi relieved "You too."
-    hide merchant
-    hide office_table
-    with dissolve
     naomi pain "(Why does that make me want to cry?)"
     return
 
@@ -3084,7 +3097,6 @@ label merchant_ending_ordinary:
     show merchant resigned
     merchant "...Good work, Naomi."
     naomi relieved "You too."
-    hide merchant with dissolve
     naomi pain "(Why does that make me want to cry?)"
 
     # Back at the café
@@ -3106,28 +3118,14 @@ label merchant_ending_ordinary:
     show kirako happy
     if flag("merchant_sold_recipe"):
         kirako "Well, I've a new sign to put up, and nobody to hold the ladder."
+        naomi smirk "Make the director hold it."
     else:
         kirako "Well, we've three months to impress that president."
-    kirako "Naomi dear, do stay with us!"
-    naomi happy "I'll be happy to."
+        # Kirako's own words at breakfast
+        naomi relieved "You've kept this place open on less."
     show kirako wink
-    kirako "Lovely! I'll cut us some cake."
-    hide kirako with moveoutleft
-    naomi relieved "(The wheel turns. And I have a place to stay.)"
-    naomi thinking "(That empty desk, next to his...)"
-    naomi troubled "(Why does it feel like it was mine?)"
-    $ day_display = False
-    show black1 zorder 10:
-        xalign 0.5 yalign 1.0 #full close
-    show black2 zorder 10:
-        xalign 0.5 yalign 0.0 #full close
-    with Fade(2.0,0.5,0.5)
-    call notebook_ending("merchant")
-    show text "{color=#ffffff}Game over.{/color}" zorder 11:
-        xalign 0.5 yalign 0.5
-    with Fade(2.0,0.5,0.5)
-    pause
-    $ renpy.full_restart()
+    kirako "I'll cut you some cake for the train."
+    call going_home("merchant")
 
 # 6 points or more, but she sold the recipe: together, and she never wakes up
 label merchant_final_not:
@@ -3142,9 +3140,9 @@ label merchant_final_not:
         easein 1.0 xpos 0.4 ypos 0.55 zpos 800
     pause
     if flag("merchant_sold_recipe"):
-        naomi happy "I'll sign it now!"
+        naomi surprised "...My contract?"
         show merchant frown
-        merchant "Read it first."
+        merchant "Read it."
         naomi thinking "Adviser, Asakusa store. Fujiya Department Store..."
     else:
         naomi happy "I'll take it to Kirako!"
@@ -3168,9 +3166,26 @@ label merchant_final_not:
     show merchant frownside
     merchant "Stay."
     naomi blush "..."
+    naomi troubled "My train's tonight."
+    show merchant frown
+    merchant "I know. I checked the timetable."
+    show merchant resigned
+    merchant "If you want to go, I'll take you to the station."
+    # She decides to stay. The door and the street are from last_day_breakfast
+    naomi thinking "(Home. The door. The street.)"
+    naomi troubled "(I still can't picture any of it.)"
+    naomi relieved "(But I can picture a desk, next to his.)"
+    window hide
+    pause
     naomi happy "Where do I sign?"
+    show merchant surprised
+    merchant "Your train..."
+    naomi smirk "I hope it leaves on time."
     show merchant smile
     merchant "..."
+    naomi happy "I've already said goodbye to everyone, you know."
+    show merchant thinkingside
+    merchant "Tell them the plans have changed."
     hide paperstack with dissolve
     show merchant happy
     merchant "I'll get the seal."
@@ -3186,11 +3201,8 @@ label merchant_final_not:
     naomi thinking "(That wheel... Where have I seen one before?)"
     naomi troubled "What if it's all just a dream?"
     $ day_display = False
-    show black1:
-        xalign 0.5 yalign 1.0 #full close
-    show black2:
-        xalign 0.5 yalign 0.0 #full close
-    with Fade(2.0,0.5,0.5)
+    window hide
+    scene black with Fade(2.0,0.5,0.5)
     call notebook_ending("merchant")
     show text "{color=#ffffff}Sweet dreams.{/color}":
         xalign 0.5 yalign 0.5

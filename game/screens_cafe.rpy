@@ -11,6 +11,7 @@ default order_words = {}                # seat -> how they ask for it
 default served_plates = {}              # seat -> dish, for customers already served
 default order_shown = {}                # seat -> name of the order text on screen
 default cafe_game_done = False
+default cafe_hint = None                # the first order this shift, for the hand: (seat, dish, seconds until it's said)
 
 define TIP_MIN = 2          # smallest tip for serving the right dish
 define TIP_MAX = 3          # biggest tip for serving the right dish
@@ -56,7 +57,7 @@ init python:
 
     def setup_cafe_round():
         # Call this ONCE, right before the cafe_game screen is shown.
-        global dish_home, order_group, orders, order_words, served_plates, order_shown, shift_tips, cafe_game_done
+        global dish_home, order_group, orders, order_words, served_plates, order_shown, shift_tips, cafe_game_done, cafe_hint
 
         dish_home = [0.0, 0.5, 1.0]
         renpy.random.shuffle(dish_home)
@@ -67,9 +68,20 @@ init python:
         order_shown = {}
         shift_tips = 0
         cafe_game_done = False
+        cafe_hint = None
+
+    def serve_hint():
+        # Where the hint's hand starts and ends: from the first dish ordered
+        # to the customer who asked for it
+        if cafe_hint is None or cafe_hint[0] not in orders:
+            return None
+        seat, dish, wait = cafe_hint
+        i = cafe_menu.index(dish)
+        return (int(dish_home[i] * (1920 - 640)) + 320, 920, SEAT_X[seat], 480)
 
     def start_order_group():
         # The next group of customers decide what they want, then say it one by one
+        global cafe_hint
         seats = ORDER_GROUPS[order_group]
         dishes = list(cafe_menu)
         renpy.random.shuffle(dishes)
@@ -89,6 +101,10 @@ init python:
             orders[seat] = dishes[i]
             order_words[seat] = words[i]
             show_order(seat, delays[i])
+
+        if order_group == 0:
+            first = delays.index(min(delays))
+            cafe_hint = (seats[first], dishes[first], delays[first])
 
     def show_order(seat, delay=0.0):
         hide_order(seat)
@@ -137,7 +153,8 @@ init python:
         hide_order(seat)
 
         if orders[seat] == dish.drag_name:
-            # Right customer
+            # Right customer: she knows how to serve now, so the hint's hand goes away
+            mark_explored("serve")
             served_plates[seat] = orders.pop(seat)
             tip = renpy.random.randint(TIP_MIN, TIP_MAX)
             shift_tips += tip
@@ -276,6 +293,8 @@ screen cafe_menu:
             yminimum 80
             top_margin 20
 
+    use back_button(always=True)
+
 screen cafe_game:
 
     zorder 2
@@ -330,6 +349,16 @@ screen cafe_game:
                 droppable False
                 dragged dish_dropped
                 image im.Scale("images/cafe/" + item + ".webp", 640, 315)
+
+    # The hand that shows how to serve. It waits for the first order to be said,
+    # and stays until the player has served someone once.
+    if cafe_hint:
+        use drag_hint(serve_hint(), "serve", cafe_hint[2] + 0.8)
+
+    # Goes back to choosing the menu. It goes away once someone has been served,
+    # so a tap by mistake can't undo the shift.
+    if not served_plates:
+        use back_button(always=True)
 
     # Everyone's served: wait a moment so the last "Thank you!" is visible, then move on
     if cafe_game_done:

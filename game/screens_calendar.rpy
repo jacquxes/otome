@@ -2,10 +2,13 @@
 ## Naomi's month on one page. Every night she crosses off the day.
 ## The 31st is circled in red: her last day, LAST_DAY (when totaldays reaches 0).
 ##
-## The page is a picture (gui/calendar_page.webp), so it can be redrawn. If the
-## squares move, change calendar_spot.
+## The page is two pictures: Jacq's paper (images/bedroom/calendar.webp) with the
+## month, squares and dates on top (gui/calendar_grid.png). If the squares move,
+## change calendar_grid_spot.
 ##
-## It hangs on the bedroom wall as part of "bg bedroom" (in script.rpy).
+## The small one on the bedroom wall is painted into "bg bedroom".
+## images/bedroom/bedroom_calendar.webp is the same picture, cut out, so it can
+## light up. It doesn't show the crosses.
 ##
 ## Events: when Naomi agrees to something, put it on the calendar.
 ##
@@ -49,9 +52,13 @@ init -1 python:
     def calendar_done():
         return max(calendar_crossed, calendar_today() - 1)
 
+    # Where the grid sits on the paper
+    calendar_grid_spot = (31, 115)
+
     # The top left corner of a day's square on the page
     def calendar_spot(day):
-        return (37 + 130 * ((day - 1) % 7), 250 + 140 * ((day - 1) // 7))
+        x, y = calendar_grid_spot
+        return (x + 37 + 130 * ((day - 1) % 7), y + 250 + 140 * ((day - 1) // 7))
 
     # The next Saturday (6), Sunday (7)... Today counts too.
     # first = the earliest date it can be
@@ -72,7 +79,7 @@ init -1 python:
 
     # The page with its events and crosses
     def calendar_page(st, at):
-        parts = [(0, 0), "gui/calendar_page.webp"]
+        parts = [(0, 0), "images/bedroom/calendar.webp", calendar_grid_spot, "gui/calendar_grid.png"]
         for day in sorted(set(calendar_events.values())):
             x, y = calendar_spot(day)
             parts += [(x + 2, y + 2), Solid("#f0b02038", xysize=(127, 137))]
@@ -83,7 +90,7 @@ init -1 python:
         for day in range(1, calendar_done() + 1):
             parts += [calendar_spot(day), "gui/calendar_cross_1.png"]
             parts += [calendar_spot(day), "gui/calendar_cross_2.png"]
-        return Composite((1000, 1000), *parts), None
+        return Composite((1040, 1186), *parts), None
 
     def calendar_days_left():
         left = LAST_DAY - 1 - calendar_done()
@@ -109,8 +116,8 @@ init -1 python:
 
 image calendar_page = DynamicDisplayable(calendar_page)
 
-# The small one on the wall, a little darker to match the room
-image calendar_wall = Transform("calendar_page", zoom=0.084, matrixcolor=TintMatrix("#e0c4a0"))
+# The small one on the wall
+image calendar_wall = "images/bedroom/bedroom_calendar.webp"
 
 # A stroke of the cross is drawn from left to right
 transform calendar_stroke(wait=0.0):
@@ -122,10 +129,10 @@ transform calendar_stroke(wait=0.0):
 screen calendar_large():
     add Solid("#1a100acc")
     fixed:
-        xpos 510 ypos 20
-        xysize (1000, 1000)
+        xpos 567 ypos 12
+        xysize (1040, 1186)
         at transform:
-            zoom 0.9
+            zoom 0.755
         add "calendar_page"
         transclude
 

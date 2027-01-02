@@ -1,4 +1,55 @@
 
+## Shop words ##################################################################
+## What the shop staff and the shrine maiden say at the counter, in a speech
+## bubble. "Buy" and "Don't buy" sit right under it, so they don't cover the
+## things for sale. The bubble grows with the words; its tail stays at the bottom.
+##
+##   menu (screen="shop_choice"):          -> at the store
+##   menu (screen="shrine_choice"):        -> at the shrine
+
+define SHOP_AREA = (120, 170, 640, 260)         # x, y, width, height for the bubble
+define SHRINE_AREA = (735, 200, 560, 220)
+
+screen shop_words(line, area=SHOP_AREA):
+    fixed:
+        area area
+        frame:
+            style "shop_bubble"
+            text line style "shop_words"
+
+# For the characters staff_counter and miko_counter (script.rpy)
+screen shop_say(who, what, area=SHOP_AREA):
+    zorder 2
+    fixed:
+        area area
+        frame:
+            style "shop_bubble"
+            text what id "what" style "shop_words"
+
+screen shop_choice(items, area=SHOP_AREA):
+    zorder 2
+    hbox:
+        style_prefix "kitchen"
+        xpos area[0] + area[2] // 2 xanchor 0.5
+        ypos area[1] + area[3] + 20
+        spacing 30
+        # "Buy" comes first in the script, but goes on the right
+        for i in reversed(items):
+            textbutton i.caption.rstrip(".") action i.action
+
+screen shrine_choice(items):
+    use shop_choice(items, SHRINE_AREA)
+
+style shop_bubble is default:
+    align (0.5, 1.0)
+    background Transform(bubble.frame, xzoom=-1)    # the tail points at her
+    padding (45, 28, 45, 76)
+
+style shop_words is default:
+    align (0.5, 0.5)
+    textalign 0.5
+    font gui.text_font size 40 color "#000000"
+
 ## Store screen  ###############################################################
 ## This screen is for the dept store front
 
@@ -43,10 +94,12 @@ screen dept_store:
     use name_tag(_("Exit"), 959, 620, "dept_exit", pulse=False)
     # When stationery is ready: use name_tag(_("Stationery"), 470, 700, "stationery")
 
+    use back_button
+
 
 ## Stationery counter
 
-screen stationery_counter:
+screen stationery_counter(asking=True):
     modal True
     
     # Toggle the day_display off
@@ -64,13 +117,8 @@ screen stationery_counter:
         hover im.MatrixColor(im.FactorScale("images/back.webp",0.5,0.5),im.matrix.brightness(0.3))
         action [Hide("stationery_counter"),Jump("dept_only")]
     image "images/dept/staff show.webp" xalign 0.75 ypos -0.05 zoom 0.45
-    image "images/speech.webp" xalign 0.3 yalign 0.2 zoom 0.5
-    hbox:
-        xalign 0.3
-        yalign 0.2
-        box_wrap True
-        xmaximum 350
-        text If(len(stationery)==0,"I'm sorry, we are sold out for today.","Which item would you like to know about?") textalign 0.5 yalign 0.5 size 40
+    if asking:
+        use shop_words(If(len(stationery)==0,"I'm sorry, we are sold out for today.","Which item would you like to know about?"))
     image "images/dept/counter.webp" xalign 0.5 yalign 1.0
     image "images/dept/counter_money.webp" xpos 0.83 yalign 0.0 zoom 0.5 xsize 600
     hbox:
@@ -95,7 +143,7 @@ screen stationery_counter:
 
 ## Accessories counter
 
-screen accessories_counter:
+screen accessories_counter(asking=True):
     modal True
 
     # Toggle the day_display off
@@ -113,13 +161,8 @@ screen accessories_counter:
         hover im.MatrixColor(im.FactorScale("images/back.webp",0.5,0.5),im.matrix.brightness(0.3))
         action [Hide("accessories_counter"),Jump("dept_only")]
     image "images/dept/staff show.webp" xalign 0.65 ypos -0.05 zoom 0.5
-    image "images/speech.webp" xalign 0.2 yalign 0.3 zoom 0.5
-    hbox:
-        xalign 0.21
-        yalign 0.29
-        box_wrap True
-        xmaximum 350
-        text If(len(accessories)==0,"I'm sorry, we are sold out for today.","Which item would you like to know about?") textalign 0.5 yalign 0.5 size 40
+    if asking:
+        use shop_words(If(len(accessories)==0,"I'm sorry, we are sold out for today.","Which item would you like to know about?"))
     image "images/dept/counter.webp" xalign 0.5 yalign 1.0
     image "images/dept/counter_money.webp" xpos 0.83 yalign 0.0 zoom 0.5 xsize 600
     hbox:
@@ -234,7 +277,7 @@ screen accessories_counter:
             if "shoes_boots" not in wardrobe_shoes:
                 action Jump("purchase_shoes_boots")
 
-screen clothes_counter:
+screen clothes_counter(asking=True):
     modal True
 
     # Toggle the day_display off
@@ -252,13 +295,8 @@ screen clothes_counter:
         hover im.MatrixColor(im.FactorScale("images/back.webp",0.5,0.5),im.matrix.brightness(0.3))
         action [Hide("clothes_counter"),Jump("dept_only")]
     image "images/dept/staff show.webp" xalign 0.75 ypos -0.05 zoom 0.45
-    image "images/speech.webp" xalign 0.3 yalign 0.2 zoom 0.5
-    hbox:
-        xalign 0.3
-        yalign 0.2
-        box_wrap True
-        xmaximum 350
-        text If(len(clothes)==0,"I'm sorry, we are sold out for today.","Which item would you like to know about?") textalign 0.5 yalign 0.5 size 40
+    if asking:
+        use shop_words(If(len(clothes)==0,"I'm sorry, we are sold out for today.","Which item would you like to know about?"))
     image "images/dept/counter.webp" xalign 0.5 yalign 1.0
     image "images/dept/counter_money.webp" xpos 0.83 yalign 0.0 zoom 0.5 xsize 600
     hbox:
@@ -299,7 +337,7 @@ screen clothes_counter:
             if "dress_prim" not in wardrobe_dress:
                 action Jump("purchase_dress_prim")
 
-screen cosmetics_counter:
+screen cosmetics_counter(asking=True):
     modal True
 
     # Toggle the day_display off
@@ -317,13 +355,8 @@ screen cosmetics_counter:
         hover im.MatrixColor(im.FactorScale("images/back.webp",0.5,0.5),im.matrix.brightness(0.3))
         action [Hide("cosmetics_counter"),Jump("dept_only")]
     image "images/dept/staff show.webp" xalign 0.75 ypos -0.05 zoom 0.45
-    image "images/speech.webp" xalign 0.3 yalign 0.2 zoom 0.5
-    hbox:
-        xalign 0.3
-        yalign 0.2
-        box_wrap True
-        xmaximum 350
-        text If(len(cosmetics)==0,"I'm sorry, we are sold out for today.","Which item would you like to know about?") textalign 0.5 yalign 0.5 size 40
+    if asking:
+        use shop_words(If(len(cosmetics)==0,"I'm sorry, we are sold out for today.","Which item would you like to know about?"))
     image "images/dept/counter.webp" xalign 0.5 yalign 1.0
     image "images/dept/counter_money.webp" xpos 0.83 yalign 0.0 zoom 0.5 xsize 600
     hbox:

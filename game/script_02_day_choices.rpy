@@ -122,9 +122,7 @@ label next_morning:
         # if she has 6 points or more (stage 4) with both
         call last_day_goodbyes
         if story_flags["last_evening"] == "merchant":
-            naomi thinking "(Yujiro's waiting for me at the office.)"
-            stop music fadeout 3
-            jump office_bldg
+            jump merchant_last_evening
         if encounters["musician"] > 10:
             # His concert was last night (the 30th). It's only tonight if he stays
             # the cellist and gave his answer too late for that
@@ -193,15 +191,21 @@ label next_morning:
 # Called first thing from next_morning. The cafe's closed: breakfast with Kirako.
 # The afternoon is last_day_goodbyes
 label last_day_breakfast:
+    # Naomi on her own first. next_morning has already shown bg cafeleft,
+    # where she woke up in the opening
+    naomi sleepy "(The thirty-first.)"
+    naomi thinking "(The last square on the calendar.)"
+    naomi relieved "(A month ago, I woke up right here.)"
+    naomi troubled "(I still don't know what I was doing before that.)"
+    naomi relieved "(But I know where every cup goes.)"
+    naomi surprised "(...Something smells sweet.)"
+    # Over to the tables, where Kirako is waiting
     scene bg caferight_empty
     show cafetableright zorder 3.0
     show kirako happy
-    with fade
-    window hide
     show expression "images/cafe/Cake.webp" as breakfast_cake zorder 3.0:
-        xalign 0.5 ypos 0.9 zpos 400 zoom 0.5
-        easein 1.0 ypos 0.7 zpos 0
-    pause
+        xalign 0.5 ypos 0.7 zoom 0.5
+    with pushleft
     naomi sleepy "Good morning... Is that cake?"
     kirako "Breakfast, dear."
     naomi smirk "Cake for breakfast?"
@@ -263,15 +267,24 @@ label last_day_breakfast:
     naomi relieved "It's good cake."
 
     # Maachan slips out, like the day of the accident
-    show kirako pout:
-        zoom 1.0
-        linear 0.5 xalign 0.3
-    show cat neutral zorder 4.0 with moveinbottom
+    show cat neutral zorder 4.0:
+        xpos 1.0
+    with moveinright
     cat "Meow."
-    hide cat with moveoutright
+    # The same fright as in doctor_0
+    show cat scared:
+        xpos 1.0
+    play sound "<from 1 to 2>cat_yowl.mp3"
+    cat "Mew!"
+    show cat scared:
+        xpos 1.0
+        easein 0.5 xpos 2.5 ypos 0.5 zoom 2.5 blur 10.0
+    naomi surprised "Maachan!"
+    hide cat
+    show bg caferight_empty as bg_copy at atl_dizzy
     if persistent.haptics_enabled:
         $ renpy.vibrate(0.5)
-    naomi surprised "Maachan!" with vpunch
+    naomi pain "Unngh!" with vpunch
     naomi pain "(Why is my heart pounding?)"
     show kirako happy
     kirako "It's all right, dear. Maachan always comes back."
@@ -289,9 +302,7 @@ label last_day_breakfast:
     naomi surprised "...Anymore?"
     show kirako pout
     kirako "Hm? Finish your cake, dear."
-
-    # next_morning carries on in its usual spot
-    scene bg cafeleft with fade
+    # last_day_goodbyes fades straight to the afternoon, at the same tables
     return
 
 # After breakfast: the goodbyes. Who she spends the evening with is decided
@@ -302,7 +313,6 @@ label last_day_goodbyes:
     scene bg caferight_empty
     show cafetableright zorder 3.0
     show kirako happy
-    with Fade(1.0,0.5,1.0)
     customer "The sign says closed."
     naomi happy "It is. Come in."
     show bg caferight_base with dissolve
@@ -311,14 +321,93 @@ label last_day_goodbyes:
     kirako "You brought cake to a cafe?"
     show kirako happy
     kirako "...What kind?"
+    customer "Strawberry."
+    show kirako wink
+    kirako "Then you may stay."
+    hide kirako with moveoutleft
+    customer "Who's going to remember how I take my tea now?"
+    naomi happy "Strong, with two sugars."
+    customer "...You see?"
+    naomi blush "..."
+
+    # They say goodbye and leave
+    customer "Take care of yourself, miss."
+    customer "Don't forget us, will you?"
+    naomi happy "I won't. Thank you for coming!"
+    window hide
+    show bg caferight_empty with Dissolve(2.0)
+    pause
+    naomi thinking "(It's so quiet now.)"
+    naomi relieved "(I've wiped these tables so many times.)"
+    naomi troubled "(...I don't want to forget this, too.)"
+    show kirako pout with dissolve
+    kirako "Oh darling, you'll be missed."
+    # Kirako looks back on Naomi's month. Every player sees this, so it
+    # doesn't say whether the cafe is doing well
+    kirako "On your first day, I told you we might have to close."
+    kirako "You couldn't even remember why you were here. And you asked if you could help."
+    naomi blush "You told me not to worry about it."
+    show kirako wink
+    kirako "And did you listen?"
+    naomi blush "...No."
+    show kirako pout
+    kirako "You only had a month, dear. You could have spent it seeing the city."
+    show kirako happy
+    kirako "You spent it trying to save my cafe."
+    naomi relieved "I only did what I could."
+    kirako "You did your best, for a place that wasn't even yours."
+    naomi thinking "...It felt like mine."
+    # Why she ran after Maachan, in the real world
+    kirako "That's who you are, Naomi. You can't walk past a thing that needs looking after."
+    naomi blush "..."
+    naomi relieved "You looked after me first, Kirako."
+    # She has said this before, to the real Kirako. Every player sees this, so
+    # who she is and her name wait for kirako_ending_irl
+    # kirako glitched2 is in last_day_breakfast
+    show kirako glitched2
+    pause 0.8
+    $ day_display = False
+    scene black with Pixellate(2.0, 5)
+    show text "{color=#ffffff}A door, half open. The smell of cake.{/color}":
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    show text "{color=#ffffff}Something soft brushes past my ankles.{/color}":
+        xalign 0.5 yalign 0.5
+    with dissolve
+    pause
+    show text "{color=#ffffff}'You don't have to do this for me, dear.'{/color}":
+        xalign 0.7 yalign 0.4
+    with dissolve
+    pause
+    show text "{color=#ffffff}You looked after me first.{/color}":
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    hide text with dissolve
+    # Back at the cafe
+    $ day_display = True
+    scene bg caferight_empty
+    show cafetableright zorder 3.0
+    show kirako pout
+    with Fade(0.5, 0.0, 1.0)
+    naomi surprised "(...I've said that before.)"
+    kirako "What is it, dear?"
+    naomi troubled "(Who did I say it to?)"
+    naomi relieved "Nothing. I just meant it."
+    show kirako happy
 
     python:
         hideo_done = encounters["musician"] > 10
         hideo_close = hideo_done and get_stage("musician") >= 4
         yujiro_close = merchant_ending and get_stage("merchant") >= 4
+        # Both stories finished, both under 6 points: the man with more points.
+        # Hideo if it's a tie
+        yujiro_ahead = (merchant_ending and not hideo_close
+            and relationship_points["merchant"] > relationship_points["musician"])
         if yujiro_close and not hideo_close:
             story_flags["last_evening"] = "merchant"
-        elif hideo_done:
+        elif hideo_done and not yujiro_ahead:
             story_flags["last_evening"] = "musician"
         elif merchant_ending:
             story_flags["last_evening"] = "merchant"
@@ -327,17 +416,20 @@ label last_day_goodbyes:
 
     # 6 points or more with both: she chooses
     if hideo_close and yujiro_close:
-        scene bg caferight_empty
-        show cafetableright zorder 3.0
         show kirako happy
-        with fade
         kirako "And where will you be tonight, dear?"
         menu:
             naomi thinking "(It's my last day here. Who do I want to spend it with?)"
             "Hideo, at the cafe tonight":
                 $ story_flags["last_evening"] = "musician"
+                naomi blush "Here. With Hideo."
+                show kirako wink
+                kirako "I thought you might say that, dear."
             "Yujiro, at his office":
                 $ story_flags["last_evening"] = "merchant"
+                naomi blush "With Yujiro. At his office."
+                show kirako wink
+                kirako "Working on your last night? That man."
 
     # Hideo, if she isn't seeing him tonight. If the count is 10 and she never
     # got to the dance, he comes by himself later (musician_9b_last_day)
@@ -348,26 +440,78 @@ label last_day_goodbyes:
     # Yujiro, if she isn't seeing him tonight
     if merchant_ending and story_flags["last_evening"] != "merchant":
         # His wheel, then merchant_goodbye
-        naomi thinking "(Yujiro asked me to be there when it arrives.)"
+        if flag("merchant_delivery_told"):
+            naomi thinking "(Yujiro asked me to be there when it arrives.)"
+            show kirako wink
+            kirako "Go on dear, you have somewhere to be, don't you?"
+            naomi blush "..."
+            naomi blush "I'll be back later."
+        else:
+            naomi thinking "(I should say goodbye to Yujiro, too.)"
+            show kirako wink
+            kirako "Go on dear, you have somewhere to be, don't you?"
+            naomi blush "..."
+            naomi blush "I'll be back later."
         $ visit_place("office")
         scene bg office:
             xalign 0.8 yalign 0.0
-        with fade
+        with Fade(1.0,0.5,1.0)
         call merchant_12
     elif encounters["merchant"] >= 3 and not merchant_ending:
         call last_day_goodbye_merchant
 
-    # Evening. next_morning carries on in its usual spot
+    # Evening, at the same tables, so that Hideo can just walk in and she can
+    # leave for Yujiro's from here. If she's seeing neither, kirako_last_evening
+    # has its own start
     $ timeslot = 0
-    scene bg cafeleft with fade
-    if story_flags["last_evening"]:
+    if story_flags["last_evening"] or encounters["musician"] == 10:
+        scene bg caferight_empty
+        show cafetableright zorder 3.0
+        if merchant_ending and story_flags["last_evening"] != "merchant":
+            # Back from Yujiro's office
+            show kirako happy
+            with Fade(1.0,0.5,1.0)
+            kirako "Did it turn, dear?"
+            naomi happy "All the way round."
+            show kirako wink
+            kirako "And you're back before dark. Good girl."
+            hide kirako with dissolve
+        else:
+            with Fade(1.0,0.5,1.0)
+            naomi relieved "(That's the last cup washed.)"
         naomi troubled "(Maachan still isn't back.)"
     return
 
+# Someone comes to say goodbye. Same room, so there's no fade
+label last_day_visitor:
+    if renpy.showing("kirako"):
+        show kirako happy
+        kirako "You've a visitor, dear."
+        hide kirako with moveoutleft
+    else:
+        naomi thinking "(That's the door again.)"
+    return
+
 label last_day_goodbye_musician:
-    scene bg caferight_empty
-    show cafetableright zorder 3.0
-    with fade
+    # He stays the cellist, under 6 points: he left with the orchestra last night,
+    # after giving her the ticket (musician_ending_cellist_leaves)
+    if (encounters["musician"] > 10 and flag("musician_stays_cellist")
+            and get_stage("musician") < 4 and flag("musician_cafe_show_seen")):
+        if renpy.showing("kirako"):
+            hide kirako with dissolve
+        naomi troubled "(Hideo left with the orchestra last night.)"
+        if flag("musician_gave_ticket"):
+            window hide
+            show ticket_front_new zorder 4:
+                xalign 0.6 yalign 0.6 zpos 0 zoom 0.5
+                easein 1.0 xalign 0.5 yalign 0.7 zpos 400 zoom 1.0
+            pause
+            naomi thinking "(There are notes on the back of his ticket, in pencil.)"
+            naomi troubled "(It's our song. It stops halfway.)"
+            hide ticket_front_new with dissolve
+        return
+
+    call last_day_visitor
 
     # His story isn't finished
     if encounters["musician"] <= 10:
@@ -393,21 +537,6 @@ label last_day_goodbye_musician:
         return
 
     if flag("musician_stays_cellist"):
-        # Under 6 points: he left with the orchestra last night
-        if get_stage("musician") < 4 and flag("musician_cafe_show_seen"):
-            show fans_less with dissolve
-            fan "Hideo-sama asked me to give you this."
-            window hide
-            show ticket_front_new zorder 4:
-                xalign 0.6 yalign 0.6 zpos 0 zoom 0.5
-                easein 1.0 xalign 0.5 yalign 0.7 zpos 400 zoom 1.0
-            pause
-            naomi thinking "(A concert ticket. There are notes on the back, in pencil.)"
-            naomi troubled "(It's our song. It stops halfway.)"
-            hide ticket_front_new
-            hide fans_less
-            with dissolve
-            return
         show musician shy with dissolve:
             xalign 0.5
         naomi relieved "I saved you a pudding."
@@ -435,9 +564,18 @@ label last_day_goodbye_musician:
         show musician shy2
         musician "...Every week. It only has nine chairs."
         naomi relieved "That's plenty."
+        # The chair he keeps is also in musician_ending
+        show musician shy
+        musician "I told them to sell eight."
+        naomi surprised "Is one of them broken?"
+        show musician shy2
+        musician "...No."
         show musician happy
-        musician "...Yeah. It is."
+        musician "In case someone's late."
+        naomi blush "..."
         hide musician with dissolve
+        naomi thinking "(Nine chairs. One of them's mine.)"
+        naomi troubled "(And my train's tonight.)"
         return
 
     # 6 points or more, but she's going to Yujiro. On the 30th he said he'd
@@ -464,9 +602,7 @@ label last_day_goodbye_musician:
 
 # Yujiro's story isn't finished
 label last_day_goodbye_merchant:
-    scene bg caferight_empty
-    show cafetableright zorder 3.0
-    with fade
+    call last_day_visitor
     show merchant frownside with dissolve:
         xalign 0.5
     merchant "A coffee."
@@ -659,7 +795,7 @@ label re_evening_time:
     kirako "You can use the dresser to change or put on makeup."
     hide bedroom_dresser
     show calendar_wall zorder 2.0:
-        xpos 1660 ypos 275 matrixcolor BrightnessMatrix(0.2)
+        xpos 1566 ypos 245 matrixcolor BrightnessMatrix(0.2)
     kirako "And a calendar. I've circled the last day of your stay."
     naomi thinking "(A whole month...)"
     hide calendar_wall

@@ -194,6 +194,7 @@ init python:
     build.classify('**/.**', None)
     build.classify('**/#**', None)
     build.classify('**/thumbs.db', None)
+    build.classify('godot/**', None)  # the Godot version isn't part of this game
 
     ## To archive files, classify them as 'archive'.
 

@@ -964,7 +964,7 @@ label doctor_0:
     naomi blush "I do feel a little warm, now."
     naomi troubled "That dizzy spell came out of nowhere, too."
     naomi thinking "I should pay him a visit."
-    $ open_place("hospital", "Hospital, Ginza")
+    $ open_place("hospital", "Hospital")
     return
 
 label soldier_2:

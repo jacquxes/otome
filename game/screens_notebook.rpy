@@ -9,14 +9,14 @@
 
 screen musician_sign(x=1320, y=340):
     on "show" action Play("sound", "musician_note.mp3")
-    add "musician_note" at note_rise(x, y)
-    add "musician_note" at note_rise(x + 110, y - 50, 0.6, 0.35)
-    timer 2.8 action Hide("musician_sign")
+    add "musician_note_flash" at note_rise(x, y)
+    add "musician_note_flash" at note_rise(x + 110, y - 50, 0.6, 0.35)
+    timer 3.4 action Hide("musician_sign")
 
 screen merchant_sign(x=1290, y=250):
     on "show" action Play("sound", "merchant_seal.mp3")
-    add "merchant_seal" at seal_press(x, y, 0.6)
-    timer 2.5 action Hide("merchant_sign")
+    add "merchant_seal_flash" at seal_press(x, y, 0.6)
+    timer 3.4 action Hide("merchant_sign")
 
 
 ## Naomi's notebook ############################################################
@@ -656,6 +656,9 @@ screen notebook():
 ## The notebook opens by itself, just before "Thank you for playing!", "Game over."
 ## or "Sweet dreams.". The player taps to go on.
 ##
+## A man's page only shows if they end up together (6 points or more). Every other
+## ending opens just the "???" page.
+##
 ##   call notebook_ending("musician", awake=True) -> the answer and the cat
 ##   call notebook_ending("musician")             -> what's still missing
 ##   call notebook_ending()                       -> only the "???" page
@@ -666,10 +669,21 @@ screen notebook_final(page, answer=False, awake=None):
     add Solid("#000000")
     use notebook_spread(page, after=True, answer=answer, awake=awake)
 
+## TEMPORARY, for playtesting: the red back arrow on the last notebook pages and on
+## "Game over.", "Sweet dreams." and "Thank you for playing!". Change True to False before release.
+define end_back_button = True
+
+screen end_back():
+    zorder 200
+    use back_button(always=True)
+
 label notebook_ending(char=None, awake=False):
     $ day_display = False
     $ guy_display = False
     window hide
+    # Stays on for the notebook pages and the final words after them
+    if end_back_button:
+        show screen end_back
     if char:
         show screen notebook_final(char)
         with Dissolve(1.5)
@@ -683,6 +697,8 @@ label notebook_ending(char=None, awake=False):
     if awake:
         show screen notebook_final("memory", awake=(char or "kirako"))
         pause
+    # Clear the last picture, so it doesn't show behind the final words
+    scene black
     hide screen notebook_final
     with Dissolve(1.5)
     return

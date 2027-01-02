@@ -213,10 +213,11 @@ define config.tag_transform["fighter"] = Transform(zoom=0.5)
 
 define staff = Character("[dept_name]",image="staff", color="#000000")
 define config.tag_transform["staff"] = Transform(zoom=0.5)
-define staff_bubble = Character(None,image="staff", kind=bubble)
+# At the counter her words are in a speech bubble (shop_say in screens_dept.rpy)
+define staff_counter = Character(None,image="staff", screen="shop_say", what_style="shop_words")
 
 define miko = Character("Shrine Maiden", image="miko", color="#000000")
-define miko_bubble = Character(None,image="miko", kind=bubble)
+define miko_counter = Character(None,image="miko", screen="shop_say", show_area=SHRINE_AREA, what_style="shop_words")
 
 define nurse = Character("Nurse", image="nurse", color="#000000")
 define config.tag_transform["nurse"] = Transform(zoom=0.6)
@@ -830,8 +831,8 @@ image bg caferight = ConditionSwitch(
     "cafe_customers >= 5", "bg caferight_busy",
     "True", "bg caferight_base")
 image bg dept = im.Scale("images/bg dept.webp", 1920, 1080)
-# The bedroom, with the calendar on the wall (see screens_calendar.rpy)
-image bg bedroom = Composite((1920,1080), (0,0), im.Scale("images/bg bedroom.webp",1920,1080), (1660,275), "calendar_wall")
+# The bedroom. The calendar on the wall is painted in
+image bg bedroom = im.Scale("images/bg bedroom.webp",1920,1080)
 image bg office = im.Scale("images/bg office.webp",1920,1080)
 image bg hospital = im.Scale("images/bg hospital.webp",1920,1080)
 image bg imperial theatre = im.Scale("images/bg imperial theatre.webp",1920,1080)
@@ -869,7 +870,7 @@ image fans_less = im.Scale("images/musician/fans_less.webp",1920,1080)
 # Set the number of days in the game
 default dayofweek = "Monday"
 default dayofweeknumber = 1
-# Her last day is Wednesday the 31st (circled on gui/calendar_page.webp).
+# Her last day is Wednesday the 31st (circled on gui/calendar_grid.png).
 # totaldays counts down to it. calendar_today() gives today's date.
 define LAST_DAY = 31
 # Hideo's concert at the cafe: the evening before
@@ -905,16 +906,28 @@ transform atl_dizzy(x=0.5, y=1.0, xa=0.5, ya=1.0, a=1.0, t=0.4, z=1.05):
         ease t xalign 0.45 rotate a 
     linear t rotate 0.0 alpha 0 zoom 1.0 xalign 0.5
 
+# Hideo's note for a good choice: it starts in a glowing, too bright blue, then
+# settles into his own blue. The calendar and notebook keep the plain note.
+image musician_note_bright = Transform("musician_note", matrixcolor=ColorizeMatrix("#0040ff", "#ffffff"))
+image musician_note_flash = Fixed(
+    At(Transform("musician_note_bright", blur=16), note_fade), "musician_note",
+    At("musician_note_bright", note_fade), xysize=(180, 220))
+
+transform note_fade:
+    alpha 1.0
+    pause 1.2
+    ease 1.0 alpha 0.0
+
 # A good choice: a small sign floats up beside him and fades away.
 # x, y = where it starts, size = how big, wait = seconds before it appears
 transform note_rise(x, y, size=0.8, wait=0.0):
     anchor (0.5, 0.5) xpos x ypos y zoom size alpha 0.0
     pause wait
     parallel:
-        easein 2.2 ypos (y - 170)
+        easein 2.8 ypos (y - 170)
     parallel:
         ease 0.3 alpha 1.0
-        pause 1.0
+        pause 1.6
         ease 0.9 alpha 0.0
     parallel:
         ease 0.7 rotate 8
@@ -922,11 +935,17 @@ transform note_rise(x, y, size=0.8, wait=0.0):
         ease 0.7 rotate 0
 
 # Same idea for Yujiro: a seal is pressed down, stays a moment, then fades away.
+# It starts in a bright, glowing red and settles into his usual red.
+image merchant_seal_bright = Transform("merchant_seal", matrixcolor=ColorizeMatrix("#ff0018", "#ffffff"))
+image merchant_seal_flash = Fixed(
+    At(Transform("merchant_seal_bright", blur=16), note_fade), "merchant_seal",
+    At("merchant_seal_bright", note_fade), xysize=(220, 220))
+
 transform seal_press(x, y, size=1.0):
     anchor (0.5, 0.5) xpos x ypos y rotate -6 zoom (size * 1.7) alpha 0.0
     easeout 0.18 zoom (size * 0.94) alpha 1.0
     ease 0.1 zoom size
-    pause 1.2
+    pause 2.2
     ease 0.9 alpha 0.0
 
 # Haptics (Android only)

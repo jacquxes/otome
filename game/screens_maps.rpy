@@ -28,11 +28,11 @@ init python:
         for key in ["dept", "shrine"]:
             if key not in new_places:
                 new_places.append(key)
-        renpy.show_screen("place_notice", ["Asakusa Shrine", "Department Store, Ginza"])
+        renpy.show_screen("place_notice", ["Asakusa Shrine", "Department Store"])
 
     def announce_recipe():
         # Call when the story opens "Try new recipe", after the dish's flag is set
-        renpy.show_screen("place_notice", ["Cafe Diamond, Asakusa"], title="New recipe to try")
+        renpy.show_screen("place_notice", ["Cafe Diamond"], title="New recipe to try")
 
     def has_tag(key):
         # The cafe is tagged while "Try new recipe" is open, so its tag stays
@@ -110,9 +110,10 @@ transform sign_still:
     zoom 1.0
 
 # The sign on the map edge that leads to the other map.
-#   use map_sign("ginza", "To\nGinza", "ginza_small", 0.0, 59)
+# act: what it does, if it shouldn't go to target.
+#   use map_sign("ginza", "To\nCentral\nTokyo", "ginza_small", 0.0, 59)
 # side: 0.0 = left edge, 1.0 = right edge. label_x: middle of the sign's plate.
-screen map_sign(place, label, target, side, label_x, pulse=False, new=False):
+screen map_sign(place, label, target, side, label_x, pulse=False, new=False, act=None):
     button:
         at (sign_pulse if pulse else sign_still)
         xalign side yalign 0.5
@@ -120,13 +121,53 @@ screen map_sign(place, label, target, side, label_x, pulse=False, new=False):
         padding (0, 0, 0, 0)
         background im.Scale("gui/map/arrow_" + place + "_hover.webp", 140, 329)
         hover_background im.MatrixColor(im.Scale("gui/map/arrow_" + place + "_hover.webp", 140, 329), im.matrix.brightness(-0.12))
-        action Jump(target)
+        action (act or Jump(target))
         if new:
             add im.Scale("gui/map/new_tag.webp", 80, 80) xpos label_x xanchor 0.5 ypos 44
         text label:
             xpos label_x xanchor 0.5 ypos 196
             textalign 0.5 size 26 line_spacing -4
             font gui.text_font color "#3b2a1a"
+
+# The card that opens when a place on the map is tapped, so nobody goes there by
+# accident. Going somewhere always uses half a day, and the clock shows it.
+#   action Show("place_card", None, _("Department Store"), "dept_store")
+screen place_card(name, target):
+    zorder 4
+    modal True
+
+    # Tapping anywhere else is the same as "Not now"
+    button:
+        xysize (1920, 1080)
+        background Solid("#1a100a66")
+        action Hide("place_card")
+
+    frame:
+        align (0.5, 0.5)
+        xysize (860, 400)
+        padding (3, 3, 3, 3)
+        background "#3b2a1a"
+        modal True
+
+        add Solid("#fbf3dc")
+
+        fixed:
+            pos (60, 62) xysize (149, 104)
+            use clock_face(timeslot, max(timeslot - 1, 0), True)
+
+        vbox:
+            xpos 250 ypos 48
+            spacing 14
+            text name size 54 font gui.text_font color "#990000"
+            text (_("This will take the whole morning.") if timeslot == 2 else _("This will take the whole afternoon.")):
+                size 34 font gui.text_font color "#3b2a1a"
+
+        hbox:
+            style_prefix "kitchen"
+            xalign 0.5 ypos 250
+            spacing 40
+            textbutton _("Not now") action Hide("place_card") xminimum 300
+            textbutton _("Go") action [Hide("place_card"), Jump(target)] xminimum 300
 
 # An invisible button over a place that isn't open yet
 screen locked_place(x, y, w, h):
@@ -141,6 +182,10 @@ screen map_thought(line="(I have no reason to go there yet.)"):
     modal True
     dismiss action Hide("map_thought")
 
+    use thought_box(line)
+
+# Naomi's words in the usual dialogue box, for screens that aren't part of the story
+screen thought_box(line):
     window:
         style "window"
         window:
@@ -148,6 +193,37 @@ screen map_thought(line="(I have no reason to go there yet.)"):
             text "Naomi" style "say_label" color "#702b00"
         text line style "say_dialogue"
         add "side naomi thinking" xalign 0.0 yalign 1.0
+
+# The clock on the maps, beside the title
+screen map_clock():
+    fixed:
+        pos (490, 18) xysize (149, 104)
+        use day_clock
+
+# The map in Naomi's bag. It's only for looking: nothing on it can be tapped
+# except the sign to the other map. Naomi says so first, then a tap closes it.
+screen bag_map():
+    modal True
+    zorder 6
+
+    default place = "asakusa"
+    default talking = True
+
+    add im.Scale("gui/map/" + place + ("_ground_jp" if jp_lang else "_ground") + ".webp", 1920, 1080)
+    add im.Scale("gui/map/" + place + ("_frame_jp" if jp_lang else "_frame") + ".webp", 1920, 1080)
+
+    button:
+        xysize (1920, 1080)
+        background None
+        action (SetScreenVariable("talking", False) if talking else Hide("bag_map"))
+
+    if talking:
+        use thought_box(_("(I'm just having a look. To go somewhere, I'll choose \"Go out\" in the morning or afternoon.)"))
+    else:
+        if place == "asakusa":
+            use map_sign("ginza", "To\nCentral\nTokyo", None, 0.0, 59, act=SetScreenVariable("place", "ginza"))
+        else:
+            use map_sign("asakusa", "To\nAsakusa", None, 1.0, 81, act=SetScreenVariable("place", "asakusa"))
 
 screen ginza_large():
     # modal True
@@ -173,25 +249,25 @@ screen ginza_large():
                 pos (1573, 1069)
                 idle "gui/map/ginza_dept_idle.webp"
                 hover "gui/map/ginza_dept_hover.webp"
-                action Jump("dept_store")
+                action Show("place_card", None, _("Department Store"), "dept_store")
             if unlock_imp_th == True and dayofweeknumber < 6:
                 imagebutton:
                     pos (149, 206)
                     idle "gui/map/ginza_theatre_idle.webp"
                     hover "gui/map/ginza_theatre_hover.webp"
-                    action Jump("imperial_theatre")
+                    action Show("place_card", None, _("Imperial Theatre"), "imperial_theatre")
             if unlock_off_bldg == True and dayofweeknumber < 6:
                 imagebutton:
                     pos (3033, 1220)
                     idle "gui/map/ginza_office_idle.webp"
                     hover "gui/map/ginza_office_hover.webp"
-                    action Jump("office_bldg")
+                    action Show("place_card", None, _("Office"), "office_bldg")
             if unlock_hosp == True and dayofweeknumber < 6:
                 imagebutton:
                     pos (2130, 1791)
                     idle "gui/map/ginza_hospital_idle.webp"
                     hover "gui/map/ginza_hospital_hover.webp"
-                    action Jump("hospital")
+                    action Show("place_card", None, _("Hospital"), "hospital")
             #hotspot (2553, 98, 1219, 556) action Jump("tokyo_station")
 
             # Places that are not open yet: Naomi says so instead of nothing happening
@@ -215,6 +291,8 @@ screen ginza_large():
     else:
         image im.Scale("gui/map/ginza_frame.webp", 1920, 1080)  
 
+    use map_clock
+
     # Button to navigate to Asakusa map
     use map_sign("asakusa", "To\nAsakusa", "asakusa_large", 1.0, 81, pulse=any_new(ASAKUSA_PLACES), new=any_new(ASAKUSA_PLACES))
 
@@ -226,6 +304,8 @@ screen ginza_large():
             idle im.Scale("gui/zoomout_idle.png", 200, 200)
             hover im.Scale("gui/zoomout_hover.png", 200, 200)
             action Jump("ginza_small")
+
+    use back_button(always=True)
 
 screen ginza_small():
     # modal True
@@ -242,13 +322,13 @@ screen ginza_small():
         else:
             ground im.Scale("gui/map/ginza_ground.webp", 1920, 1080)
             
-        hotspot (784, 539, 342, 324) action Jump("dept_store")
+        hotspot (784, 539, 342, 324) action Show("place_card", None, _("Department Store"), "dept_store")
         if unlock_imp_th == True and dayofweeknumber < 6:
-            hotspot (81, 104, 347, 237) action Jump("imperial_theatre")
+            hotspot (81, 104, 347, 237) action Show("place_card", None, _("Imperial Theatre"), "imperial_theatre")
         if unlock_off_bldg == True and dayofweeknumber < 6:
-            hotspot (1521, 611, 277, 114) action Jump("office_bldg")
+            hotspot (1521, 611, 277, 114) action Show("place_card", None, _("Office"), "office_bldg")
         if unlock_hosp == True and dayofweeknumber < 6:
-            hotspot (1063, 898, 428, 136) action Jump("hospital")
+            hotspot (1063, 898, 428, 136) action Show("place_card", None, _("Hospital"), "hospital")
         #hotspot (1266, 61, 613, 260) action Jump("tokyo_station")
 
     # Places that are not open yet: Naomi says so instead of nothing happening
@@ -272,6 +352,8 @@ screen ginza_small():
     use new_tag("office", 1480, 570)
     use new_tag("hospital", 1270, 860)
 
+    use map_clock
+
     # Button to navigate to Asakusa map
     use map_sign("asakusa", "To\nAsakusa", "asakusa_small", 1.0, 81, pulse=any_new(ASAKUSA_PLACES), new=any_new(ASAKUSA_PLACES))
     
@@ -283,6 +365,8 @@ screen ginza_small():
             idle im.Scale("gui/zoomin_idle.png", 200, 200)
             hover im.Scale("gui/zoomin_hover.png", 200, 200)
             action Jump("ginza_large")
+
+    use back_button(always=True)
 
 screen asakusa_large():
 
@@ -308,7 +392,7 @@ screen asakusa_large():
                 pos (1360, 1584)
                 idle "gui/map/asakusa_cafe_idle.webp"
                 hover "gui/map/asakusa_cafe_hover.webp"
-                action Jump("work_cafe")
+                action Show("place_card", None, _("Cafe Diamond"), "work_cafe")
             if (unlock_movie_th == True and dayofweeknumber < 6) or (doctor_event == True and dayofweeknumber == 7 and timeslot == 1):
                 imagebutton:
                     pos (418, 1194)
@@ -325,7 +409,7 @@ screen asakusa_large():
                 pos (2277, 285)
                 idle "gui/map/asakusa_shrine_idle.webp"
                 hover "gui/map/asakusa_shrine_hover.webp"
-                action Jump("shrine")
+                action Show("place_card", None, _("Asakusa Shrine"), "shrine")
 
             # Places that are not open yet: Naomi says so instead of nothing happening
             if not ((unlock_movie_th == True and dayofweeknumber < 6) or (doctor_event == True and dayofweeknumber == 7 and timeslot == 1)):
@@ -343,8 +427,10 @@ screen asakusa_large():
         image im.Scale("gui/map/asakusa_frame.webp", 1920, 1080)
 
 
+    use map_clock
+
     # Button to navigate to Ginza map
-    use map_sign("ginza", "To\nGinza", "ginza_large", 0.0, 59, pulse=(not ginza_visited or any_new(GINZA_PLACES)), new=any_new(GINZA_PLACES))
+    use map_sign("ginza", "To\nCentral\nTokyo", "ginza_large", 0.0, 59, pulse=(not ginza_visited or any_new(GINZA_PLACES)), new=any_new(GINZA_PLACES))
     
     # Button to zoom out
     vbox:
@@ -354,6 +440,8 @@ screen asakusa_large():
             idle im.Scale("gui/zoomout_idle.png", 200, 200)
             hover im.Scale("gui/zoomout_hover.png", 200, 200)
             action Jump("asakusa_small")
+
+    use back_button(always=True)
 
 screen asakusa_small():
     # modal True
@@ -370,12 +458,12 @@ screen asakusa_small():
         else:
             ground im.Scale("gui/map/asakusa_ground.webp", 1920, 1080)
         
-        hotspot(692, 799, 311, 251) action Jump("work_cafe")
+        hotspot(692, 799, 311, 251) action Show("place_card", None, _("Cafe Diamond"), "work_cafe")
         if (unlock_movie_th == True and dayofweeknumber < 6) or (doctor_event == True and dayofweeknumber == 7 and timeslot == 1):
             hotspot(418, 1194, 582, 412) action Jump("doctor_movie")
         if unlock_dojo == True and dayofweeknumber < 6:
             hotspot(109, 1572, 394, 413) action Jump("dojo")
-        hotspot(1133, 160, 581, 222) action Jump("shrine")
+        hotspot(1133, 160, 581, 222) action Show("place_card", None, _("Asakusa Shrine"), "shrine")
 
     # Movie theatre and dojo can't be entered from this map yet (the hotspots above
     # use the zoomed-in map's numbers, so they sit off screen). When the places are
@@ -392,8 +480,10 @@ screen asakusa_small():
     use new_tag("shrine", 1530, 150)
     use new_tag("cafe", 975, 872)
 
+    use map_clock
+
     # Button to navigate to Ginza map
-    use map_sign("ginza", "To\nGinza", "ginza_small", 0.0, 59, pulse=(not ginza_visited or any_new(GINZA_PLACES)), new=any_new(GINZA_PLACES))
+    use map_sign("ginza", "To\nCentral\nTokyo", "ginza_small", 0.0, 59, pulse=(not ginza_visited or any_new(GINZA_PLACES)), new=any_new(GINZA_PLACES))
 
     # Button to zoom in
     vbox:
@@ -403,3 +493,5 @@ screen asakusa_small():
             idle im.Scale("gui/zoomin_idle.png", 200, 200)
             hover im.Scale("gui/zoomin_hover.png", 200, 200)
             action Jump("asakusa_large")
+
+    use back_button(always=True)

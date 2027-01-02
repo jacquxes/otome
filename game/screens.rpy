@@ -115,21 +115,37 @@ screen say(who, what):
         if bottom_buttons:
             textbutton _("Skip") text_size 34 text_font gui.text_font text_selected_color "#990000" action Skip() xpos gui.dialogue_xpos yalign 1.0 yoffset -14
         else:
-            # Back button: goes back one line. Its background is the dialogue
-            # box's own colour, filled in, so it's quiet but still easy to see.
+            # The "<" back button. Its background is the dialogue box's own
+            # colour, filled in, so it's quiet but still easy to see.
             button:
                 style "say_back_button"
                 alt _("Back")
                 add "gui/back_line.png" align (0.5, 0.5) alpha 0.75
-                # On the very first line it does nothing, rather than letting the tap
-                # through to the next line
-                action (Rollback() if renpy.can_rollback() else NullAction())
+                action back_action()
 
     ## If there's a side image, display it above the text. Do not display on the
     ## phone variant - there's no room.
     ## [Forced display of the side image] if not renpy.variant("small"):
         add SideImage() xalign 0.0 yalign 1.0
 
+
+## Back button: the curly red arrow. It goes back one line, or one step on screens
+## with no dialogue. When there's a dialogue box, a small "<" in the box does the same
+## (screen say). When there isn't, it's the last icon of the menu on the left (side_menu). If the day
+## display is hidden, that menu is too, so the arrow sits top left instead:
+##   use back_button                -> top left, only while the day display is hidden
+##   use back_button(always=True)   -> top left, for screens that cover the day display
+screen back_button(always=False):
+    if not bottom_buttons and (always or not day_display or not menu_on_left):
+        fixed:
+            pos (14, 10) xysize (122, 112)
+            use side_menu_item("images/menu/back.webp", _("Back"), back_action())
+
+init python:
+    def back_action():
+        # On the very first line it does nothing, rather than letting the tap
+        # through to the next line
+        return Rollback() if renpy.can_rollback() else NullAction()
 
 ## Make the namebox available for styling through the Character object.
 init python:
@@ -233,6 +249,10 @@ screen choice(items):
     vbox:
         for i in items:
             textbutton i.caption action i.action
+
+    # Choices with no line above them have no dialogue box with a "<"
+    if not renpy.get_screen("say"):
+        use back_button
 
 
 style choice_vbox is vbox
@@ -344,17 +364,101 @@ screen bedroom():
             use new_mark(1722, 515)
 
     # The calendar on the wall. She crosses off the day when she goes to bed.
-    button:
-        area (1645, 255, 115, 125)
-        background None
+    imagebutton:
+        xpos 1566 ypos 245
+        idle "images/bedroom/bedroom_calendar.webp"
+        hover im.MatrixColor("images/bedroom/bedroom_calendar.webp",im.matrix.brightness(0.2))
         action [Function(mark_explored, "calendar"), SetVariable("calendar_new", False), Show("calendar")]
-    use name_tag(_("Calendar"), 1702, 235, "calendar", pulse=False)
+    use name_tag(_("Calendar"), 1624, 215, "calendar", pulse=False)
     # A "!" bounces on it when there is a new event
     if calendar_new:
-        use new_mark(1744, 285, 44)
+        use new_mark(1680, 285, 44)
 
     use name_tag(_("Dresser"), 1370, 640, "dresser")
     use name_tag(_("Bed: end the day"), 560, 860, "bed", pulse=False)
+
+    use back_button
+
+## The clock ###################################################################
+## Jacq's clock in two pictures, so the arrow can move: the dial and the arrow
+## (cut out of the old morning, afternoon and evening pictures). When half a day
+## has passed, the arrow swings to the next part of the day.
+
+define CLOCK_ANGLES = {2: -62, 1: 0, 0: 62}     # morning, afternoon, evening
+
+# The part of the day the clock showed last. When it isn't timeslot, it swings.
+default clock_last = 2
+
+transform clock_turn(start, end):
+    subpixel True
+    transform_anchor True
+    anchor (0.5, 0.5) pos (76, 85)
+    rotate start
+    pause 0.5
+    ease 1.2 rotate end
+
+# The same, again and again, to show how much time something takes
+transform clock_turn_loop(start, end):
+    subpixel True
+    transform_anchor True
+    anchor (0.5, 0.5) pos (76, 85)
+    rotate start
+    block:
+        pause 0.5
+        ease 1.2 rotate end
+        pause 1.2
+        ease 0.4 rotate start
+        repeat
+
+screen clock_face(start, end, loop=False):
+    add "images/menu/clock_dial.webp"
+    if loop:
+        add "images/menu/clock_arrow.webp" at clock_turn_loop(CLOCK_ANGLES.get(start, 0), CLOCK_ANGLES.get(end, 0))
+    else:
+        add "images/menu/clock_arrow.webp" at clock_turn(CLOCK_ANGLES.get(start, 0), CLOCK_ANGLES.get(end, 0))
+
+screen day_clock():
+    use clock_face(clock_last, timeslot)
+    if clock_last != timeslot:
+        timer 2.0 action SetVariable("clock_last", timeslot)
+
+## Long presses ################################################################
+## Letting go after holding the screen used to go to the next line, like a tap.
+## This ignores it. Buttons, dragging and scrolling still work with a long press.
+
+init python:
+
+    LONG_PRESS = 0.5    # seconds
+
+    class IgnoreLongPress(renpy.Displayable):
+
+        def __init__(self, **kwargs):
+            super(IgnoreLongPress, self).__init__(**kwargs)
+            self.pressed = None
+
+        def render(self, width, height, st, at):
+            return renpy.Render(0, 0)
+
+        def event(self, ev, x, y, st):
+            import pygame, time
+            if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
+                self.pressed = time.time()
+            elif ev.type == pygame.MOUSEBUTTONUP and ev.button == 1:
+                pressed, self.pressed = self.pressed, None
+                if pressed is None or time.time() - pressed < LONG_PRESS:
+                    return
+                if renpy.display.focus.get_grab():
+                    return
+                if isinstance(renpy.display.focus.get_focused(), renpy.display.behavior.Button):
+                    return
+                raise renpy.IgnoreEvent()
+
+    ignore_long_press = IgnoreLongPress()
+    config.overlay_screens.append("long_press_guard")
+
+screen long_press_guard():
+    zorder 200
+    add ignore_long_press
 
 ## DayDisplay screen ###############################################################
 ## This screen is used to show the time of the day
@@ -406,14 +510,9 @@ screen DayDisplay():
 
         image "images/dept/counter_money.webp" zoom 0.5 ypos 0 xpos 0.07 alpha 0.6
         #Set timeofday icon
-        if timeslot == 2:
-            image "images/menu/morning.webp" ypos 0.02 xpos 0.02
-        elif timeslot == 1:
-            image "images/menu/afternoon.webp" ypos 0.02 xpos 0.02
-        elif timeslot == 0:
-            image "images/menu/evening.webp" ypos 0.02 xpos 0.02
-        else:
-            text "Error"
+        fixed:
+            pos (38, 21) xysize (149, 104)
+            use day_clock
         text "[dayofweek]" ypos 0.05 xpos 0.1 at transform:
             alpha 0.0
             pause 3.0
@@ -515,7 +614,7 @@ init python:
     def mark_wardrobe_seen():
         store.wardrobe_seen = wardrobe_items()
 
-## The four items, shown by DayDisplay. They hide whenever the day display hides.
+## The four items and the back arrow, shown by DayDisplay. They hide whenever the day display hides.
 screen side_menu():
     vbox:
         xpos 14 ypos 128
@@ -524,6 +623,9 @@ screen side_menu():
         use side_menu_item("images/menu/clothes.webp", _("Clothes"), Show("wardrobe"), new_in_wardrobe())
         use side_menu_item("images/menu/save.webp", _("Save"), ShowMenu("save"))
         use side_menu_item("images/menu/settings.webp", _("Settings"), ShowMenu("preferences"))
+        # While there's a dialogue box, the "<" in there does this instead
+        if not bottom_buttons and not renpy.get_screen("say"):
+            use side_menu_item("images/menu/back.webp", _("Back"), back_action())
 
 ## One icon, with some empty space around it that can be tapped too.
 ## Its name isn't shown, only read aloud by self-voicing.
@@ -666,7 +768,7 @@ default quick_menu = True
 
 ## The buttons at the bottom of the screen: the quick menu above and the "Skip"
 ## button in the text box. To bring them back, change False to True. While
-## they are hidden, the text box has a small back arrow instead.
+## they are hidden, the text box has a small "<" instead, and the red back arrow shows elsewhere.
 define bottom_buttons = False
 
 style quick_button is default

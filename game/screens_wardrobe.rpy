@@ -329,9 +329,12 @@ init python:
         return None
 
 ## The hand that shows how to drag. The offsets put its fingertip on the spot.
-transform drag_hand(x1, y1, x2, y2):
+## wait: seconds before it first appears.
+transform drag_hand(x1, y1, x2, y2, wait=0.0):
     subpixel True
     xoffset -44 yoffset -8
+    alpha 0.0
+    pause wait
     block:
         xpos x1 ypos y1 alpha 0.0
         linear 0.3 alpha 1.0
@@ -340,13 +343,35 @@ transform drag_hand(x1, y1, x2, y2):
         pause 0.4
         linear 0.3 alpha 0.0
         pause 0.6
+        repeat
 
 ## Shown until the player has done that drag once. path comes from one of the
 ## functions above. "drag" covers putting on clothes, hats and makeup;
-## "cold_cream" is the makeup remover.
-screen drag_hint(path, key="drag"):
+## "cold_cream" is the makeup remover, "serve" is the cafe game and "cook" is the
+## kitchen.
+screen drag_hint(path, key="drag", wait=0.0):
     if path and key not in explored:
-        add "gui/drag_hand.png" at drag_hand(*path)
+        add "gui/drag_hand.png" at drag_hand(*path, wait=wait)
+
+## The same hand, tapping: big, small, big, small. The fingertip stays on (x, y).
+transform tap_hand(x, y):
+    subpixel True
+    anchor (44.0 / 120, 8.0 / 120) pos (x, y)
+    zoom 1.4 alpha 0.0
+    linear 0.3 alpha 1.0
+    block:
+        ease 0.18 zoom 0.8
+        pause 0.12
+        ease 0.25 zoom 1.4
+        pause 0.4
+        repeat
+
+## Shown until the player has done it once: mark_explored(key) at the end.
+##   show screen tap_hint(960, 600, "omikuji")   -> drawing a fortune
+screen tap_hint(x, y, key):
+    zorder 3
+    if key not in explored:
+        add "gui/drag_hand.png" at tap_hand(x, y)
 
 ### Dictionaries to store initial x and y positions of items
 default init_shoexpos = {}

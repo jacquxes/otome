@@ -57,9 +57,9 @@ label stationery_section:
     pause
 
 label purchase_pen:
-    show screen stationery_counter
-    menu:
-        staff_bubble "An exquisitely-made fountain pen with a firm grip."
+    show screen stationery_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "An exquisitely-made fountain pen with a firm grip."
         "Buy." if money >= 5:
             $ money -= 5
             $ inventory.append("pen")
@@ -69,9 +69,9 @@ label purchase_pen:
             jump stationery_section
 
 label purchase_notebook:
-    show screen stationery_counter
-    menu:
-        staff_bubble "A notebook with a beautifully illustrated cover and creamy lined pages."
+    show screen stationery_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "A notebook with a beautifully illustrated cover and creamy lined pages."
         "Buy." if money >= 5:
             $ money -= 5
             $ inventory.append("notebook")
@@ -89,11 +89,11 @@ label accessories_section:
     pause
 
 label purchase_hair_bow:
-    show screen accessories_counter
+    show screen accessories_counter(asking=False)
     show staff happy
     window hide
-    menu:
-        staff_bubble "This Western-style bow for 5 yen is very popular recently!"
+    menu (screen="shop_choice"):
+        staff_counter "This Western-style bow for 5 yen is very popular recently!"
         "Buy." if money >=5:
             $ money -= 5
             $ wardrobe_hair.update({"hair_bow":[1608,700]})
@@ -103,9 +103,9 @@ label purchase_hair_bow:
             jump accessories_section
 
 label purchase_hair_hat:
-    show screen accessories_counter
-    menu:
-        staff_bubble "This hat goes well with Western-style dresses, for 5 yen."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "This hat goes well with Western-style dresses, for 5 yen."
         "Buy." if money >=5:
             $ money -= 5
             $ wardrobe_hair.update({"hair_hat":[1565,335]})
@@ -115,9 +115,9 @@ label purchase_hair_hat:
             jump accessories_section
 
 label purchase_hair_band:
-    show screen accessories_counter
-    menu:
-        staff_bubble "A touch of glamour that keeps your hair in place while dancing, for 5 yen."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "A touch of glamour that keeps your hair in place while dancing, for 5 yen."
         "Buy." if money >=5:
             $ money -= 5
             $ wardrobe_hair.update({"hair_band":[1584,440]})
@@ -127,9 +127,9 @@ label purchase_hair_band:
             jump accessories_section
 
 label purchase_hair_ribbon:
-    show screen accessories_counter
-    menu:
-        staff_bubble "This velvet ribbon for 5 yen was imported from England."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "This velvet ribbon for 5 yen was imported from England."
         "Buy." if money >=5:
             $ money -= 5
             $ wardrobe_hair.update({"hair_ribbon":[1342,484]})
@@ -139,9 +139,9 @@ label purchase_hair_ribbon:
             jump accessories_section
 
 label purchase_hair_flower:
-    show screen accessories_counter
-    menu:
-        staff_bubble "A pretty silk flower to decorate your hair for 5 yen. It won't wilt!"
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "A pretty silk flower to decorate your hair for 5 yen. It won't wilt!"
         "Buy." if money >=5:
             $ money -= 5
             $ wardrobe_hair.update({"hair_flower":[1484,620]})
@@ -151,9 +151,9 @@ label purchase_hair_flower:
             jump accessories_section
 
 label purchase_hand_round:
-    show screen accessories_counter
-    menu:
-        staff_bubble "A fashionable round leather handbag for 10 yen."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "A fashionable round leather handbag for 10 yen."
         "Buy." if money >=10:
             $ money -= 10
             $ wardrobe_accessories.append("hand_round")
@@ -163,9 +163,9 @@ label purchase_hand_round:
             jump accessories_section
 
 label purchase_hand_evening:
-    show screen accessories_counter
-    menu:
-        staff_bubble "An elegant evening clutch for 10 yen."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "An elegant evening clutch for 10 yen."
         "Buy." if money >=10:
             $ money -= 10
             $ wardrobe_accessories.append("hand_evening")
@@ -175,9 +175,9 @@ label purchase_hand_evening:
             jump accessories_section
 
 label purchase_hand_straw:
-    show screen accessories_counter
-    menu:
-        staff_bubble "A sturdy straw bag for 10 yen."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "A sturdy straw bag for 10 yen."
         "Buy." if money >=10:
             $ money -= 10
             $ wardrobe_accessories.append("hand_straw")
@@ -187,9 +187,9 @@ label purchase_hand_straw:
             jump accessories_section
 
 label purchase_hand_parasol:
-    show screen accessories_counter
-    menu:
-        staff_bubble "A parasol with delicate blue embroidery for 10 yen."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "A parasol with delicate blue embroidery for 10 yen."
         "Buy." if money >=10:
             $ money -= 10
             $ wardrobe_parasol.append("hand_parasol")
@@ -199,9 +199,9 @@ label purchase_hand_parasol:
             jump accessories_section
 
 label purchase_shoes_koppori:
-    show screen accessories_counter
-    menu:
-        staff_bubble "Laminated wooden slippers which elevates your kimono, for 5 yen."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Laminated wooden slippers which elevates your kimono, for 5 yen."
         "Buy." if money >=5:
             $ money -= 5
             $ wardrobe_shoes.append("shoes_koppori")
@@ -211,9 +211,9 @@ label purchase_shoes_koppori:
             jump accessories_section
 
 label purchase_shoes_zori:
-    show screen accessories_counter
-    menu:
-        staff_bubble "Sturdy straw slippers which last a long time, for 5 yen."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Sturdy straw slippers which last a long time, for 5 yen."
         "Buy." if money >=5:
             $ money -= 5
             $ wardrobe_shoes.append("shoes_zori")
@@ -223,9 +223,9 @@ label purchase_shoes_zori:
             jump accessories_section
 
 label purchase_shoes_heels:
-    show screen accessories_counter
-    menu:
-        staff_bubble "Western-style shoes for an evening out, for 5 yen."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Western-style shoes for an evening out, for 5 yen."
         "Buy." if money >=5:
             $ money -= 5
             $ wardrobe_shoes.append("shoes_heels")
@@ -235,9 +235,9 @@ label purchase_shoes_heels:
             jump accessories_section
 
 label purchase_shoes_pumps:
-    show screen accessories_counter
-    menu:
-        staff_bubble "Shoes that can be used everyday by the modern woman, for 5 yen."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Shoes that can be used everyday by the modern woman, for 5 yen."
         "Buy." if money >=5:
             $ money -= 5
             $ wardrobe_shoes.append("shoes_pumps")
@@ -247,9 +247,9 @@ label purchase_shoes_pumps:
             jump accessories_section
 
 label purchase_shoes_boots:
-    show screen accessories_counter
-    menu:
-        staff_bubble "Sturdy Western-style boots that will protect your feet, for 5 yen."
+    show screen accessories_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Sturdy Western-style boots that will protect your feet, for 5 yen."
         "Buy." if money >=5:
             $ money -= 5
             $ wardrobe_shoes.append("shoes_boots")
@@ -264,9 +264,9 @@ label clothes_section:
     pause
 
 label purchase_dress_cute:
-    show screen clothes_counter
-    menu:
-        staff_bubble "A kimono with a refreshing blue print, just right for a walk in late spring, for 25 yen."
+    show screen clothes_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "A kimono with a refreshing blue print, just right for a walk in late spring, for 25 yen."
         "Buy." if money >= 25:
             $ money -= 25
             $ wardrobe_dress.append("dress_cute")
@@ -276,9 +276,9 @@ label purchase_dress_cute:
             jump clothes_section
 
 label purchase_dress_hakama:
-    show screen clothes_counter
-    menu:
-        staff_bubble "A hakama with a trendy print, easy to move around in, for 25 yen."
+    show screen clothes_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "A hakama with a trendy print, easy to move around in, for 25 yen."
         "Buy." if money >= 25:
             $ money -= 25
             $ wardrobe_dress.append("dress_hakama")
@@ -288,9 +288,9 @@ label purchase_dress_hakama:
             jump clothes_section
 
 label purchase_dress_modern:
-    show screen clothes_counter
-    menu:
-        staff_bubble "A fashionable kimono with a bold and artistic print, for 25 yen."
+    show screen clothes_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "A fashionable kimono with a bold and artistic print, for 25 yen."
         "Buy." if money >= 25:
             $ money -= 25
             $ wardrobe_dress.append("dress_modern")
@@ -300,9 +300,9 @@ label purchase_dress_modern:
             jump clothes_section
 
 label purchase_dress_flapper:
-    show screen clothes_counter
-    menu:
-        staff_bubble "A fashionable Western-style flapper dress for a night out at the dance club, for 25 yen."
+    show screen clothes_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "A fashionable Western-style flapper dress for a night out at the dance club, for 25 yen."
         "Buy." if money >= 25:
             $ money -= 25
             $ wardrobe_dress.append("dress_flapper")
@@ -312,9 +312,9 @@ label purchase_dress_flapper:
             jump clothes_section
 
 label purchase_dress_prim:
-    show screen clothes_counter
-    menu:
-        staff_bubble "A modest Western-style dress for the modern girl, for 25 yen."
+    show screen clothes_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "A modest Western-style dress for the modern girl, for 25 yen."
         "Buy." if money >= 25:
             $ money -= 25
             $ wardrobe_dress.append("dress_prim")
@@ -329,9 +329,9 @@ label cosmetics_section:
     pause
 
 label purchase_shadow_blue:
-    show screen cosmetics_counter
-    menu:
-        staff_bubble "Blue eyeshadow adds smoky depth and mystery, for 5 yen."
+    show screen cosmetics_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Blue eyeshadow adds smoky depth and mystery, for 5 yen."
         "Buy." if money >= 5:
             $ money -= 5
             $ wardrobe_eye.append("shadow_blue")
@@ -341,9 +341,9 @@ label purchase_shadow_blue:
             jump cosmetics_section
 
 label purchase_shadow_brown:
-    show screen cosmetics_counter
-    menu:
-        staff_bubble "Brown eyeshadow lends warm and earthy tones, for 5 yen."
+    show screen cosmetics_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Brown eyeshadow lends warm and earthy tones, for 5 yen."
         "Buy." if money >= 5:
             $ money -= 5
             $ wardrobe_eye.append("shadow_brown")
@@ -353,9 +353,9 @@ label purchase_shadow_brown:
             jump cosmetics_section
 
 label purchase_shadow_orange:
-    show screen cosmetics_counter
-    menu:
-        staff_bubble "Orange eyeshadow lends vibrancy to the eyes, for 5 yen."
+    show screen cosmetics_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Orange eyeshadow lends vibrancy to the eyes, for 5 yen."
         "Buy." if money >= 5:
             $ money -= 5
             $ wardrobe_eye.append("shadow_orange")
@@ -365,9 +365,9 @@ label purchase_shadow_orange:
             jump cosmetics_section
             
 label purchase_shadow_pink:
-    show screen cosmetics_counter
-    menu:
-        staff_bubble "Pink eyeshadow adds a touch of color and femininity, for 5 yen."
+    show screen cosmetics_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Pink eyeshadow adds a touch of color and femininity, for 5 yen."
         "Buy." if money >= 5:
             $ money -= 5
             $ wardrobe_eye.append("shadow_pink")
@@ -377,9 +377,9 @@ label purchase_shadow_pink:
             jump cosmetics_section
 
 label purchase_stick_orange:
-    show screen cosmetics_counter
-    menu:
-        staff_bubble "Orange lipstick adds a natural sun-kissed glow, for 5 yen."
+    show screen cosmetics_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Orange lipstick adds a natural sun-kissed glow, for 5 yen."
         "Buy." if money >= 5:
             $ money -= 5
             $ wardrobe_lip.append("stick_orange")
@@ -389,9 +389,9 @@ label purchase_stick_orange:
             jump cosmetics_section
 
 label purchase_stick_peach:
-    show screen cosmetics_counter
-    menu:
-        staff_bubble "Peach lipstick creates a warm and natural look, for 5 yen."
+    show screen cosmetics_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Peach lipstick creates a warm and natural look, for 5 yen."
         "Buy." if money >= 5:
             $ money -= 5
             $ wardrobe_lip.append("stick_peach")
@@ -401,9 +401,9 @@ label purchase_stick_peach:
             jump cosmetics_section
 
 label purchase_stick_pink:
-    show screen cosmetics_counter
-    menu:
-        staff_bubble "Pink lipstick evokes a soft and feminine feeling, for 5 yen."
+    show screen cosmetics_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Pink lipstick evokes a soft and feminine feeling, for 5 yen."
         "Buy." if money >= 5:
             $ money -= 5
             $ wardrobe_lip.append("stick_pink")
@@ -413,9 +413,9 @@ label purchase_stick_pink:
             jump cosmetics_section
 
 label purchase_stick_red:
-    show screen cosmetics_counter
-    menu:
-        staff_bubble "Red lipstick exudes glamour and confidence, for 5 yen."
+    show screen cosmetics_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Red lipstick exudes glamour and confidence, for 5 yen."
         "Buy." if money >= 5:
             $ money -= 5
             $ wardrobe_lip.append("stick_red")
@@ -425,9 +425,9 @@ label purchase_stick_red:
             jump cosmetics_section
 
 label purchase_blush_pink:
-    show screen cosmetics_counter
-    menu:
-        staff_bubble "Pink blush enhances the natural flush of the skin, for 5 yen."
+    show screen cosmetics_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Pink blush enhances the natural flush of the skin, for 5 yen."
         "Buy." if money >= 5:
             $ money -= 5
             $ wardrobe_cheek.append("blush_pink")
@@ -437,9 +437,9 @@ label purchase_blush_pink:
             jump cosmetics_section
 
 label purchase_blush_orange:
-    show screen cosmetics_counter
-    menu:
-        staff_bubble "Orange blush brings a natural sun-kissed appearance, for 5 yen."
+    show screen cosmetics_counter(asking=False)
+    menu (screen="shop_choice"):
+        staff_counter "Orange blush brings a natural sun-kissed appearance, for 5 yen."
         "Buy." if money >= 5:
             $ money -= 5
             $ wardrobe_cheek.append("blush_orange")
