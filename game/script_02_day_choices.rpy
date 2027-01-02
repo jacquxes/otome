@@ -43,6 +43,7 @@ label next_morning:
     $ totaldays -= 1
     $ dayofweeknumber += 1
     $ timeslot = 2
+    $ maachan_tonight = False
 
     # Check for weekend
     if dayofweeknumber == 8:
@@ -146,7 +147,8 @@ label next_morning:
         else:
             naomi thinking "(I wonder how many will come.)"
     # Hideo's show was on the 20th, and she never got as far as his invitation
-    if musician_show_missed_today():
+    $ musician_paper_today = musician_show_missed_today()
+    if musician_paper_today:
         $ set_flag("musician_paper_seen")
         show table_left zorder 2.0:
             xalign 1.0 yalign 1.0 zoom 0.5
@@ -175,6 +177,9 @@ label next_morning:
         hide kirako with moveoutright
         hide table_left with dissolve
         naomi thinking "(He's still waiting for me.)"
+    # Not on a morning with a message about Hideo
+    elif kirako_story_due("morning") and not musician_paper_today:
+        call kirako_basket
     menu:
         naomi sleepy "It's morning. What shall I do today?"        
         "Try new recipe" if kitchen_open():
@@ -381,6 +386,11 @@ label last_day_goodbyes:
     with dissolve
     pause
     show text "{color=#ffffff}You looked after me first.{/color}":
+        xalign 0.5 yalign 0.8
+    with dissolve
+    pause
+    # The promise she hasn't kept yet. It comes back in kirako_ending_irl
+    show text "{color=#ffffff}I'll bring Maachan back before tea.{/color}":
         xalign 0.5 yalign 0.8
     with dissolve
     pause
@@ -852,6 +862,9 @@ label end_activity(afternoon="asakusa_small", evening="evening_time"):
 
 label evening_time:
 
+    # Checked first, because the evening's events change it
+    $ kirako_evening_free = not kirako_story_busy()
+    $ maachan_tonight = False
     if merchant_event == True and dayofweeknumber == 6:
         call merchant_dance
     else:    
@@ -863,6 +876,10 @@ label evening_time:
             scene bg cafeleft with fade
             call musician_11_visit
             jump musician_tower
+        # Kirako and Maachan's story (script_05_kirako.rpy)
+        if kirako_evening_free and kirako_story_due("evening"):
+            call expression kirako_story_label()
+        $ maachan_tonight = kirako_evening_free and kirako_story_due("night")
         scene bg bedroom with dissolve
         call screen bedroom
 

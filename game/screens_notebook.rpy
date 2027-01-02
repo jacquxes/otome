@@ -41,8 +41,11 @@ screen merchant_sign(x=1290, y=250):
 ## outside. The cat only comes back when she wakes up (notebook_ending).
 ## She doesn't know it's the real world, so the lines only wonder.
 
-default notebook = {"musician": [], "merchant": []}
-default notebook_found = {"musician": [], "merchant": [], "memory": []}
+## Kirako and Maachan share a page ("kirako"): a paw print for each good choice, and
+## what Maachan brought. Their scenes are in script_05_kirako.rpy.
+
+default notebook = {"musician": [], "merchant": [], "kirako": []}
+default notebook_found = {"musician": [], "merchant": [], "kirako": [], "memory": []}
 
 # Not shown any more. Shiro's scenes still write here: give him a page and three
 # memories when his route opens. Saves from before this also keep their memories here.
@@ -60,14 +63,18 @@ default notebook_next_read = {}
 init python:
 
     def write_note(char, line, good=False):
-        store.notebook[char].append((line, good))
+        # setdefault and get: saves from before Kirako's page don't have it
+        store.notebook.setdefault(char, []).append((line, good))
         notebook_mark_new(char)
 
     def write_clue(page, number):
         # Each memory only comes back once
         if clue_found(page, number):
             return
-        store.notebook_found[page].append(number)
+        store.notebook_found.setdefault(page, []).append(number)
+        # These two are on Kirako's page (notebook_lines)
+        if page == "memory" and number in (2, 4):
+            notebook_mark_new("kirako")
         # It adds a piece to the photo too
         notebook_mark_new("memory")
         notebook_mark_new(page)
@@ -77,11 +84,11 @@ init python:
             store.notebook_memories.append((line, False))
 
     def clue_found(page, number):
-        if number in notebook_found[page]:
+        if number in notebook_found.get(page, []):
             return True
         # A save from before notebook_clues
         old = notebook_clues[page][number - 1][2]
-        return any(line.startswith(old) for line, good in notebook_memories)
+        return bool(old) and any(line.startswith(old) for line, good in notebook_memories)
 
     def clues_found(page):
         return [n for n in range(1, len(notebook_clues[page]) + 1) if clue_found(page, n)]
@@ -95,9 +102,11 @@ init python:
         rows = []
         # The Kirako ending where she wakes up (kirako_ending_irl)
         if awake == "kirako":
-            rows.append(("Kirako", _("My neighbour. It was her cat.")))
+            rows.append(("Kirako", notebook_people["kirako"]["answer"]))
         elif clue_found("memory", 4):
             rows.append(("Kirako", notebook_clues["memory"][3][1]))
+        elif clues_found("kirako"):
+            rows.append(("Kirako", notebook_clues["kirako"][clues_found("kirako")[-1] - 1][1]))
         elif clue_found("memory", 2):
             rows.append(("Kirako", notebook_clues["memory"][1][1]))
         for char in ("musician", "merchant"):
@@ -116,11 +125,20 @@ init python:
             store.notebook_unread.append(page)
 
     def notebook_lines(page):
-        return clues_found("memory") if page == "memory" else notebook[page]
+        if page == "memory":
+            return clues_found("memory")
+        lines = notebook.get(page, [])
+        if page == "kirako":
+            # The first day, and breakfast on the last day
+            if clue_found("memory", 2):
+                lines = [(_("Kirako looks familiar. She says she knew my mother."), False)] + lines
+            if clue_found("memory", 4):
+                lines = lines + [(_("Maachan ran out. She said I don't have to chase anymore. Chase what?"), False)]
+        return lines
 
     # The people she has met, and her own page once she has written on it
     def notebook_pages():
-        return [p for p in ("musician", "merchant", "memory")
+        return [p for p in ("musician", "merchant", "kirako", "memory")
             if notebook_lines(p) or encounters.get(p, 0) > 0]
 
     # A new line, or a new "Next"
@@ -136,7 +154,13 @@ init python:
             return musician_name
         if page == "merchant":
             return merchant_name
+        if page == "kirako":
+            return _("Kirako & Maachan")
         return "???"
+
+    # The tab is too small for both names
+    def notebook_tab(page):
+        return "Kirako" if page == "kirako" else notebook_name(page)
 
     def turn_to_page(page):
         store.notebook_page = page
@@ -154,7 +178,7 @@ init python:
         turn_to_page(page)
 
     def notebook_marks(char):
-        return len([n for n in notebook[char] if n[1]])
+        return len([n for n in notebook.get(char, []) if n[1]])
 
     # His photo gets warmer as she collects his marks (0, 3 and 6)
     def notebook_photo(char):
@@ -333,6 +357,15 @@ define notebook_clues = {
         (_("'Stay by my side.' Someone at the next desk said that. Did I ever answer?"),
             _("Someone at the desk next to mine."), "'From now on, stay by my side.'"),
     ],
+    # Maachan's three nights
+    "kirako": [
+        (_("Something soft, brushing past my ankles. Keys in my hand. When was that?"),
+            _("Something soft, by my ankles."), ""),
+        (_("A hallway at night. Someone left a light on for me. It wasn't this house."),
+            _("Someone left a light on for me."), ""),
+        (_("Two doors, side by side. Someone small was sitting outside mine."),
+            _("Two doors, side by side."), ""),
+    ],
     "memory": [
         ("", "", "I woke up in the cafe."),
         ("", _("She looks familiar."), "Kirako looks familiar."),
@@ -369,7 +402,24 @@ define notebook_people = {
         "answer": _("My senior at work. His desk is next to mine."),
         "answer_short": _("My senior at work."),
     },
+    # By paw prints (kirako_points), 0 to 5
+    "kirako": {
+        "now": [
+            _("She runs the cafe. He comes and goes."),
+            _("She always has a plate ready. He finds the warm spots."),
+            _("She always has a plate ready. He finds the warm spots."),
+            _("She says she's only counting. He looks at me a lot."),
+            _("She leaves a light on. He's waiting for something."),
+            _("She leaves a light on. He's waiting for me."),
+        ],
+        "answer": _("My neighbour. It was her cat."),
+    },
 }
+
+# Their photo, in the same size as the others' (notebook_crop)
+image notebook_kirako = Composite((800, 800),
+    (-225, 20), Transform("images/kirako/kirako happy.webp", zoom=0.62),
+    (360, 330), Transform("images/cat/cat neutral.webp", zoom=0.34))
 
 # "What I think", for 0 to 5 pieces of the photo
 define notebook_thoughts = [
@@ -465,13 +515,25 @@ screen notebook_spread(page, after=False, answer=False, awake=None):
             add Solid("#3b2a1a55") xpos 5 ypos 6
             add Solid("#fffdf6")
             add Solid("#cdb892") xpos 14 ypos 14 xysize (352, 352)
-            add Transform(notebook_photo(page), crop=notebook_crop[page], xysize=(352, 352)) xpos 14 ypos 14
-        use notebook_order(page)
-        text notebook_people[page]["now"][get_stage(page)]:
+            if page == "kirako":
+                add Transform("notebook_kirako", crop=(0, 0, 800, 800), xysize=(352, 352)) xpos 14 ypos 14
+            else:
+                add Transform(notebook_photo(page), crop=notebook_crop[page], xysize=(352, 352)) xpos 14 ypos 14
+        if page == "kirako":
+            use notebook_brought
+        else:
+            use notebook_order(page)
+        text notebook_people[page]["now"][min(kirako_points, 5) if page == "kirako" else get_stage(page)]:
             xpos 555 xanchor 0.5 ypos 625 xmaximum 620
             size 34 font gui.text_font color "#3b2a1a" textalign 0.5
 
-        if page == "musician":
+        if page == "kirako":
+            # Five paw prints, walking up the page. Faint until she earns them
+            fixed:
+                xpos 235 ypos 725
+                for i in range(5):
+                    add "maachan_paw" zoom 0.5 rotate (14 if i % 2 else 2) anchor (0.5, 0.5) pos (90 + i * 116, 150 if i % 2 else 70) alpha (1.0 if i < marks else 0.12)
+        elif page == "musician":
             # One note on the line of music for each good choice
             fixed:
                 xpos 235 ypos 790
@@ -534,7 +596,7 @@ screen notebook_spread(page, after=False, answer=False, awake=None):
 
         # Her three memories of him, and an empty space for each one still missing
         add Solid("#3b2a1a44") xpos 1010 ypos 392 xysize (690, 3)
-        use notebook_heading(_("Have I met him before?"), 408)
+        use notebook_heading(_("Have I met them before?") if page == "kirako" else _("Have I met him before?"), 408)
         for i, clue in enumerate(notebook_clues[page]):
             fixed:
                 xpos (1010 + 15 * (i % 2)) ypos (466 + 92 * i)
@@ -552,7 +614,7 @@ screen notebook_spread(page, after=False, answer=False, awake=None):
                         size 40 font gui.text_font color "#3b2a1a66"
         hbox:
             xpos 1010 ypos 750 spacing 14
-            text _("Who is he?"):
+            text (_("Who is she?") if page == "kirako" else _("Who is he?")):
                 size 32 font gui.text_font color "#a02c22"
             if answer:
                 text notebook_people[page]["answer"]:
@@ -588,6 +650,24 @@ screen notebook_order(page):
                     xalign 0.5
                     size 32 font gui.text_font color "#3b2a1a"
                 null height 10
+        else:
+            fixed:
+                xalign 0.5 xysize (170, 135)
+                add Solid("#3b2a1a16")
+                text "?":
+                    align (0.5, 0.5)
+                    size 40 font gui.text_font color "#3b2a1a66"
+
+# Beside Kirako and Maachan's photo. "?" until he brings the key
+screen notebook_brought():
+    vbox:
+        xpos 765 xanchor 0.5 ypos 228
+        text _("From Maachan"):
+            xalign 0.5
+            size 38 font "Staatliches-Regular.ttf" color "#3b2a1a"
+        null height 12
+        if has_key():
+            add Transform("images/inventory/key_back.webp", xysize=(210, 210)) xalign 0.5
         else:
             fixed:
                 xalign 0.5 xysize (170, 135)
@@ -642,7 +722,7 @@ screen notebook():
                 xysize (128, 74)
                 background ("#fbf3dc" if p == notebook_page else "#cdb892")
                 action Function(turn_to_page, p)
-                text notebook_name(p) size 30 font gui.text_font color "#3b2a1a" xalign 0.5 yalign 0.5
+                text notebook_tab(p) size 30 font gui.text_font color "#3b2a1a" xalign 0.5 yalign 0.5
             if notebook_is_new(p):
                 use new_mark(1890, 156 + i * 90, 44)
 
@@ -656,13 +736,13 @@ screen notebook():
 ## The notebook opens by itself, just before "Thank you for playing!", "Game over."
 ## or "Sweet dreams.". The player taps to go on.
 ##
-## A man's page only shows if they end up together (6 points or more). Every other
-## ending opens just the "???" page.
+## A man's page only shows if they end up together (6 points or more), and Kirako's
+## only if she wakes up with them. Every other ending opens just the "???" page.
 ##
 ##   call notebook_ending("musician", awake=True) -> the answer and the cat
 ##   call notebook_ending("musician")             -> what's still missing
 ##   call notebook_ending()                       -> only the "???" page
-##   call notebook_ending(awake=True)             -> the same, and she wakes up (Kirako)
+##   call notebook_ending("kirako", awake=True)   -> Kirako and Maachan's page, then "???"
 
 screen notebook_final(page, answer=False, awake=None):
     zorder 5
@@ -695,7 +775,7 @@ label notebook_ending(char=None, awake=False):
     with Dissolve(1.0)
     pause
     if awake:
-        show screen notebook_final("memory", awake=(char or "kirako"))
+        show screen notebook_final("memory", awake=char)
         pause
     # Clear the last picture, so it doesn't show behind the final words
     scene black

@@ -3009,6 +3009,10 @@ label musician_ending_irl:
     show expression Text("'It's safe. The vet brought you in.'", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
         xalign 0.95 yalign 0.8
     pause
+    # Kirako's (kirako_cake). Nobody says who left it
+    show expression Text("There's a plate by the bed, with a cloth over it.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
+        xalign 0.95 yalign 0.8
+    pause
     show expression Text("I heard someone playing.", color="#ffffff", outlines=[(3, "#00000099", 0, 0)]) as text zorder 3:
         xalign 0.9 yalign 0.8
     pause

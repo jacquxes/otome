@@ -2954,6 +2954,10 @@ label merchant_final_irl:
     show text "{color=#ffffff}'Safe. The vet brought you in.'{/color}" zorder 3:
         xalign 0.7 yalign 0.8
     pause
+    # Kirako's (kirako_cake). Nobody says who left it
+    show text "{color=#ffffff}There's a plate by the bed, with a cloth over it.{/color}" zorder 3:
+        xalign 0.8 yalign 0.8
+    pause
     show merchant resigned:
         zoom 3.0 yalign 0.05 xpos -0.15
     show text "{color=#ffffff}'Always worrying about others.'{/color}" zorder 3:

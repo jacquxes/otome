@@ -350,7 +350,18 @@ screen bedroom():
         xalign 0.0 yalign 1.0
         idle im.Scale("images/bedroom/bedroom_bed.webp",1200,494)
         hover im.MatrixColor(im.Scale("images/bedroom/bedroom_bed.webp",1200,494),im.matrix.brightness(0.2))
+        # Only the bed itself can be tapped, not the empty corners of its picture
+        focus_mask True
         action [Function(mark_explored, "bed"), Jump("end_day")]
+
+    # Maachan, only on his own nights (script_05_kirako.rpy). His picture is as big as
+    # the screen, so a new drawing goes wherever it's drawn. Only the cat can be tapped
+    if maachan_tonight:
+        imagebutton:
+            idle "images/bedroom/bedroom_cat.webp"
+            hover im.MatrixColor("images/bedroom/bedroom_cat.webp",im.matrix.brightness(0.2))
+            focus_mask True
+            action Jump("maachan_tapped")
 
     # The little red book by the flowers is Naomi's notebook. It can be opened
     # once she has written something. A "!" bounces on it when there is a new line.
@@ -375,7 +386,10 @@ screen bedroom():
         use new_mark(1680, 285, 44)
 
     use name_tag(_("Dresser"), 1370, 640, "dresser")
-    use name_tag(_("Bed: end the day"), 560, 860, "bed", pulse=False)
+    # Beside Maachan when he's there
+    use name_tag(_("Bed: end the day"), 300 if maachan_tonight else 560, 860, "bed", pulse=False)
+    if maachan_tonight:
+        use name_tag(cat_name, 800, 745, "maachan_%d" % kirako_story_step)
 
     use back_button
 

@@ -15,5 +15,6 @@ screen inventory():
                 imagebutton xalign 0.5:
                     idle im.FactorScale("images/inventory/"+item+".webp",0.2,0.2)
                     hover im.FactorScale(im.MatrixColor("images/inventory/"+item+".webp",im.matrix.brightness(0.2)),0.2,0.2)
-                    # The map can be looked at. Everything else shows its description
-                    action (Show("bag_map") if item == "map" else Function(renpy.notify, inventory[item][0]))
+                    # The map and the key can be looked at. Everything else shows its description
+                    action (Show("bag_map") if item == "map" else Show("key_look") if item == "key_front"
+                        else Function(renpy.notify, inventory[item][0]))
